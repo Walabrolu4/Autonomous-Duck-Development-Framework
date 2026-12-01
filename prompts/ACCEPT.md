@@ -2,6 +2,12 @@
 
 **When to use:** Implementation/refinement results are available for human verification. **Capability:** Reporting and review. **No automatic implementation or acceptance authority.**
 
+## Same-session routing
+
+Show the verification evidence and ask for an actual human Gate A verdict **within the current conversation**. Do not end the thread just to await playtesting, and do not treat passing automated tests or switching agents as acceptance.
+
+Use the [ROUTE controller](ROUTE.md) to select this procedure from real project state. **Pause at human gates; do not force a new user-visible conversation.** No capability or provider switch replaces Gate D, I or A.
+
 ## Copyable agent instruction
 
 Read `SECURITY.md`, `AGENTS.md`, current `STATE.md`, `SPRINT.md`, `PLAN.md` and `REVIEW.md` for the active sprint. Check the **exact approved acceptance criteria**, real execution evidence and build availability. Never invent a playable URL.
