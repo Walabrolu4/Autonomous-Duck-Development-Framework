@@ -2,6 +2,12 @@
 
 **When to use:** A build/test failed or a human playtest identified a problem with a sprint's agreed outcome. **Capability:** Diagnose in Research/Design; change code only as Develop under **still-valid Gate I**.
 
+## Same-session routing
+
+The same conversation may shift from implementation to read-only diagnosis and back, subject to existing Gate I scope. A temporary Research capability change does not create a new sprint status; expanded fixes require revised PLAN and renewed Gate I **in the same thread**.
+
+Use the [ROUTE controller](ROUTE.md) to select this procedure from real project state. **Pause at human gates; do not force a new user-visible conversation.** No capability or provider switch replaces Gate D, I or A.
+
 ## Copyable agent instruction
 
 Read `SECURITY.md`, `AGENTS.md`, `STATE.md`, active `SPRINT.md` and `REVIEW.md`; inspect relevant parts of `PLAN.md` and actual build/test evidence. Start by identifying **what was observed** and whether it violates an existing `AC-##` or introduces a new requirement.
