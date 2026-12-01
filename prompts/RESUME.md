@@ -1,6 +1,12 @@
 # RESUME — Recover an ADDF Light Games project across agents and sessions
 
-**When to use:** New conversation, context exhaustion, an interruption, changed device, different model, or handoff from orchestrator to coding agent. **Capability:** Initial Research read and reconciliation. **No automatic code continuation.**
+**When to use:** New conversation, context exhaustion, interruption, changed device/worktree, conflicting evidence, or changed model/provider context requiring reconciliation. **Capability:** Initial Research read and reconciliation. **No automatic code continuation.**
+
+## Same-session routing
+
+Use RESUME when context truly changes or must be reconciled: a fresh chat, context loss, another provider's internal session, a new branch/worktree or conflicting evidence. **Ordinary Research↔Design↔Develop capability changes in the same ongoing context use ROUTE, not RESUME.** A host may keep the same visible thread during model switching; the receiving provider still checks files, source state and human approvals. Resume only the next **authorized** procedure in that visible conversation when supported.
+
+Use the [ROUTE controller](ROUTE.md) to select this procedure from real project state. **Pause at human gates; do not force a new user-visible conversation.** No capability or provider switch replaces Gate D, I or A.
 
 ## Copyable agent instruction
 
