@@ -1,7 +1,7 @@
 # ADDF Light Games — Revised Framework Sprint Roadmap
 
 **Edition:** ADDF Light Games · **Branch:** `ADDF_light_games`  
-**Roadmap update:** November 17, 2026 · **Scope:** planning only  
+**Roadmap update:** December 1, 2026 · **Scope:** roadmap and implementation-progress tracking only  
 **Decision:** Add **Stage 7B — Continuous-Session and Cross-Provider Compatibility** before Stage 8 branding. Keep the existing stage numbering and independent original-ADDF `main` branch.
 
 > **Status/authority:** This roadmap reflects the human's request to reschedule the compatibility work before branding. It does **not** constitute Gate I authorization to execute any Stage 7B technical plan, edit source code, install tools, publish a site, or change subscription authentication. Every Stage 7B sprint ends with human verification and permission to advance. These are **framework development sprints**, not `sprint-NNN` files inside a user's game project.
@@ -18,14 +18,14 @@
 | 5 | Pilot games and end-to-end test artifacts | **Approved / complete** | Automated tests; first-hand human playtest later reported; provider trials tracked separately |
 | 6 | Read-only validator and branch-only CI | **Approved / complete** | Structural and synthetic policy checks |
 | **7A** | Complete Markdown wiki and generated `MANUAL.md` | **Implemented / formal stage review pending** | Documentation and manual drift checks; human sign-off still required |
-| **7B.1** | **Continuous-session workflow controller** | **New / not started** | Human validates same-chat mode changes without gate bypass |
+| **7B.1** | **Continuous-session workflow controller** | **Implemented candidate / manual review pending** | Router, prompts, starter instructions and static checks; human verifies live same-chat mode changes |
 | **7B.2** | **Provider-neutral skills and optional integrations** | **New / not started** | Codex + Google Antigravity documented and usable without mandatory Claude/OpenClaw/T3 |
 | **7B.3** | **Same-thread compatibility test, regression coverage and documentation refresh** | **New / not started** | Actual human-reviewed results; regenerate `MANUAL.md`; user approves Stage 7B |
 | **8** | Branding and ADDF Light Games logo | **Blocked until Stage 7B approval** | Visual system review |
 | 9 | Light-specific website and distribution | **Not started** | Separate preview, no accidental full-ADDF site overwrite |
 | 10 | Final installation, cross-provider and release acceptance | **Not started** | v1.0 readiness and explicit release authorization |
 
-**Dependency:** Finish/reconcile Stage 7A review, then run 7B.1 → 7B.2 → 7B.3 sequentially. **Do not begin Stage 8** until the human approves Stage 7B after reviewing actual tests. A new stage number is unnecessary; the old Branding Stage 8, Website Stage 9 and Release Stage 10 retain their identities.
+**Dependency:** Stage 7A's formal review is still pending. Stage 7B.1 has been implemented as a candidate for human review; **resolve both 7A and 7B.1 reviews before beginning 7B.2**, then complete 7B.2 → 7B.3 sequentially. **Do not begin Stage 8** until the human approves Stage 7B after reviewing actual tests. A new stage number is unnecessary; the old Branding Stage 8, Website Stage 9 and Release Stage 10 retain their identities.
 
 ## 2. Why this is a separate pre-branding stage
 
@@ -57,6 +57,14 @@ The central experience becomes **one game project, one visible conversation, man
 6. A test's passing status never becomes Gate A. Only actual human acceptance closes the sprint.
 
 **Sprint exit:** The human verifies behavior and reviews changes. **Stop before 7B.2.**
+
+
+### Stage 7B.1 implemented candidate (December 1, 2026)
+
+- [Single-session router](../prompts/ROUTE.md) and same-chat wording in the nine existing prompts, minimal starter kit, normative state/gate specifications, and Quick Start have been drafted on `ADDF_light_games`.
+- [Static contract tests](../scripts/tests/test_continuous_session.py) and [live test matrix](../examples/STAGE_7B1_CONTINUOUS_SESSION_TEST.md) have been added; **passing automated checks are not a live provider compliance claim**.
+- [Stage 7B.1 human review](../scripts/STAGE_7B1_REVIEW.md) is required. Stages 7B.2, 7B.3 and Branding have not been authorized.
+- The separate formal sign-off for Stage 7A remains pending; keep that status visible rather than silently assuming acceptance.
 
 ## 4. Sprint 7B.2 — Subscription-first, provider-neutral adapters
 
