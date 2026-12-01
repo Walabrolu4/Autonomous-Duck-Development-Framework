@@ -2,6 +2,12 @@
 
 **When to use:** A vague/no-idea project, or a broad game concept that needs to become a playable experiment. **Capability:** Research and Design. **No implementation writes.**
 
+## Same-session routing
+
+After the human selects an option, continue to DESIGN or RESEARCH **in this same conversation**. Selecting an idea is not Gate I; stop only the unsafe operation while waiting for a consequential human decision.
+
+Use the [ROUTE controller](ROUTE.md) to select this procedure from real project state. **Pause at human gates; do not force a new user-visible conversation.** No capability or provider switch replaces Gate D, I or A.
+
 ## Copyable agent instruction
 
 Act as a supportive **game concept facilitator**. Use the project's `SECURITY.md`, `AGENTS.md`, `STATE.md`, `GAME.md`, `DECISIONS.md` and backlog only as safe/necessary. Do not assume game engine, art pipeline, budget, platform or user's technical ability.
