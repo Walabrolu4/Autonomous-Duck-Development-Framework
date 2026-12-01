@@ -52,9 +52,9 @@ Actual command output or human observation belongs in the active sprint's `PLAN.
 
 The next action must be a single executable or reviewable step, not a vague “finish game” goal.
 
-**Same-session routing:** A request to switch Research/Design/Develop **capability** need not create a new session or a new `STATE.md` key. Keep `lifecycle_stage` and `sprint_status` tied to actual verified project progress, not a temporary read-only question. At gates, wait within the current conversation. When the provider or worktree changes, revalidate human approval and source state before writing.
-
 ## Session handoff
+
+**Same-session routing:** A request to switch Research/Design/Develop **capability** need not create a new session or a new `STATE.md` key. Keep `lifecycle_stage` and `sprint_status` tied to actual verified project progress, not a temporary read-only question. At gates, wait within the current conversation. When the provider or worktree changes, revalidate human approval and source state before writing.
 
 - Mandatory first reads: `SECURITY.md`, `AGENTS.md`, `STATE.md`.
 - For project intent: `GAME.md`, `DECISIONS.md`, `planning/BACKLOG.md`.
