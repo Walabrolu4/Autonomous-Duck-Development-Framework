@@ -5,6 +5,12 @@
 
 These nine **model-neutral** prompts complement [Quick Start](../QUICK_START.md) and the actual [project-brain templates](../starter-kit/LIGHT_GAMES.md). They do not grant tool privileges; they direct an AI through the already-approved Stage 1–3 process.
 
+## Default: one conversation and one router
+
+Start with the [ROUTE — Continuous-session controller](ROUTE.md) or simply ask the AI to “Use ADDF Light Games and continue from the verified project state.” The router selects the correct procedure **internally** as the work moves through Research, Design, planning, authorized Develop, Refine and Acceptance. These nine prompts remain useful standalone references; **none requires a separate session**.
+
+Pause within the current conversation at Gate D, exact current-plan Gate I, or human Gate A, and continue after the person replies. Never interpret a mode switch, a model/provider switch, a host permission prompt or a resumed chat as automatic implementation authorization.
+
 ## Selection guide
 
 | When | Prompt | Why | Implementation writes? |
