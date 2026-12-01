@@ -2,6 +2,12 @@
 
 **When to use:** The human explicitly authorized a specific active `PLAN.md` revision, operations and commands. **Capability:** Develop. **Not a general “build whatever is needed” prompt.**
 
+## Same-session routing
+
+After the human explicitly authorizes the exact current plan revision, continue from PLAN **in the same conversation**. Changing to Develop mode, switching provider models, or receiving a tool permission prompt is **not itself Gate I**. If approval is missing/stale, stop implementation but keep the conversation open for re-planning or consent.
+
+Use the [ROUTE controller](ROUTE.md) to select this procedure from real project state. **Pause at human gates; do not force a new user-visible conversation.** No capability or provider switch replaces Gate D, I or A.
+
 ## Copyable agent instruction
 
 Before writing implementation code or running commands, **verify**:
