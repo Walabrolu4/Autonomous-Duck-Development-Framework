@@ -2,6 +2,12 @@
 
 **When to use:** A technology feasibility, mechanic, playability, platform, workflow or asset question could materially affect the next slice. **Capability:** Research. **No game implementation writes.**
 
+## Same-session routing
+
+The user may return to RESEARCH from any stage in the same conversation for read-only diagnosis. This capability switch does **not** reset the sprint's persisted status or authorize new files, commands, installs or source edits; continue safely to DESIGN when the human is ready.
+
+Use the [ROUTE controller](ROUTE.md) to select this procedure from real project state. **Pause at human gates; do not force a new user-visible conversation.** No capability or provider switch replaces Gate D, I or A.
+
 ## Copyable agent instruction
 
 Do **focused research**, not an endless literature review. Read `SECURITY.md`, then safe project files and only relevant code/docs. Work toward **one decision or experiment**.
