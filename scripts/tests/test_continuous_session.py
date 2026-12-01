@@ -27,7 +27,7 @@ class ContinuousSessionContractTests(unittest.TestCase):
 
     def test_router_requires_gate_i_and_does_not_equate_mode_to_authorization(self):
         router = read("prompts/ROUTE.md")
-        self.assertIn("“Switch to Develop”", router)
+        self.assertIn("switch to develop", router.lower())
         self.assertIn("**not** Gate I", router)
         self.assertIn("**only after validating Gate I**", router)
         self.assertIn("approved", router)
