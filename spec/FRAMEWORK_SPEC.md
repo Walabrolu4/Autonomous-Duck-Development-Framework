@@ -133,6 +133,14 @@ Design can prepare a plan; Develop cannot bypass it. Refinement with new code ch
 
 No agent may merge/publish, spend money, change access controls, delete unrelated files, or contact third parties without separately explicit authority.
 
+### Continuous-session operating rule (Stage 7B.1)
+
+**One visible conversation is the default.** The same AI may use Research, Design and Develop capabilities and the five lifecycle stages without starting a new thread. Select the next safe procedure from the latest human request, verified `STATE.md` and active sprint records using [the router](../prompts/ROUTE.md). The nine task prompts are internal procedures, not nine mandatory sessions. `PLAN` remains part of Design rather than a new lifecycle stage.
+
+A **gate stop pauses the current operation to await the human's reply in that conversation**; it does not terminate the conversation. Moving between modes, model/provider backends or UI threads **never grants permissions**. Validate the exact current Gate I and scope before game-source edits, even when an earlier message says continue. A provider may use a new internal session while preserving the visible thread; a real context/worktree change requires file-first reconciliation.
+
+The existing `STATE.md` fields suffice: temporary read-only diagnosis in the same chat is not automatically a persisted sprint-status change. Allowed transitions remain in [Workflow States](WORKFLOW_STATES.md). Provider names and chat IDs are **not** approval evidence; no new mandatory project files are introduced.
+
 ## 8. Human gates
 
 There are exactly three mandatory classes of human control. They can be lightweight conversational approvals, but the record must be clear.
