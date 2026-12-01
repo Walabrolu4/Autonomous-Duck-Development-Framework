@@ -2,6 +2,12 @@
 
 **When to use:** Enough research/ideation exists to propose the next game sprint and acceptance criteria. **Capability:** Design. **No implementation writes.**
 
+## Same-session routing
+
+Proceed from Research or DISCOVER **in the existing conversation**, and ask for a real Gate D only when a consequential design choice exists. After a human decision, record its evidence and continue to PLAN in the same thread; do not re-start the chat or infer Gate I.
+
+Use the [ROUTE controller](ROUTE.md) to select this procedure from real project state. **Pause at human gates; do not force a new user-visible conversation.** No capability or provider switch replaces Gate D, I or A.
+
 ## Copyable agent instruction
 
 Work inside the **user's game project**, not the framework distribution repository. Read the safe project brain under `SECURITY.md` and use the latest **actual** `GAME.md`, `DECISIONS.md`, `STATE.md` and backlog context.
