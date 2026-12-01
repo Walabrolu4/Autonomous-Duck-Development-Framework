@@ -19,6 +19,14 @@ This is a **game-project** contract for ADDF Light Games. It governs AI assistan
 5. Check actual code/tree/tests only within the safe context and tool permissions. Distinguish `verified`, `inferred`, `proposed`, and `unknown`.
 6. Report the **last verified state**, whether any implementation scope is currently authorized, relevant blockers, and one next safe step. Never trust an agent's recalled “approval” without matching human evidence.
 
+### Same-conversation continuation
+
+**Default: keep one visible conversation for the entire sprint.** At every user request, select the next safe Research, Design, planning, Implement, Refine or Acceptance procedure from this project's verified state. Do not ask the user to open another chat or manually paste a different lifecycle prompt just to change capability. When available, the canonical framework [ROUTE controller](../../prompts/ROUTE.md) provides fuller guidance; this installed `AGENTS.md` is sufficient for safe routing even when the framework repo is not installed.
+
+**A gate stop pauses unsafe work; it does not end the conversation.** Explain the exact pending human decision, wait for the reply in this same thread, and verify the real gate evidence, current plan revision, and working tree before continuing. A request to “switch to Develop” is **not** Gate I. A user may switch back to read-only Research at any time without gaining code-write permission.
+
+A different provider/model may keep the same **visible** chat while starting a new internal context. It must recheck `SECURITY.md`, `STATE.md`, Gate I source and branch/worktree. Neither chat carry-over nor tool permissions substitute for human authorization.
+
 ## Lifecycle and roles
 
 The visible loop is **Research → Design / Ideation → Implement → Refine → Acceptance**.
