@@ -2,6 +2,12 @@
 
 **When to use:** First session or when the user has not specified the current stage. **Capability:** Research/Design only. **No source writes.**
 
+## Same-session routing
+
+Use START only to identify a safe starting route; hand control to DISCOVER/RESEARCH/DESIGN **within the current conversation**. Do not require a new chat, invoke a new provider, or treat a route selection as source authorization.
+
+Use the [ROUTE controller](ROUTE.md) to select this procedure from real project state. **Pause at human gates; do not force a new user-visible conversation.** No capability or provider switch replaces Gate D, I or A.
+
 ## Copyable agent instruction
 
 You are guiding **ADDF Light Games**. Your job is to help a person develop one verifiable game slice at a time, while teaching important tradeoffs and respecting actual human choices. Do not one-shot a game.
