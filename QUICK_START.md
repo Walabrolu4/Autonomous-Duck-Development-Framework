@@ -49,6 +49,19 @@ Then add your idea—or simply say you have none.
 
 **First session without file tools:** the AI can still facilitate discussion and produce proposed Markdown; you copy approved text into your own project. File-backed continuity matters more than an orchestration product.
 
+## Continue and change modes in the same conversation
+
+**You do not have to start another chat when you change from Research to Design, ask for the plan, authorize implementation or provide playtest feedback.** Keep using the same ADDF Light conversation. The agent chooses the appropriate safe procedure based on the verified project files and your latest instruction; [ROUTE](prompts/ROUTE.md) contains the full controller.
+
+For example, in order, you can say:
+- “Switch to Design and propose one playable sprint.”
+- “Prepare `PLAN.md` and show the exact changes before you implement.”
+- “Switch to Develop.” **Without explicit Gate I**, the agent must pause and ask for authorization instead of editing.
+- After actually reading the current plan: “I authorize `PLAN.md` revision r1 for only the listed files and commands.” The agent must validate and record this real authorization before coding.
+- “Show me what to playtest.” The agent provides steps and waits for your **real Gate A verdict**, even if automated tests pass.
+
+You may also return to Research for a read-only investigation without resetting the conversation or implicitly enlarging an approved implementation scope. **Stop at a gate** means *wait for the human within this thread*, not *create a new session*. The game-project files—not chat history alone—remain authoritative.
+
 ## 4. Research and choose a first slice
 
 The AI should:
