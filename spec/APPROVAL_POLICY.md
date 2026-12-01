@@ -26,6 +26,10 @@ The user may reject, request revision, defer, or withdraw approval. The agent re
 
 The stages Research → Design → Implement → Refine → Acceptance describe the **user experience**; these roles describe allowed **write actions**. Stage names alone never grant new permissions.
 
+### Approval pauses remain in the same conversation
+
+The human may switch Research, Design and Develop requests without opening a new chat. A “stop” at Gate D, I or A means **stop the unauthorized operation and await the actual human response**, not terminate the conversation. Continuing in the same visible thread does not extend, bypass or replace any gate. Provider switches, host permission grants, mode labels and automated tests are not human consent. New source scope or a materially revised plan invalidates Gate I regardless of conversational continuity. See [continuous-session routing](../prompts/ROUTE.md).
+
 ## 3. Gate D — Significant design decisions
 
 A decision is consequential when it changes intended experience, user-visible behavior, architecture, scope, technology, cost, reversibility, risk, privacy, or external dependencies.
