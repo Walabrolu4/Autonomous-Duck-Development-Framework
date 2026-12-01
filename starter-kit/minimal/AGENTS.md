@@ -21,7 +21,7 @@ This is a **game-project** contract for ADDF Light Games. It governs AI assistan
 
 ### Same-conversation continuation
 
-**Default: keep one visible conversation for the entire sprint.** At every user request, select the next safe Research, Design, planning, Implement, Refine or Acceptance procedure from this project's verified state. Do not ask the user to open another chat or manually paste a different lifecycle prompt just to change capability. When available, the canonical framework [ROUTE controller](../../prompts/ROUTE.md) provides fuller guidance; this installed `AGENTS.md` is sufficient for safe routing even when the framework repo is not installed.
+**Default: keep one visible conversation for the entire sprint.** At every user request, select the next safe Research, Design, planning, Implement, Refine or Acceptance procedure from this project's verified state. Do not ask the user to open another chat or manually paste a different lifecycle prompt just to change capability. When available, the framework's optional `prompts/ROUTE.md` provides fuller guidance; this installed `AGENTS.md` is sufficient for safe routing even when the framework repo is not installed.
 
 **A gate stop pauses unsafe work; it does not end the conversation.** Explain the exact pending human decision, wait for the reply in this same thread, and verify the real gate evidence, current plan revision, and working tree before continuing. A request to “switch to Develop” is **not** Gate I. A user may switch back to read-only Research at any time without gaining code-write permission.
 
