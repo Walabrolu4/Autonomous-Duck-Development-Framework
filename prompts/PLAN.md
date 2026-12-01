@@ -2,6 +2,12 @@
 
 **When to use:** A human-selected sprint has a draft/approved `SPRINT.md`; exact file operations and tool effects must be exposed. **Capability:** Design. **No game implementation writes.**
 
+## Same-session routing
+
+Planning is a **Design capability**, not a separate lifecycle stage or conversation. Show the exact current `PLAN.md` revision, stop source changes, and **wait for explicit human Gate I in this thread**. A request to “switch to Develop” without that approval is insufficient.
+
+Use the [ROUTE controller](ROUTE.md) to select this procedure from real project state. **Pause at human gates; do not force a new user-visible conversation.** No capability or provider switch replaces Gate D, I or A.
+
 ## Copyable agent instruction
 
 Read `SECURITY.md`, `AGENTS.md`, `STATE.md`, `GAME.md`, related `DECISIONS.md`, and the active `SPRINT.md`. Verify sprint ID, agreed goal and acceptance checks. Inspect relevant project tree/readme/code **read-only**, excluding secrets.
