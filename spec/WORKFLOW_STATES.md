@@ -44,6 +44,12 @@ Phase 02 will define exact Markdown headings; logically every `STATE.md` must pr
 
 Agent assertions alone may not populate approval evidence fields. Each signed gate must identify an actual human response, review, or external approval artifact.
 
+### Conversational modes versus persisted state
+
+ADDF Light defaults to **continuous-session operation**: Research, Design, planning, authorized implementation, refinement and human acceptance may happen in **one visible conversation**. “Switch to Research” selects a **capability/procedure**, not a new session and not necessarily a persisted status transition. The actual `lifecycle_stage` and `sprint_status` record verified progress using the existing state inventory. A brief read-only diagnosis during implementation need not move the sprint back to `discovering`.
+
+“Switch to Develop” while Gate I is missing or stale **must not** transition to `implementing` or touch game code. Once the human explicitly approves the exact current plan and source state matches, the agent may continue in the **same thread**. `paused` is for genuine work blockage/interruption, not the ordinary conversational pause for Gate D, I or A. See [single entry-point router](../prompts/ROUTE.md).
+
 ## 4. Lifecycle transition protocol
 
 On every proposed transition, the agent must:
@@ -121,6 +127,10 @@ On interruption:
 4. If the status conflicts with authorization, **prefer the safer restriction** and ask for clarification.
 5. An agent cannot resume directly into `implementing` unless a still-valid written authorization covers exactly the current plan and files; otherwise return to `awaiting_approval`.
 6. If previous chat or tool memory disagrees with repository records, stop and reconcile; neither stale chat nor stale files should silently override fresh human instructions.
+
+### Same visible thread versus new provider backend
+
+A host may preserve one user-visible thread while creating a new **internal provider session** to switch Codex, Gemini or another model. The incoming agent checks real files, branch/worktree and Gate I before writes; transferred chat text is not independent approval. If the host cannot retain a visible thread, use file-first RESUME in a new chat without claiming the framework controls host capabilities. Switching workflow capability within one agent should not force a new session.
 
 ## 10. Cross-agent handoff
 
