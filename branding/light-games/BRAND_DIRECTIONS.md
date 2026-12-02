@@ -29,6 +29,8 @@ The original ADDF design guide at `docs/_PDF/style Guide/Brand Identity.html` de
 
 **Grid language:** simple geometric cards, subtle tile/pixel motifs, 8-point spacing and generous margins. The logo should still read without a tagline, code grid or background.
 
+**Calculated contrast (WCAG relative luminance formula; these are color-pair calculations, not completed visual/UI tests):** ink on paper **16.69:1**, pond on paper **8.55:1**, paper on ink **16.69:1**, light mint on ink **12.76:1**. **Yolk on paper is only 1.45:1**, so yolk should *not* be used for small text or unlabeled thin controls on the warm paper background. Draft icons must still be tested at actual sizes and rendered states.
+
 ## 3. Two design directions
 
 ### A — Play Circuit (recommended proposal)
