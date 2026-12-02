@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" width="280" height="160" role="img" aria-labelledby="title desc">
+  <title id="title">ADDF Light Games — Pixel Duck concept</title>
+  <desc id="desc">Chunky left-facing duck in a minimalist 2D sprite silhouette with a game controller-style wing and square trail.</desc>
+  <!-- Draft alternative. Game/sprite-forward direction, NOT an approved final logo. -->
+  <path fill="#F5C518" stroke="#14110D" stroke-width="4" stroke-linejoin="round"
+    d="M56 72 L42 72 L42 48 L54 48 L54 28 L72 28 L72 16 L108 16
+       L108 27 L125 27 L125 45 L139 45 L139 62 L165 62
+       L165 71 L190 71 L190 81 L212 81 L212 97 L226 97
+       L226 123 L211 123 L211 138 L182 138 L182 148
+       L64 148 L64 139 L44 139 L44 128 L30 128 L30 103
+       L42 103 L42 85 L14 77 L14 62 Z"/>
+  <rect x="79" y="35" width="12" height="12" rx="2" fill="#14110D"/>
+  <rect x="93" y="95" width="67" height="29" rx="12" fill="#1B4D3E"/>
+  <path fill="#F6F1E4" d="M109 100 h8 v7 h7 v7 h-7 v7 h-8 v-7 h-7 v-7 h7 Z"/>
+  <circle cx="146" cy="104" r="4" fill="#F6F1E4"/>
+  <circle cx="139" cy="113" r="4" fill="#F6F1E4"/>
+  <rect x="236" y="82" width="16" height="16" fill="#1B4D3E"/>
+  <rect x="258" y="105" width="11" height="11" fill="#1B4D3E"/>
+  <rect x="238" y="129" width="13" height="13" fill="#1B4D3E"/>
+</svg>
