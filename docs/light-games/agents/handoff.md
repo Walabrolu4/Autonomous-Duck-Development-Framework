@@ -18,6 +18,12 @@ Use after a long pause, switching from browser chat to a home coding agent, swap
 
 A remembered “we were approved yesterday” is insufficient when the current `PLAN.md` has changed.
 
+## Same visible T3 Code thread versus a different model session
+
+Switching **workflow capability** in one running agent uses [continuous-session routing](../guides/continuous-session.md) without restarting. Switching **providers** (for example, Codex → Google Antigravity) may keep the *same visible thread* but start a new provider-internal session and transfer selected context. The receiving model must independently reread safe project files, verify the exact branch/worktree and current Gate D/I/A evidence, and stop if it detects an incomplete or stale plan. Thread continuity is **not** a permission record.
+
+If T3 Code or another host cannot retain the visible thread for a provider switch, test file-first resumption in a new chat as a **separate fallback**. Do not falsely report a same-thread success. [T3 Code guide](t3-code.md) and [live compatibility matrix](../quality/cross-provider-testing.md) describe reproducible checks.
+
 ## Handoff packet when coordinating multiple agents
 
 A temporary handoff should contain:
@@ -56,4 +62,4 @@ Record any real decisions, new blockers, actual changed paths/tests, last valid 
 
 ## Related
 
-[RESUME prompt](../../../prompts/RESUME.md) · [Coordinator playbook](../../../integrations/openclaw/COORDINATOR_PLAYBOOK.md) · [Current state](../reference/file-reference.md)
+[T3 Code](t3-code.md) · [Cross-Provider Tests](../quality/cross-provider-testing.md) · [RESUME prompt](../../../prompts/RESUME.md) · [Coordinator playbook](../../../integrations/openclaw/COORDINATOR_PLAYBOOK.md) · [Current state](../reference/file-reference.md)
