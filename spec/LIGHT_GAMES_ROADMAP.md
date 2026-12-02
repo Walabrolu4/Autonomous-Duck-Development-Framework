@@ -21,7 +21,7 @@
 | **7B.1** | **Continuous-session workflow controller** | **Implemented candidate / manual review pending** | Router, prompts, starter instructions and static checks; human verifies live same-chat mode changes |
 | **7B.2** | **Provider-neutral skills and optional integrations** | **Implemented candidate / manual review pending** | One canonical shared skill, Codex + Google Antigravity + optional T3 documentation; user tests pending |
 | **7B.3** | **Same-thread compatibility test, regression coverage and documentation refresh** | **Implemented candidate / live review pending** | New synthetic tests, reproducible live matrix, 46-chapter wiki/manual; actual Codex/Gemini session remains unverified |
-| **8** | Branding and ADDF Light Games logo | **Exploratory brand design authorized; human Gate D pending** | Reversible identity concepts; no production brand acceptance yet |
+| **8** | Branding and ADDF Light Games logo | **Two SVG concepts drafted / human Gate D pending** | Compare Play Circuit vs Pixel Duck; refine approved direction before Stage 9 |
 | 9 | Light-specific website and distribution | **Not started** | Separate preview, no accidental full-ADDF site overwrite |
 | 10 | Final installation, cross-provider and release acceptance | **Not started** | v1.0 readiness and explicit release authorization |
 
@@ -34,6 +34,17 @@
 - **Current permission:** Stage 8 exploratory brand direction and draft assets only, with **human Gate D not yet granted**. Stage 9 public website and Stage 10 release remain separate work with independent approval.
 - **Outstanding evidence:** Real Codex, Antigravity and T3 same-thread handoff, stale/denied Gate I, human playtest; none should be marked passed due to CI.
 - **Release truth:** Brand design is separable from software compatibility. A logo can be drafted while a runtime integration remains unverified. No public “verified Codex ↔ Gemini” claim until supported by actual live checks.
+
+### Stage 8 brand concept candidate
+
+The first Stage 8 draft now includes:
+- [Brand direction brief](../branding/light-games/BRAND_DIRECTIONS.md): identity goals, inherited ADDF palette/typography, accessibility and selection criteria
+- [Play Circuit](../branding/light-games/concepts/play-circuit-lockup.svg): an evolution of the original duck and circuit mark into a playable game symbol
+- [Pixel Duck](../branding/light-games/concepts/pixel-duck-lockup.svg): a stronger sprite/gamepad-inspired alternative
+- [Draft token stylesheet](../branding/light-games/tokens.draft.css) and [Stage 8 human Gate D review](../branding/light-games/STAGE_08_REVIEW.md)
+- [Stage 8 static safety and SVG tests](../scripts/tests/test_brand_concepts.py), to be checked in branch-only CI
+
+These assets are **drafts**, not accepted final branding. No public website, previous brand file, or protected `main` source is updated. Owner selects one direction (or requests revision) **before final responsive logo variants and Stage 9**.
 
 ## 2. Why this is a separate pre-branding stage
 
