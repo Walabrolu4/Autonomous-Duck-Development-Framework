@@ -61,6 +61,12 @@ Stage 2 defines the exact headings, enums, IDs and fields: [Project File Contrac
 
 ## Optional provider adapters
 
+**Recommended: one installable skill for both Codex and Google Antigravity.** Copy [the canonical provider-neutral skill](../integrations/shared/skills/addf-light-games/SKILL.md) to your game project at `.agents/skills/addf-light-games/SKILL.md`. This is the same file for both providers; no separate Gemini-specific game-project skill is needed. The [integration matrix](../integrations/LIGHT_GAMES.md) explains supported sign-ins and validation limits.
+
+- [Google Antigravity](../integrations/antigravity/README.md) — official Antigravity runtime, native Google account sign-in, shared skill.
+- [T3 Code](../integrations/t3-code/README.md) — optional Codex/Antigravity conversation interface with provider-specific authentication; host features must be verified.
+
+
 - [Claude Code](../integrations/claude-code/README.md) — project-level skill under `.claude/skills/addf-light-games/`.
 - [Codex](../integrations/codex/README.md) — project-level skill under `.agents/skills/addf-light-games/`.
 - [OpenClaw](../integrations/openclaw/README.md) — optional workspace skill and coordination guardrails.
