@@ -21,7 +21,7 @@ Original concepts remain in `concepts/` for comparison, unchanged.
 | Primary responsive vector sources | **six SVG variants drafted for review** |
 | Tiny icon variant | **drafted** — no observed-size pass yet |
 | Real PNG/browser/font rendering at 24/32/128/360/900 px | **pending** |
-| SVG/security automated validation | **passed on prior revision (run #101); mobile variant test pending next CI** |
+| SVG/security automated validation | **passed on mobile-variant test commit (run #104); browser visual review still pending** |
 | Human final-artwork sign-off | **pending** |
 | Stage 9 website/distribution | **not started / separate approval** |
 | Stage 7 compatibility tests | **deferred; never passed by branding** |
@@ -51,3 +51,7 @@ Original concepts remain in `concepts/` for comparison, unchanged.
 GitHub Actions **run #97** (`46966154252`) for commit `2766e9e0d0f8717b600da5d86ea4c65d4896425c` completed with **success**. The Stage 3 template check, Stage 7 manual/link checks, Python regression suite, and Stage 5 JavaScript synthetic suite all completed successfully. This establishes **automated structural validation of that commit**, not browser visual acceptance, nor Stage 7 live provider compatibility. Later documentation/proof-sheet commits require their own checks where applicable.
 
 Workflow: https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/46966154252
+
+## Mobile variant automated checkpoint
+
+GitHub Actions [run #104](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/46969602930) completed successfully for commit `47c3959ce5d3112fce8551fdc8a1cf763036ee6f`, including the added mobile SVG structural checks. This verifies static tests only; it is **not** an actual 24/32/360 px visual approval or a Stage 7 live compatibility result.
