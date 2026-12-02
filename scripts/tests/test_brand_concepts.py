@@ -68,7 +68,12 @@ class LightBrandDraftTests(unittest.TestCase):
                             self.assertTrue(HEX_COLOR.fullmatch(value),
                                             f"{path.name}: invalid {attr}={value!r}")
                             self.assertIn(value.upper(), {v.upper() for v in COLORS})
-                self.assertIn("#F5C518", path.read_text(encoding="utf-8"))
+                # Monochrome is intentionally ink/paper only; require yolk
+                # in the chromatic versions, not in the print variant.
+                if path.name != "play-circuit-mono.svg":
+                    self.assertIn("#F5C518", path.read_text(encoding="utf-8"))
+                else:
+                    self.assertNotIn("#F5C518", path.read_text(encoding="utf-8"))
 
     def test_selected_direction_and_review_gate(self):
         guide = (BRAND / "BRAND_DIRECTIONS.md").read_text(encoding="utf-8")
