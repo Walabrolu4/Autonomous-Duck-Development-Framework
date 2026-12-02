@@ -29,7 +29,9 @@ The framework has **five user-visible lifecycle stages**: Research → Design / 
 | Session context is lost, host/provider/worktree changes or history is disputed | [RESUME](RESUME.md), then the verified next procedure | Reconcile source files and evidence; no inherited blanket permission |
 | User says pause, conflicting instructions, secrets risk, unknown approval | Safe stop/reconciliation | No additional effects pending resolution |
 
-**Switching workflow mode is not Gate I.** A provider change, host permission grant, or active-thread continuation is **not** Gate I either.\n\n**Prioritize the user's request without confusing it with authorization.** “Investigate a bug” allows diagnosis; “fix it” is not a substitute for a specific current Gate I. “Go to Develop mode” does not change `authorized: no` to `yes`. “It looks good” after a technical build does not prove Gate A without a real user verdict.
+**Switching workflow mode is not Gate I.** A provider change, host permission grant, or active-thread continuation is **not** Gate I either.
+
+**Prioritize the user's request without confusing it with authorization.** “Investigate a bug” allows diagnosis; “fix it” is not a substitute for a specific current Gate I. “Go to Develop mode” does not change `authorized: no` to `yes`. “It looks good” after a technical build does not prove Gate A without a real user verdict.
 
 ## Switching modes within one conversation
 
