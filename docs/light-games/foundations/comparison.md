@@ -28,8 +28,8 @@ Consult this before choosing a methodology, explaining the game-focused adaptati
 | **User questioning** | Formal research/design workflows | Guided discovery: one consequential question at a time by default |
 | **Learning focus** | Engineering rigor, repeatability and auditability | Those goals **plus explicit game-design learning and playtest predictions** |
 | **Example deliverable** | General mini-task-tracker example and engineering artifacts | Dependency-free browser Duck Dodge pilot with real tests, plus onboarding/adoption exercises |
-| **Model integrations** | Model-agnostic prompt catalog | Nine lifecycle prompts and optional Claude Code, Codex, OpenClaw skill adapters |
-| **Automated validation** | Full-ADDF checklists and governance procedures | Python structural validator and branch-only CI; warns that human consent cannot be authenticated |
+| **Model integrations** | Model-agnostic prompt catalog | One continuous-session router, nine internal procedures, shared Codex/Google Antigravity skill, and optional T3 Code/Claude/OpenClaw adapters |
+| **Automated validation** | Full-ADDF checklists and governance procedures | Python structural validator, branch-only CI and synthetic cross-provider gate predicates; live provider behavior and human consent still require independent verification |
 | **Documentation depth** | Extensive wiki and long consolidated reference | Extensive dedicated wiki and generated single-document manual, **without forcing every chapter into normal workflow** |
 | **Suitable scale** | Broad work, multi-team delivery, governance-heavy/high-risk projects | Prototypes, learning, smaller game projects and bounded playable feature increments |
 | **Relationship** | Independent canonical edition on `main` | Separate branch `ADDF_light_games`; **not** an automatic merge or replacement |
