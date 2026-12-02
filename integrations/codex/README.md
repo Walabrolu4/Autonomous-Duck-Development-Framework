@@ -9,6 +9,8 @@
 
    `.agents/skills/addf-light-games/SKILL.md`
 
+   This is the **same file Google Antigravity uses**. The older `integrations/codex/skills/addf-light-games/SKILL.md` remains as a compatibility adapter for existing users; new installations should use the shared version. Do not install both under competing names.
+
 3. For an **existing game**, review any existing `AGENTS.md`, `.agents/skills` directory and security policies first. Never overwrite a same-name skill or instructions silently.
 4. Open Codex from the game's repository. Invoke the installed skill explicitly (for example by mentioning **`$addf-light-games`** where supported), or ask “Use the ADDF Light Games skill to resume this project and stop at the next approval gate.”
 5. Confirm its response references the correct `SECURITY.md`, `AGENTS.md`, `STATE.md`, sprint and plan revision. The tool still needs ordinary host permissions **and** specific human Gate I for implementation.
