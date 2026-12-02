@@ -25,7 +25,7 @@ Design drafts game intent, decision options, `SPRINT.md`, `PLAN.md` and relevant
 
 Develop is the only capability that may modify game implementation, and **only** within a human-approved Gate I revision/scope. This applies even when the user-facing stage is “Refine.”
 
-One model may move between capabilities, but it must respect their boundaries.
+One model may move between capabilities **in the same visible conversation**, but it must respect their boundaries. Human gates pause unsafe work within that thread; they do not require a fresh session. A provider switch may create a different internal context even when the UI keeps one visible chat. See [continuous-session operation](../guides/continuous-session.md).
 
 ## One-model versus many-agent setup
 
@@ -58,4 +58,4 @@ A Codex agent is told, “Continue the duck game.” It opens `STATE.md` and fin
 
 ## Related
 
-[Permissions](permissions.md) · [Handoffs](handoff.md) · [File reference](../reference/file-reference.md)
+[Continuous Session](../guides/continuous-session.md) · [Cross-Provider Tests](../quality/cross-provider-testing.md) · [Permissions](permissions.md) · [Handoffs](handoff.md) · [File reference](../reference/file-reference.md)
