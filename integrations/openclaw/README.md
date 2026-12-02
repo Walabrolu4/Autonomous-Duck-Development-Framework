@@ -24,6 +24,8 @@
 - https://docs.openclaw.ai/tools/skills
 - https://docs.openclaw.ai/tools/creating-skills
 
+**Subscription and provider boundary:** OpenClaw is an advanced optional coordinator, **not** the default route for Codex + Google AI Pro consumer subscriptions. Never extract/bridge consumer OAuth credentials, treat a personal subscription as a raw Gemini API key, or imply that copying this skill provides supported third-party account access. Using the official unmodified Antigravity runtime through supported interfaces is a separate provider-specific decision and must comply with Google's current policies (https://antigravity.google/docs/faq). The shared skill and [T3 Code guide](../t3-code/README.md) are recommended for subscription-first interactive use.
+
 ## Coordination boundary
 
 The agent may assist with:
