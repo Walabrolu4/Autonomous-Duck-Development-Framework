@@ -18,10 +18,10 @@ Original concepts remain in `concepts/` for comparison, unchanged.
 | Check | State |
 | --- | --- |
 | Human direction choice | **selected** — Play Circuit |
-| Primary responsive vector sources | **drafted for review** |
+| Primary responsive vector sources | **six SVG variants drafted for review** |
 | Tiny icon variant | **drafted** — no observed-size pass yet |
 | Real PNG/browser/font rendering at 24/32/128/360/900 px | **pending** |
-| SVG/security automated validation | **not claimed** until tests run |
+| SVG/security automated validation | **passed on prior revision (run #101); mobile variant test pending next CI** |
 | Human final-artwork sign-off | **pending** |
 | Stage 9 website/distribution | **not started / separate approval** |
 | Stage 7 compatibility tests | **deferred; never passed by branding** |
@@ -35,6 +35,10 @@ Original concepts remain in `concepts/` for comparison, unchanged.
 - Structural tests now check SVG XML structure, accessible title/description references, forbidden active/external content, brand color syntax, lockup edition text, compact icon simplicity and preserved Stage 7 backburner.
 - **Validation result:** checks authored and committed, but no successful CI run or raster/browser rendering has been verified in this review. Do not mark a visual or CI pass merely because tests were added.
 - Next Stage 8 gate: view the actual assets in target contexts, fix any optical/clipping errors and receive explicit final human artwork approval. Stage 9 remains separate.
+
+## GitHub-friendly visual review
+
+[GitHub-renderable review board](PLAY_CIRCUIT_VISUAL_REVIEW.md) now displays actual SVGs in Markdown because GitHub's HTML blob view shows markup rather than executing the proof sheet. A separate [360-unit mobile lockup](play-circuit-mobile.svg) was added to avoid scaling the desktop design to mobile. Browser observations and human sign-off are still pending.
 
 ## Browser proof sheet
 
