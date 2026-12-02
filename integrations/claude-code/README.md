@@ -15,7 +15,7 @@
 
 3. Optionally copy [`CLAUDE.md.example`](CLAUDE.md.example) to a new game-project `CLAUDE.md` **only if it does not already exist**. If one exists, merge a small pointer manually after review. This bridges automatic project guidance to the `AGENTS.md` policy.
 4. Open Claude Code from the game project. Ask it to use **`/addf-light-games`**, or check whether the skill is offered when relevant. If your version has different discovery behavior, follow the vendor documentation.
-5. For each stage, explicitly ask for the next action such as “Use ADDF Light Games to discover one small playable sprint.” A skill invocation does **not** grant permission to implement. It must stop for Gate D, Gate I and Gate A.
+5. Within the same visible conversation, ask to switch Research → Design → Plan → authorized Develop → Refine → Acceptance. No new chat is required for each stage. For example, explicitly ask for the next action such as “Use ADDF Light Games to discover one small playable sprint.” A skill invocation does **not** grant permission to implement. It must stop for Gate D, Gate I and Gate A.
 
 **Current official reference:** https://code.claude.com/docs/en/skills
 
