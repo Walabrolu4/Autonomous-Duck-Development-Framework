@@ -21,6 +21,8 @@
 
 No auto-installer, shell command, host-permission change or network access is included. If user project `.claude/` already contains files, copy only the reviewed new skill path, and don't overwrite other skills.
 
+**Optional status:** Claude Code is not required for ADDF Light or the Codex + Gemini setup. Claude-specific skill discovery remains a thin opt-in adapter under `.claude/skills`, while the **recommended shared Codex/Antigravity skill** is distributed at [../shared/skills/addf-light-games/SKILL.md](../shared/skills/addf-light-games/SKILL.md). Do not install a second conflicting project-brain authority.
+
 ## What the skill actually does
 
 - Reads `SECURITY.md`, then `AGENTS.md`/`STATE.md` and relevant project files.
