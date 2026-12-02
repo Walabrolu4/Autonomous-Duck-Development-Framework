@@ -1,6 +1,6 @@
 # Prompt Catalog: What to Ask the Agent Next
 
-The nine **agent-neutral lifecycle prompts** live under the framework distribution's `prompts/` directory. They're useful as copyable instructions in ordinary chat and as a common contract behind optional provider skills.
+The [ROUTE controller](../../../prompts/ROUTE.md) is the **single conversational entry point** for the nine agent-neutral lifecycle procedures under `prompts/`. A user can change capabilities **in one visible conversation** without manually starting a new chat for each prompt. The stage prompts are internal safe procedures. They're useful as copyable instructions in ordinary chat and as a common contract behind optional provider skills.
 
 ## When to use
 
@@ -24,7 +24,7 @@ The [canonical prompt catalog](../../../prompts/LIGHT_GAMES.md) links to all nin
 
 ## How to select one prompt
 
-Do **not** automatically chain START→DISCOVER→RESEARCH→DESIGN→PLAN→IMPLEMENT→ACCEPT in a single autonomous run. Choose the prompt that matches the **verified** status in `STATE.md` and stop at the next meaningful gate.
+**A gate pause stays in the same conversation.** Do **not** automatically chain START→DISCOVER→RESEARCH→DESIGN→PLAN→IMPLEMENT→ACCEPT through human approvals. Choose the prompt that matches the **verified** status in `STATE.md` and stop at the next meaningful gate.
 
 For example, `awaiting_approval` means show `PLAN.md` and request Gate I; it does not mean “IMPLEMENT as soon as the agent sees a plan file.”
 
@@ -37,7 +37,8 @@ If no file tools exist, the assistant supplies proposed Markdown and explicit li
 ## Provider adapters
 
 - Claude Code: optional skill in `.claude/skills/addf-light-games/SKILL.md`.
-- Codex: optional skill in `.agents/skills/addf-light-games/SKILL.md`.
+- **Codex and Google Antigravity:** the **same canonical skill** from [shared provider-neutral distribution](../../../integrations/shared/skills/addf-light-games/SKILL.md) in `.agents/skills/addf-light-games/SKILL.md`.
+- **T3 Code:** optional UI for both providers. A same-visible-thread provider switch may start a new internal session and must revalidate source and human Gate I. See [T3 Code](../agents/t3-code.md).
 - OpenClaw: optional workspace skill and coordinator playbook.
 
 Each adapter is a host-friendly wrapper, not an independent approval authority or proof of live integration testing. Check that your installed host actually discovers and follows the skill before relying on it.
@@ -52,4 +53,4 @@ Each adapter is a host-friendly wrapper, not an independent approval authority o
 
 ## Related
 
-[Model-neutral catalog](../../../prompts/LIGHT_GAMES.md) · [Agent contract](../agents/operating-contract.md) · [Quick reference](../guides/quick-reference.md)
+[ROUTE Controller](../../../prompts/ROUTE.md) · [Continuous Session](../guides/continuous-session.md) · [Cross-Provider Tests](../quality/cross-provider-testing.md) · [Model-neutral catalog](../../../prompts/LIGHT_GAMES.md) · [Agent contract](../agents/operating-contract.md) · [Quick reference](../guides/quick-reference.md)
