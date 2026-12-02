@@ -22,8 +22,10 @@ import build_light_manual as manual
 class ManualBuildTests(unittest.TestCase):
     def test_manifest_contains_complete_wiki(self):
         pages = manual.source_pages()
-        self.assertEqual(len(pages), 42)
+        self.assertEqual(len(pages), 46)
         self.assertIn("reference/remote-development.md", pages)
+        for required in ("guides/continuous-session.md", "agents/antigravity.md", "agents/t3-code.md", "quality/cross-provider-testing.md"):
+            self.assertIn(required, pages)
         self.assertEqual(pages[0], "index.md")
         self.assertIn("foundations/comparison.md", pages)
         self.assertIn("quality/validation.md", pages)
