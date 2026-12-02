@@ -27,3 +27,11 @@ Original concepts remain in `concepts/` for comparison, unchanged.
 | Stage 7 compatibility tests | **deferred; never passed by branding** |
 
 [Backburner](../../spec/LIGHT_GAMES_BACKBURNER.md) · [Compatibility issue #4](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/issues/4).
+
+## Follow-up refinement (December 2, 2026)
+
+- Corrected the reversed SVG's malformed whitespace-prefixed stroke color. The dark lockup now declares a valid `#F6F1E4` stroke.
+- Extended `scripts/tests/test_brand_concepts.py` from the four initial concepts to all five responsive Play Circuit assets plus the original four concept SVGs.
+- Structural tests now check SVG XML structure, accessible title/description references, forbidden active/external content, brand color syntax, lockup edition text, compact icon simplicity and preserved Stage 7 backburner.
+- **Validation result:** checks authored and committed, but no successful CI run or raster/browser rendering has been verified in this review. Do not mark a visual or CI pass merely because tests were added.
+- Next Stage 8 gate: view the actual assets in target contexts, fix any optical/clipping errors and receive explicit final human artwork approval. Stage 9 remains separate.
