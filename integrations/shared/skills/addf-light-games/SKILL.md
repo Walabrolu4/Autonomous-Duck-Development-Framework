@@ -50,6 +50,6 @@ Tools, sandbox settings, a provider sign-in, cross-model handoff text, synthetic
 
 State the **verified lifecycle/sprint status**, chosen procedure, human gate evidence (or pending), exact authorized scope (or none), actual file/command/test evidence (or not verified), blockers, and **one next safe human action**.
 
-If the distributing framework repository's [ROUTE controller](../../../prompts/ROUTE.md) is available, follow its fuller detailed routing examples. **Do not assume the framework repository is installed in a game project**; this skill and its game's six core project-brain files must remain usable independently. The optional detailed prompt catalog is supplementary, not a different source of authority.
+If the distributing framework repository's [ROUTE controller](../../../../prompts/ROUTE.md) is available, follow its fuller detailed routing examples. **Do not assume the framework repository is installed in a game project**; this skill and its game's six core project-brain files must remain usable independently. The optional detailed prompt catalog is supplementary, not a different source of authority.
 
 **No automatic background work, no hidden credentials, no forced model router.** The methodology is model-neutral; provider invocation is always an optional host integration.
