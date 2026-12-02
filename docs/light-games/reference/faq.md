@@ -58,7 +58,7 @@ Yes, through a **read-only audit and reviewed migration**. Don't overwrite exist
 
 ## What about Claude Code, Codex and OpenClaw?
 
-All are optional integrations. Stage 4 created skill adapters; Stage 5 live host-specific runtime validation remains pending. OpenClaw's coordinator does not automatically provision remote computer access or uninterrupted background jobs.
+The methodology remains provider-neutral. Codex and Google Antigravity can use the [same shared project skill](../../../integrations/shared/skills/addf-light-games/SKILL.md); T3 Code is an optional multi-provider interface. Claude Code and OpenClaw remain optional, not required for subscription-first development. **Live host installation and provider-switch tests are not certified by documentation or CI alone.** OpenClaw's coordinator does not provision remote access or background jobs simply because its skill exists.
 
 ## Must I use GitHub?
 
