@@ -206,7 +206,7 @@ def build_manual(chapters: list[str]) -> str:
         "",
         "**Edition:** ADDF Light Games · **Branch:** `ADDF_light_games`",
         "**Documentation authority:** Approved `spec/` contracts take precedence over explanatory wiki text.",
-        "**Publication status:** Stage 7 documentation candidate; not a claim of live Claude/Codex/OpenClaw validation.",
+        "**Publication status:** Stage 7B.3 documentation candidate; live Codex/Antigravity/T3 handoffs and human acceptance remain unverified.",
         "",
         "## Contents",
         "",
