@@ -14,6 +14,10 @@ Use this skill **inside the user's game project** after the human has intentiona
 3. Read `GAME.md`, `DECISIONS.md`, `planning/BACKLOG.md`, and active `planning/sprints/sprint-NNN/{SPRINT.md,PLAN.md,REVIEW.md}` as needed.
 4. Verify actual project branch, current sprint, the last **human** gate response, authorized plan revision, test evidence, and outstanding blockers. Memory and predecessor chat aren't approvals.
 
+## Stay in one conversation
+
+A mode change **does not require starting a new visible chat**. Select the next safe Research, Design, planning, authorized Develop, Refine or Acceptance procedure within the existing conversation. A Gate D/I/A “stop” pauses the current unsafe operation until the actual human answers *in the same thread*. Do not confuse this with self-authorizing work or automatically chaining through approvals. The project `AGENTS.md` and the shared ADDF Light methodology remain authoritative.
+
 ## Select one stage; do not one-shot
 
 **Research → Design / Ideation → Implement → Refine → Acceptance**; resume from verified state rather than starting over.
