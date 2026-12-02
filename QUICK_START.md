@@ -110,6 +110,10 @@ Research → Design / Ideation → Implement → Refine → Acceptance
               Gate D             Gate I               Gate A
 ```
 
+## Optional shared Codex + Gemini skill
+
+ADDF Light works in plain Markdown without any special integration. If you use Codex, Google Antigravity or both, you may optionally copy **one** [provider-neutral skill](integrations/shared/skills/addf-light-games/SKILL.md) to your **game project** at `.agents/skills/addf-light-games/SKILL.md`. Both supported agent runtimes discover that path; their user accounts remain separately authenticated. You do not need two separate methodology skills, a Claude subscription, OpenClaw, T3 Code or a third-party OAuth proxy. See the [full integration matrix](integrations/LIGHT_GAMES.md) and [T3 Code guide](integrations/t3-code/README.md).
+
 ## How to resume next time
 
 Start a new session with:
