@@ -1,10 +1,11 @@
 # ADDF AI tool catalog
 
-Version: 1.0  
+Version: 1.1  
 Catalog created: 2026-12-01 (America/New_York)  
 Latest successful discovery roundup imported: 2026-11-30  
 Last daily research check: not yet run with this catalog  
 Entries: 43
+Maintained on: `ADDF_light_games` and `main`
 
 The spreadsheet-friendly source of truth is `research/ai-tools.csv`. Open it in Excel, Numbers or Google Sheets; import as UTF-8 comma-separated data if your regional settings use a different separator. This Markdown table mirrors the same five columns for reading in GitHub and handing off between agents.
 
@@ -65,3 +66,4 @@ After each successful daily run, append genuinely useful discoveries, update mat
 ## Maintenance record
 
 - 2026-12-01: Created version 1.0; imported 43 historical/baseline entries. This migration did not perform a new discovery search.
+- 2026-12-01: Version 1.1: publish this catalog and its reusable procedure to both `ADDF_light_games` and `main`; recurring updates must be committed and pushed, with `main` changes submitted through a catalog-only pull request.
