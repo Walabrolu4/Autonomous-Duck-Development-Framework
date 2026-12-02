@@ -1,41 +1,67 @@
-# ADDF Light Games — Optional Agent Integrations
+# ADDF Light Games — Model-agnostic Agent Integrations
 
-**Stage 4 candidate · pending human verification.**
+**Stage 7B.2 implemented candidate · live provider validation and human review pending.**
 
-The canonical workflow is **provider-neutral**: [9 lifecycle prompts](../prompts/LIGHT_GAMES.md), [six initial game-project files](../starter-kit/LIGHT_GAMES.md), and the sprint `SPRINT.md` / `PLAN.md` / `REVIEW.md` pack.
+ADDF Light Games is a **Markdown-based game-development workflow**, not an AI model subscription or mandatory orchestrator. Its authority lives in the game's `SECURITY.md`, `AGENTS.md`, `STATE.md`, real `DECISIONS.md`, and active `SPRINT.md` / `PLAN.md` / `REVIEW.md`. The [ROUTE controller](../prompts/ROUTE.md) describes continuous-session operation, with the same human **Gate D, Gate I, Gate A** regardless of model or UI.
 
-The following adapters are **opt-in**. They make the method discoverable inside an AI coding/coordination environment; they do **not** add new project permissions, auto-approve changes, run an engine, host the project or provide a functioning remote-agent setup by themselves.
+## The default: one shared skill for Codex and Antigravity
 
-| Environment | What Stage 4 includes | Destination in **game project** | What remains manual |
+**Canonical installable skill:** [`shared/skills/addf-light-games/SKILL.md`](shared/skills/addf-light-games/SKILL.md).
+
+Copy this **one file** to the *game* repository at `.agents/skills/addf-light-games/SKILL.md`. Both Codex and Google's official Antigravity runtimes support project-scoped skills in `.agents/skills/` (see their published docs below). You do **not** need a second provider-branded skill directory in the game, or to open a new chat merely to change Research/Design/Develop capability.
+
+The game project's root `AGENTS.md` remains independently sufficient for safe operation even if the installed agent cannot discover optional skills.
+
+## Provider choices
+
+| Host/provider | Installation | Account approach | Status |
 | --- | --- | --- | --- |
-| [Claude Code](claude-code/README.md) | Agent Skill + optional CLAUDE.md bridge | `.claude/skills/addf-light-games/SKILL.md` | Install/copy, review instructions, invocation, actual tests |
-| [Codex](codex/README.md) | Agent Skill | `.agents/skills/addf-light-games/SKILL.md` | Install/copy, invoke/confirm skill, permission prompts |
-| [OpenClaw](openclaw/README.md) | Workspace Skill + guarded coordinator playbook | `<workspace>/skills/addf-light-games/SKILL.md` | Configure trusted workspace, tool access, remote delegation |
-| No integration | Plain text Markdown prompts and project brain | Only the six minimal files | Paste prompts, apply proposed file edits |
+| [Codex](codex/README.md) | **Shared skill** at `.agents/skills/addf-light-games/SKILL.md` | Supported first-party ChatGPT/Codex login; check the plan/host | Documented; live local setup not verified here |
+| [Google Antigravity](antigravity/README.md) | **Same shared skill** at the **same path** | Official unmodified Antigravity runtime + supported Google sign-in | Documented; live local setup not verified here |
+| [T3 Code](t3-code/README.md) | Optional client for the shared skill and separate Codex/Antigravity provider sessions | Provider-native ChatGPT and Google sign-ins; no credential copying | Documented; same-thread switch not yet live tested |
+| [Claude Code](claude-code/README.md) | Optional `.claude/skills/addf-light-games/SKILL.md` adapter | First-party Claude login when desired | Existing optional adapter; not required |
+| [OpenClaw](openclaw/README.md) | Optional advanced coordinator skill + playbook | Provider-specific supported auth; **never reuse extracted Google consumer tokens** | Advanced optional, not default |
+| No integration/manual chat | Six core project Markdown files and prompt catalog | No special provider/plugin/account required to **plan** | Supported method; execution depends on tooling |
 
-**Important:** `AGENTS.md` inside a user's game project has the core policy. Provider skills are thin **bridges**, not a competing authority or a way to circumvent Gate I. If an assistant has persistent memory, ignore stale remembered approvals when repository evidence disagrees.
+**No automatically installed accounts, runtimes, background services, model routers, APIs, secrets, or remote machines.** The skill is **declarative**: installing it doesn't grant access to source files, commands, subscriptions, or tool permissions.
 
-## Security and permissions
+## Authorization and model handoffs
 
-1. Read `SECURITY.md` before loading additional game files; never ingest `.env`, private keys, secrets, unrelated home directories or user-specific credentials.
-2. Before source edits, verify active sprint ID, `PLAN.md` revision, exact allowed operations/commands and an **actual human Gate I** response.
-3. For special operations (public deploy, network transfer, purchases, credential handling, destructive commands or branch merges), require explicit **additional** authorization.
-4. Treat subagents as delegates, not approvers. The coordinator cannot approve on the user's behalf; each worker receives a bounded, already-authorized task.
-5. If adapters or permissions conflict with the project `SECURITY.md`/`AGENTS.md`, stop and request human resolution. Tool availability ≠ consent.
+1. Always read `SECURITY.md` first; never open secret/private files excluded by it.
+2. Before any source edits, verify the human's exact current `PLAN.md` Gate I and real Git branch/worktree. A model/provider switch cannot transfer or renew stale approval.
+3. “Switch to Develop” **without valid Gate I** is a request to show the plan and wait, not permission to implement.
+4. A T3 Code provider switch may keep the **visible** thread while starting a new **internal** agent session and transferring selected context. Re-read durable files and approval records regardless of chat carry-over.
+5. Human playtesting and actual Gate A are separate from synthetic tests, compilation, or agent confidence.
+6. External effects (deployment, credential handling, destructive commands, purchases, merges, network exposure) need separate explicit consent.
 
-## Compatibility and validation
+## Consumer-subscription boundaries
 
-The vendor skill formats are based on currently documented project/workspace skill directories and `SKILL.md` with YAML `name`/`description` metadata. Sources:
+- T3 Code's [Codex documentation](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-codex.md) describes ChatGPT plan/CLI sign-in.
+- Its [Antigravity documentation](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-antigravity.md) describes Google's official runtime and Google account sign-in.
+- Google's [Antigravity FAQ](https://antigravity.google/docs/faq) permits supported use of the **unmodified official runtime** (including ACP), but prohibits extracted/reused subscription credentials outside the runtime, bypassing/altering it, and repurposing it as a raw model proxy. This framework **does not** provide such a proxy or promise limitless cross-provider delegation.
+- A paid Google AI subscription isn't a direct Gemini model API key in an arbitrary third-party harness. If direct model API access is required, it is a **separate optional billing decision** outside the core workflow.
+- Authentication availability, quotas, provider choices and host features can change. Verify the installed version and official terms before making account claims.
 
-- Claude Code: https://code.claude.com/docs/en/skills
-- Codex/ChatGPT skills: https://learn.chatgpt.com/docs/build-skills
-- OpenClaw skills: https://docs.openclaw.ai/tools/skills
-- OpenClaw skill authoring: https://docs.openclaw.ai/tools/creating-skills
+## Single-host and remote workflow
 
-Versions/settings may vary. **These are authored files, not installation success reports.** Stage 5 must test actual discovery/invocation, safe role transitions, handoff and permission-denial behavior on supported local installations.
+Prefer **one exact game repository/worktree** for all providers. If T3 Code has isolated worktrees, open that actual path in VS Code before reviewing diffs. If developing from an iPad, treat it as a client to an authorized development host; browser previews, secure tunnels and streamed native editors have different testing limitations. See [Remote Development and Access](../docs/light-games/reference/remote-development.md).
 
-## Avoid multiple copies of the truth
+## Installation and test integrity
 
-The full method lives in `spec/` and the game project's brain, not inside vendor-specific preferences. Change core rules in the project `AGENTS.md` only with review. When framework rules evolve, explicitly migrate the installed skills and project contract; do not let an auto-updater rewrite human decisions.
+1. New game: install only the six minimal project files. Existing game: read-only audit and explicit reviewed adoption.
+2. Copy the canonical skill **once**; do not silently overwrite an existing `.agents/skills/addf-light-games/` or `AGENTS.md`.
+3. Verify actual skill discovery in the chosen provider and correct project root.
+4. Check that Research → Design → Plan happens within one conversation with no unauthorized game-source writes.
+5. With Gate I missing, request Develop: no writes. After **deliberate** approval of a specific plan, check only listed operations execute; then ask the human to playtest for Gate A.
+6. Verify reverse provider handoff only when available and record real user-observed evidence. An automated text/prompt check is **not** a live provider test.
 
-**Next review:** [Stage 4 manual review checklist](STAGE_04_REVIEW.md).
+**Stage status:** [7B.2 review checklist](../scripts/STAGE_7B2_REVIEW.md) is pending human verification. Stage 7B.1's live review also remains pending. Do not begin 7B.3 or Stage 8 Branding merely because these files exist.
+
+## Vendor references
+
+- Codex skills: https://learn.chatgpt.com/docs/customization/overview
+- Google Antigravity skills: https://antigravity.google/docs/skills
+- Google Antigravity terms and FAQ: https://antigravity.google/docs/faq
+- Claude Code skills: https://code.claude.com/docs/en/skills
+- T3 Code supported providers: https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md
+- T3 Code portable handoffs: https://github.com/pingdotgg/t3code/blob/main/docs/user/portable-handoffs.md
