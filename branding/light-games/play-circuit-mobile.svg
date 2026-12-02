@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" role="img" aria-labelledby="title desc">
+<title id="title">ADDF Light Games — Play Circuit mobile logo</title>
+<desc id="desc">Compact yellow duck with play triangle beside the ADDF name and LIGHT GAMES edition label, laid out for narrow headers.</desc>
+<g transform="translate(12 12)">
+<path d="M21 25 C15 22 12 16 15 10 C19 2 32 4 36 13 C39 19 47 22 52 28 C61 39 56 54 42 57 H21 C8 57 4 48 7 39 C9 33 13 29 21 25 Z" fill="#F5C518" stroke="#14110D" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M15 18 L2 22 L17 26" fill="#E89A1F" stroke="#14110D" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="24" cy="14" r="2.5" fill="#14110D"/>
+<path d="M24 33 L24 47 L38 40 Z" fill="#1B4D3E"/>
+</g>
+<text x="91" y="48" font-family="Space Grotesk, Arial, sans-serif" font-size="45" font-weight="700" letter-spacing="-2" fill="#14110D">ADDF</text>
+<rect x="93" y="60" width="22" height="4" rx="2" fill="#F5C518"/>
+<text x="127" y="66" font-family="JetBrains Mono, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="1.3" fill="#1B4D3E">LIGHT GAMES</text>
+</svg>
