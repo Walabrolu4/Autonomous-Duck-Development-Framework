@@ -18,6 +18,10 @@ Never provide API keys, private accounts or hidden credentials to get the sessio
 
 Then add your idea—or simply say, “I have no idea what to make.”
 
+## Continuing without another conversation
+
+Use the [continuous-session workflow](continuous-session.md): the **same visible chat** can handle Research → Design → exact planning → authorized implementation → Refine → Acceptance. When the agent reaches Gate D, I or A, it must **pause the unauthorized action in this conversation**, not instruct the user to start a new one. The [ROUTE controller](../../../prompts/ROUTE.md) handles internal procedure selection when available; the installed game-project `AGENTS.md` must also work independently.
+
 ## Session sequence
 
 1. **Orient:** Establish whether the user has no idea, one sentence or an existing game. Report known versus inferred details.
@@ -54,7 +58,7 @@ That is a real design choice in the conversation. It is **not yet Gate I**. The 
 
 ## Closing the session
 
-Summarize last verified status, what documents changed, which gates are pending, and **one next action**. Update `STATE.md` if tools and permission allow. Next session begins with the [resumption protocol](../agents/handoff.md) rather than trusting a model's memory.
+Summarize last verified status, what documents changed, which gates are pending, and **one next action**. Update `STATE.md` if tools and permission allow. If the conversation truly ends or provider context changes, the next session uses [file-first resumption](../agents/handoff.md). Ordinary workflow-mode changes stay in the **same** conversation.
 
 ## Common failures
 
