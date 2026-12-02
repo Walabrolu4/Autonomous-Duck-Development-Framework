@@ -26,6 +26,10 @@
 - Do not merge, push, deploy or publish without explicit, distinct authority.
 - After a model/session switch, reconcile actual file state and approval records, not only remembered chat context.
 
+## Continuous sessions and provider handoffs
+
+The default is to keep Research, Design, Plan, scoped Develop, Refine and human Acceptance in the **same visible conversation**. A workflow capability change doesn't need a fresh Codex session. In T3 Code, a provider switch can preserve the **visible** thread while opening a new internal provider session; the incoming model must recheck actual files and human Gate I, not just transferred chat context. See [T3 Code setup](../t3-code/README.md) and [canonical shared skill](../shared/skills/addf-light-games/SKILL.md).
+
 ## Suggested first request
 
 > “Use `$addf-light-games`. Read only the allowed project files, summarize my last verified stage, choose the smallest next playable milestone, and stop before implementation. Ask one consequential question at a time.”
