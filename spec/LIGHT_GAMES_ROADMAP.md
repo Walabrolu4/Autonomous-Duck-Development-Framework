@@ -19,13 +19,13 @@
 | 6 | Read-only validator and branch-only CI | **Approved / complete** | Structural and synthetic policy checks |
 | **7A** | Complete Markdown wiki and generated `MANUAL.md` | **Implemented / formal stage review pending** | Documentation and manual drift checks; human sign-off still required |
 | **7B.1** | **Continuous-session workflow controller** | **Implemented candidate / manual review pending** | Router, prompts, starter instructions and static checks; human verifies live same-chat mode changes |
-| **7B.2** | **Provider-neutral skills and optional integrations** | **New / not started** | Codex + Google Antigravity documented and usable without mandatory Claude/OpenClaw/T3 |
+| **7B.2** | **Provider-neutral skills and optional integrations** | **Implemented candidate / manual review pending** | One canonical shared skill, Codex + Google Antigravity + optional T3 documentation; user tests pending |
 | **7B.3** | **Same-thread compatibility test, regression coverage and documentation refresh** | **New / not started** | Actual human-reviewed results; regenerate `MANUAL.md`; user approves Stage 7B |
 | **8** | Branding and ADDF Light Games logo | **Blocked until Stage 7B approval** | Visual system review |
 | 9 | Light-specific website and distribution | **Not started** | Separate preview, no accidental full-ADDF site overwrite |
 | 10 | Final installation, cross-provider and release acceptance | **Not started** | v1.0 readiness and explicit release authorization |
 
-**Dependency:** Stage 7A's formal review is still pending. Stage 7B.1 has been implemented as a candidate for human review; **resolve both 7A and 7B.1 reviews before beginning 7B.2**, then complete 7B.2 → 7B.3 sequentially. **Do not begin Stage 8** until the human approves Stage 7B after reviewing actual tests. A new stage number is unnecessary; the old Branding Stage 8, Website Stage 9 and Release Stage 10 retain their identities.
+**Dependency:** Stage 7A's formal review and Stage 7B.1's live review remain pending; the user's subsequent instruction to continue permitted **Stage 7B.2 candidate implementation** without retroactively certifying either review. **Resolve the remaining human checks for 7A, 7B.1 and 7B.2 before beginning 7B.3**, then continue sequentially. **Do not begin Stage 8** until the human approves Stage 7B after reviewing actual tests. A new stage number is unnecessary; the old Branding Stage 8, Website Stage 9 and Release Stage 10 retain their identities.
 
 ## 2. Why this is a separate pre-branding stage
 
@@ -81,6 +81,14 @@ The central experience becomes **one game project, one visible conversation, man
 **Acceptance:** A plain Markdown game project can follow a full sprint using a single provider; available host adapters do not force purchase of extra API credits. Document unsupported authentication/switching combinations honestly. No unverified promise that OpenClaw, T3 Code or Antigravity can autonomously share all consumer subscriptions.
 
 **Sprint exit:** Human reviews integration design and tests that can be genuinely run. **Stop before 7B.3.**
+
+### Stage 7B.2 candidate implementation (December 1, 2026)
+
+- [Canonical shared skill](../integrations/shared/skills/addf-light-games/SKILL.md) installs at the same `.agents/skills/addf-light-games/SKILL.md` project location for Codex and Google's official Antigravity; no provider-specific duplicated skill needed for these two agents.
+- [Optional T3 Code](../integrations/t3-code/README.md), [Antigravity](../integrations/antigravity/README.md) and [Codex](../integrations/codex/README.md) instructions explain native account sign-in, one visible conversation where supported, worktree checks and the distinction between host permissions and the human Gate I.
+- [Integration matrix](../integrations/LIGHT_GAMES.md) preserves provider-independent manual chat; Claude and OpenClaw remain optional; personal Google entitlements are not handled by credential proxies.
+- [Stage 7B.2 review checkpoint](../scripts/STAGE_7B2_REVIEW.md) and [static tests](../scripts/tests/test_provider_neutral_integrations.py) separate authored compatibility from live user-verified provider authentication and cross-provider handoffs.
+- **Do not claim** that either real provider or T3 Code has been installed, signed into, or successfully run by this repository change. Human review is still required, and Stage 7B.3 has not begun.
 
 ## 5. Sprint 7B.3 — Live compatibility, validator coverage and documentation synchronization
 
