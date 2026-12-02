@@ -1,5 +1,17 @@
 # Frequently Asked Questions
 
+## Can I switch workflow modes without opening a new conversation?
+
+Yes. Research, Design, planning, approved Develop, Refine and human Acceptance can run in the **same visible conversation**. A stop at Gate D/I/A means await human input, not close the chat. Changing mode does not grant Gate I. See [Continuous Session](../guides/continuous-session.md).
+
+## Can Codex and Google Antigravity use the same ADDF skill?
+
+The documented project-level approach is **one canonical shared skill** under `.agents/skills/addf-light-games/SKILL.md`, with each provider using its own supported first-party authentication. See [Codex](../agents/codex.md), [Google Antigravity](../agents/antigravity.md) and [T3 Code](../agents/t3-code.md). The human must verify real installation and provider behavior; documentation does not mean a live sign-in succeeded.
+
+## Does T3 Code guarantee a Codex → Gemini handoff in the same native model session?
+
+No. T3 can transfer conversation context and preserve a **visible** thread where supported; different providers may use different **internal** sessions. The receiving agent still rereads project files, plan and actual human approvals and checks the worktree. A real same-thread pass requires [live testing](../quality/cross-provider-testing.md).
+
 ## Do I need an AI coding agent to start?
 
 No. Plain chat and Markdown are enough for ideation, research, planning and producing proposed file edits. A coding agent becomes useful **after Gate I**, when a particular set of implementation operations has been authorized.
