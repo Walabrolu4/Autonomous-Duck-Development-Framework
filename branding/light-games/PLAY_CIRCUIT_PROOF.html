@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Circuit — Stage 8 Review Proof</title>
+<style>
+:root{color-scheme:light;--ink:#14110D;--paper:#F6F1E4;--pond:#1B4D3E;--yolk:#F5C518}
+*{box-sizing:border-box}body{margin:0;background:#eae6dd;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}h1{margin-bottom:0}p{max-width:70ch}
+section{background:white;border:1px solid #aaa6a0;border-radius:16px;padding:20px;margin:24px 0}
+h2{font-size:1.2rem;margin-top:0}
+.grid{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.sample{display:flex;flex-direction:column;gap:8px;align-items:center;padding:14px;background:var(--paper);border:1px solid #c7c1b7;border-radius:10px;max-width:100%}
+.sample.dark{background:var(--ink);color:var(--paper)}.sample.checker{background:repeating-conic-gradient(#fff 0% 25%,#ddd 0% 50%) 50%/24px 24px}
+.sample img{display:block;height:auto;max-width:100%}
+.sample figcaption{font:12px/1.35 ui-monospace,monospace;text-align:center}
+header small{font-weight:600;color:var(--pond)}
+.note{border-left:4px solid var(--yolk);padding-left:12px}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<header><small>ADDF LIGHT GAMES / STAGE 8 / HUMAN REVIEW</small>
+<h1>Play Circuit responsive identity proof</h1>
+<p class="note"><strong>Review artifact, not released branding.</strong> These are actual repository SVGs displayed at specified CSS widths. Browser/font rendering and design approval must be recorded by a human. Do not equate this preview to an automated visual test.</p></header>
+<section><h2>Compact icon — favicon candidates</h2><div class="grid">
+<figure class="sample"><img src="play-circuit-icon.svg" width="24" height="24" alt="Play Circuit compact duck icon at 24 pixels"><figcaption>24 × 24</figcaption></figure>
+<figure class="sample"><img src="play-circuit-icon.svg" width="32" height="32" alt="Play Circuit compact duck icon at 32 pixels"><figcaption>32 × 32</figcaption></figure>
+<figure class="sample"><img src="play-circuit-icon.svg" width="64" height="64" alt="Play Circuit compact duck icon at 64 pixels"><figcaption>64 × 64</figcaption></figure>
+<figure class="sample"><img src="play-circuit-icon.svg" width="128" height="128" alt="Play Circuit compact duck icon at 128 pixels"><figcaption>128 × 128</figcaption></figure>
+</div></section>
+<section><h2>Standalone / print</h2><div class="grid">
+<figure class="sample"><img src="play-circuit-mark.svg" width="128" alt="Play Circuit primary duck mark at 128 pixels"><figcaption>Primary · 128px</figcaption></figure>
+<figure class="sample checker"><img src="play-circuit-mono.svg" width="128" alt="Monochrome duck mark at 128 pixels"><figcaption>Monochrome · 128px</figcaption></figure>
+</div></section>
+<section><h2>Light horizontal lockup</h2><div class="grid">
+<figure class="sample"><img src="play-circuit-horizontal.svg" width="360" alt="Light Play Circuit horizontal lockup rendered at 360 pixels"><figcaption>360px mobile-width test (note text legibility)</figcaption></figure>
+<figure class="sample"><img src="play-circuit-horizontal.svg" width="900" alt="Light Play Circuit horizontal lockup at 900 pixels"><figcaption>900px desktop-width test</figcaption></figure>
+</div></section>
+<section><h2>Reversed horizontal lockup</h2><div class="grid">
+<figure class="sample dark"><img src="play-circuit-reversed.svg" width="360" alt="Dark Play Circuit horizontal lockup rendered at 360 pixels"><figcaption>360px reversed</figcaption></figure>
+<figure class="sample dark"><img src="play-circuit-reversed.svg" width="900" alt="Dark Play Circuit horizontal lockup rendered at 900 pixels"><figcaption>900px reversed</figcaption></figure>
+</div></section>
+<section><h2>Human review questions</h2><p>Can you see a duck, eye and play triangle clearly at 24px? Do the text and trace remain legible in both lockups? Does the monochrome mark read without relying on color? Are fallback fonts acceptable when Space Grotesk or JetBrains Mono is unavailable? Does this feel like the ADDF family?</p>
+<p><strong>Record:</strong> browser/platform, actual observed issues, desired revisions and explicit acceptance or rejection in <code>PLAY_CIRCUIT_REFINEMENT_REVIEW.md</code>.</p>
+<p>Deferred Stage 7 compatibility checks stay open in GitHub issue #4; this proof does not authorize Stage 9 or Stage 10.</p></section>
+</main></body></html>
