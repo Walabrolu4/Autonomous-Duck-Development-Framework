@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 180" width="840" height="180" role="img" aria-labelledby="title desc">
+  <title id="title">ADDF Light Games — Play Circuit draft horizontal lockup</title>
+  <desc id="desc">Play Circuit — inherited ADDF silhouette, play wing and pixel-circuit nodes. This is a review concept, not a production-approved logo.</desc>
+  <rect x="0" y="0" width="840" height="180" rx="20" fill="#F6F1E4"/>
+  <g transform="translate(16 16) scale(0.91)">
+    <!-- Draft vector concept. Derived from the repository's original ADDF duck mark; NOT an approved final logo. -->
+      <path fill="#F5C518" stroke="#14110D" stroke-width="3" stroke-linejoin="round"
+        d="M 64 76
+           C 36 78, 22 96, 24 118
+           C 26 138, 46 148, 70 148
+           L 168 148
+           C 200 148, 220 132, 220 108
+           C 220 86, 200 70, 170 64
+           C 154 62, 142 56, 134 46
+           C 124 24, 104 14, 84 14
+           C 60 14, 44 32, 44 52
+           L 14 58 L 50 68
+           C 56 72, 60 74, 64 76 Z"/>
+      <circle cx="80" cy="38" r="6.5" fill="#14110D"/>
+      <!-- The negative-space play wing is the Light Games distinction. -->
+      <path d="M82 98 Q123 85 168 99 Q143 125 106 120 Q84 113 82 98 Z" fill="#1B4D3E"/>
+      <path d="M115 96 L115 116 L134 106 Z" fill="#F6F1E4"/>
+      <!-- The full ADDF circuit-ring motif becomes three game tile pixels. -->
+      <g stroke="#1B4D3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M217 88 L235 88 L244 96"/>
+        <path d="M220 110 L247 110"/>
+        <path d="M217 132 L235 132 L244 140"/>
+      </g>
+      <g fill="#1B4D3E">
+        <rect x="243" y="94" width="15" height="15" rx="2"/>
+        <rect x="249" y="102" width="15" height="15" rx="2"/>
+        <rect x="243" y="137" width="15" height="15" rx="2"/>
+      </g>
+  </g>
+  <text x="305" y="91" font-family="Space Grotesk, Arial, sans-serif" font-size="83" font-weight="700" letter-spacing="-5" fill="#14110D">ADDF</text>
+  <rect x="308" y="106" width="42" height="7" rx="2" fill="#F5C518"/>
+  <text x="365" y="116" font-family="JetBrains Mono, Consolas, monospace" font-size="25" font-weight="600" letter-spacing="4" fill="#1B4D3E">LIGHT GAMES</text>
+  <text x="308" y="150" font-family="Space Grotesk, Arial, sans-serif" font-size="15" fill="#14110D" opacity=".75">A lighter framework for building playable ideas.</text>
+</svg>
