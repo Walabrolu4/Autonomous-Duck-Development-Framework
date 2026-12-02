@@ -8,11 +8,13 @@ Use when working on local Git-controlled game code with Codex, especially for sm
 
 ## Installation
 
-Copy the Stage 4 Codex skill from `integrations/codex/skills/addf-light-games/SKILL.md` to your **game repository** at:
+For new installations, copy the **canonical shared skill** from [integrations/shared/skills/addf-light-games/SKILL.md](../../../integrations/shared/skills/addf-light-games/SKILL.md) to your **game repository** at:
 
 ```text
 .agents/skills/addf-light-games/SKILL.md
 ```
+
+This is **the same skill** supported by Google's official Antigravity integration. The older Codex-specific skill is retained only for backwards compatibility. Do not install redundant conflicting skills.
 
 Do not overwrite an existing skill or root `AGENTS.md` without a reviewed merge. Avoid creating tool configuration or loosening sandbox/network settings merely to make the skill work.
 
@@ -24,6 +26,10 @@ Do not overwrite an existing skill or root `AGENTS.md` without a reviewed merge.
 4. If a new dependency, file or risk appears, **stop and re-plan**.
 5. Log actual tests and leave human playtesting/Gate A pending.
 6. On resumption, verify worktree and approvals rather than blindly continuing an interrupted tool call.
+
+## Same-thread continuation and model switching
+
+In Codex, Research → Design → Plan → authorized Develop → Refine → human Acceptance can proceed in **one conversation**. Switching to Develop is not Gate I. T3 Code may transfer conversation context when switching Codex ↔ Antigravity, but the receiving provider still verifies the actual source state, current plan and human evidence. See [T3 Code](t3-code.md), [Antigravity](antigravity.md) and [cross-provider testing](../quality/cross-provider-testing.md).
 
 ## Example: a Godot fix
 
@@ -52,4 +58,4 @@ Stage 4 created the skill file; live Codex host validation remains a **separate 
 
 ## Related
 
-[Codex adapter guide](../../../integrations/codex/README.md) · [File-first resumption](handoff.md) · [Approval gates](../sprints/approvals.md)
+[Canonical Shared Skill](../../../integrations/shared/skills/addf-light-games/SKILL.md) · [Codex adapter guide](../../../integrations/codex/README.md) · [File-first resumption](handoff.md) · [Approval gates](../sprints/approvals.md)
