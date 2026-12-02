@@ -22,6 +22,7 @@ SELECTED = (
     "play-circuit-mono.svg",
     "play-circuit-horizontal.svg",
     "play-circuit-reversed.svg",
+    "play-circuit-mobile.svg",
 )
 SVG_FILES = tuple(BRAND / name for name in CONCEPTS + SELECTED)
 SVG_NS = "{http://www.w3.org/2000/svg}"
@@ -90,13 +91,20 @@ class LightBrandDraftTests(unittest.TestCase):
 
     def test_lockups_have_clear_edition_wordmark(self):
         lockups = (CONCEPTS[2], CONCEPTS[3],
-                   "play-circuit-horizontal.svg", "play-circuit-reversed.svg")
+                   "play-circuit-horizontal.svg", "play-circuit-reversed.svg",
+                   "play-circuit-mobile.svg")
         for name in lockups:
             with self.subTest(file=name):
                 text = (BRAND / name).read_text(encoding="utf-8")
                 self.assertIn(">ADDF</text>", text)
                 self.assertIn(">LIGHT GAMES</text>", text)
                 self.assertIn("font-family", text)
+
+    def test_mobile_lockup_has_compact_viewbox_and_clear_edition(self):
+        mobile = (BRAND / "play-circuit-mobile.svg").read_text(encoding="utf-8")
+        self.assertIn('viewBox="0 0 360 88"', mobile)
+        self.assertIn(">LIGHT GAMES</text>", mobile)
+        self.assertNotIn("<image", mobile)
 
     def test_compact_mark_is_distinct_and_has_no_tiny_trace(self):
         compact = (BRAND / "play-circuit-icon.svg").read_text(encoding="utf-8")
