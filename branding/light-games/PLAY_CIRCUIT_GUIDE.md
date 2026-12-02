@@ -16,12 +16,14 @@ ADDF's recognizable left-facing yolk-yellow duck becomes a maker/game-developmen
 | --- | --- | --- |
 | 24–32 px favicon / small app icon | [Compact icon](play-circuit-icon.svg) | Reduced silhouette and triangle; deliberately omits tiny circuit and wing detailing |
 | 64–128 px avatar / standalone brand mark | [Primary mark](play-circuit-mark.svg) | Use when circuit trace remains recognizable; reserve clear space |
-| 360 px mobile header | [Primary mark](play-circuit-mark.svg) plus real DOM text | Prefer mark + separate ADDF Light Games label over shrinking horizontal artwork |
+| 360 px mobile header | [Mobile lockup](play-circuit-mobile.svg) | Purpose-designed compact duck and label; for accessible sites, use actual text alongside the icon when feasible |
 | 760–900 px desktop header / docs | [Horizontal lockup](play-circuit-horizontal.svg) | Paper preview with ADDF / LIGHT GAMES hierarchy; no tagline embedded |
 | Dark header / dark media | [Reversed lockup](play-circuit-reversed.svg) | Ink background and light lettering; preview includes its own background |
 | Black-and-white print | [Monochrome mark](play-circuit-mono.svg) | Single ink color on light substrate; do not use this file as-is on dark backgrounds |
 
 Use an icon-only mark with accessible product label nearby. Do not stretch, tint, rotate, add extra circuit pixels or rely on gradients. Leave at least the height of the duck's eye as breathing room. At tiny sizes prefer the compact icon rather than shrinking the complex mark.
+
+[GitHub visual review board](PLAY_CIRCUIT_VISUAL_REVIEW.md) presents the actual SVG artwork, while the HTML proof sheet is intended for local browser inspection. GitHub source view does not execute the HTML proof as a normal site.
 
 ## Review checklist (not yet a test verdict)
 
