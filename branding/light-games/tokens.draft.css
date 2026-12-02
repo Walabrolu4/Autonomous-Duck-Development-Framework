@@ -1,0 +1,33 @@
+/*
+  ADDF Light Games — DRAFT branding tokens, NOT deployed.
+  Original ADDF colors and font family names are preserved; no font files included.
+  This file is not imported by the existing full ADDF website.
+*/
+:root {
+  --addf-light-yolk: #F5C518;
+  --addf-light-ink: #14110D;
+  --addf-light-paper: #F6F1E4;
+  --addf-light-pond: #1B4D3E;
+  --addf-light-beak: #E89A1F;
+  --addf-light-white: #FDFBF5;
+
+  --addf-light-text: var(--addf-light-ink);
+  --addf-light-surface: var(--addf-light-paper);
+  --addf-light-primary: var(--addf-light-yolk);
+  --addf-light-secondary: var(--addf-light-pond);
+
+  --addf-light-font-ui: "Space Grotesk", system-ui, sans-serif;
+  --addf-light-font-editorial: "Instrument Serif", Georgia, serif;
+  --addf-light-font-code: "JetBrains Mono", ui-monospace, monospace;
+
+  --addf-light-radius-card: 12px;
+  --addf-light-space-unit: 8px;
+}
+
+/* Alternative preview only; not a final theme design. */
+[data-addf-light-preview="dark"] {
+  --addf-light-text: #F6F1E4;
+  --addf-light-surface: #14110D;
+  --addf-light-primary: #F5C518;
+  --addf-light-secondary: #86E7C4;
+}
