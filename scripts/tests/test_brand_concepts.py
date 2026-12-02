@@ -1,43 +1,61 @@
-"""Stage 8 draft SVG and brand-token structural checks.
+"""Stage 8 Play Circuit SVG and identity contract checks.
 
-These tests DO NOT substitute for visual review, small-size rendering,
-real screen-reader use, or human Gate D / final branding approval.
+Static tests cannot prove raster legibility, accessibility in real browsers,
+font fallback fidelity, human design approval, or live provider compatibility.
 """
 from pathlib import Path
+import re
 import unittest
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 BRAND = ROOT / "branding/light-games"
-SVG_FILES = (
-    BRAND / "concepts/play-circuit-mark.svg",
-    BRAND / "concepts/pixel-duck-mark.svg",
-    BRAND / "concepts/play-circuit-lockup.svg",
-    BRAND / "concepts/pixel-duck-lockup.svg",
+CONCEPTS = (
+    "concepts/play-circuit-mark.svg",
+    "concepts/pixel-duck-mark.svg",
+    "concepts/play-circuit-lockup.svg",
+    "concepts/pixel-duck-lockup.svg",
 )
+SELECTED = (
+    "play-circuit-mark.svg",
+    "play-circuit-icon.svg",
+    "play-circuit-mono.svg",
+    "play-circuit-horizontal.svg",
+    "play-circuit-reversed.svg",
+)
+SVG_FILES = tuple(BRAND / name for name in CONCEPTS + SELECTED)
 SVG_NS = "{http://www.w3.org/2000/svg}"
+FORBIDDEN_TAGS = {"script", "foreignObject", "image", "iframe", "use",
+                  "animate", "animateTransform", "animateMotion", "set"}
+COLORS = {"#F5C518", "#14110D", "#F6F1E4", "#1B4D3E",
+          "#86E7C4", "#E89A1F"}
+HEX_COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
 class LightBrandDraftTests(unittest.TestCase):
-    def test_svg_is_well_formed_and_accessible(self):
+    def test_all_svg_files_are_well_formed_and_accessible(self):
         for path in SVG_FILES:
             with self.subTest(file=path.name):
                 root = ET.parse(path).getroot()
                 self.assertEqual(root.tag, f"{SVG_NS}svg")
                 self.assertIn("viewBox", root.attrib)
                 self.assertEqual(root.get("role"), "img")
-                self.assertTrue(root.get("aria-labelledby"))
+                ids = [element.get("id") for element in root.iter()
+                       if element.get("id")]
+                self.assertEqual(len(ids), len(set(ids)))
+                labels = root.get("aria-labelledby", "").split()
+                self.assertGreaterEqual(len(labels), 2)
+                self.assertTrue(all(label in ids for label in labels))
                 self.assertIsNotNone(root.find(f"{SVG_NS}title"))
                 self.assertIsNotNone(root.find(f"{SVG_NS}desc"))
 
-    def test_svg_has_no_active_external_content(self):
-        forbidden_tags = {"script", "foreignObject", "image", "iframe", "use", "animate", "set"}
+    def test_svg_has_no_active_external_content_or_invalid_colors(self):
         for path in SVG_FILES:
             with self.subTest(file=path.name):
                 root = ET.parse(path).getroot()
                 for element in root.iter():
                     name = element.tag.split("}")[-1]
-                    self.assertNotIn(name, forbidden_tags)
+                    self.assertNotIn(name, FORBIDDEN_TAGS)
                     for key, value in element.attrib.items():
                         attr = key.split("}")[-1].lower()
                         self.assertFalse(attr.startswith("on"), f"event handler {attr}")
@@ -45,25 +63,43 @@ class LightBrandDraftTests(unittest.TestCase):
                         self.assertNotIn("http://", value.lower())
                         self.assertNotIn("https://", value.lower())
                         self.assertNotIn("url(", value.lower())
+                        self.assertNotIn("data:", value.lower())
+                        if attr in ("fill", "stroke") and value != "none":
+                            self.assertTrue(HEX_COLOR.fullmatch(value),
+                                            f"{path.name}: invalid {attr}={value!r}")
+                            self.assertIn(value.upper(), {v.upper() for v in COLORS})
                 self.assertIn("#F5C518", path.read_text(encoding="utf-8"))
 
-    def test_two_distinct_unapproved_directions_are_present(self):
+    def test_selected_direction_and_review_gate(self):
         guide = (BRAND / "BRAND_DIRECTIONS.md").read_text(encoding="utf-8")
         review = (BRAND / "STAGE_08_REVIEW.md").read_text(encoding="utf-8")
+        chosen = (BRAND / "PLAY_CIRCUIT_GUIDE.md").read_text(encoding="utf-8")
         self.assertIn("A — Play Circuit", guide)
         self.assertIn("B — Pixel Duck", guide)
-        self.assertIn("Gate D:", guide)
-        self.assertIn("not approved", guide.lower())
+        self.assertIn("Play Circuit", review)
+        self.assertIn("selected", review.lower())
+        self.assertIn("final", review.lower())
         self.assertIn("pending", review.lower())
-        self.assertIn("not_tested", review)
+        self.assertIn("ADDF Light Games", chosen)
+        self.assertIn("Stage 9", chosen)
 
     def test_lockups_have_clear_edition_wordmark(self):
-        for path in SVG_FILES[2:]:
-            with self.subTest(file=path.name):
-                text = path.read_text(encoding="utf-8")
+        lockups = (CONCEPTS[2], CONCEPTS[3],
+                   "play-circuit-horizontal.svg", "play-circuit-reversed.svg")
+        for name in lockups:
+            with self.subTest(file=name):
+                text = (BRAND / name).read_text(encoding="utf-8")
                 self.assertIn(">ADDF</text>", text)
                 self.assertIn(">LIGHT GAMES</text>", text)
                 self.assertIn("font-family", text)
+
+    def test_compact_mark_is_distinct_and_has_no_tiny_trace(self):
+        compact = (BRAND / "play-circuit-icon.svg").read_text(encoding="utf-8")
+        regular = (BRAND / "play-circuit-mark.svg").read_text(encoding="utf-8")
+        self.assertIn('viewBox="0 0 64 64"', compact)
+        self.assertIn('viewBox="0 0 280 160"', regular)
+        self.assertNotIn("<rect", compact)
+        self.assertIn("<rect", regular)
 
     def test_inherited_tokens_and_no_bundled_fonts(self):
         css = (BRAND / "tokens.draft.css").read_text(encoding="utf-8")
@@ -80,7 +116,7 @@ class LightBrandDraftTests(unittest.TestCase):
         self.assertIn("issues/4", plan)
         self.assertIn("Stage 10", plan)
         review = (BRAND / "STAGE_08_REVIEW.md").read_text(encoding="utf-8")
-        self.assertIn("Stage 7A–7B live tests", review)
+        self.assertIn("Stage 7A–7B", review)
         self.assertIn("Stage 9", review)
 
 
