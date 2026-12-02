@@ -21,7 +21,7 @@
 | **7B.1** | **Continuous-session workflow controller** | **Implemented candidate / manual review pending** | Router, prompts, starter instructions and static checks; human verifies live same-chat mode changes |
 | **7B.2** | **Provider-neutral skills and optional integrations** | **Implemented candidate / manual review pending** | One canonical shared skill, Codex + Google Antigravity + optional T3 documentation; user tests pending |
 | **7B.3** | **Same-thread compatibility test, regression coverage and documentation refresh** | **Implemented candidate / live review pending** | New synthetic tests, reproducible live matrix, 46-chapter wiki/manual; actual Codex/Gemini session remains unverified |
-| **8** | Branding and ADDF Light Games logo | **Two SVG concepts drafted / human Gate D pending** | Compare Play Circuit vs Pixel Duck; refine approved direction before Stage 9 |
+| **8** | Branding and ADDF Light Games logo | **Play Circuit selected (Gate D direction); refined responsive SVGs drafted / final art review pending** | Play Circuit chosen; review responsive assets and obtain final artwork approval before Stage 9 |
 | 9 | Light-specific website and distribution | **Not started** | Separate preview, no accidental full-ADDF site overwrite |
 | 10 | Final installation, cross-provider and release acceptance | **Not started** | v1.0 readiness and explicit release authorization |
 
@@ -172,3 +172,7 @@ The human requested this roadmap change **before branding**. The plan is now the
 - [Integration directory](../integrations/LIGHT_GAMES.md)
 - [Light wiki home](../docs/light-games/index.md)
 - [Generated manual](../MANUAL.md)
+
+### Stage 8 direction update — December 2, 2026
+
+Owner selected **Play Circuit** (direction A) for the ADDF Light Games edition, satisfying the **brand-direction choice** at Gate D, not final design acceptance. Responsive candidates (primary, tiny icon, horizontal, reversed, monochrome) and the [brand usage guide](../branding/light-games/PLAY_CIRCUIT_GUIDE.md) are committed for review. [Review checkpoint](../branding/light-games/PLAY_CIRCUIT_REFINEMENT_REVIEW.md) records unperformed size/browser/security checks. Stage 7 live compatibility remains **deferred, not passed** in [issue #4](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/issues/4). No Stage 9 release/website authorization is implied.
