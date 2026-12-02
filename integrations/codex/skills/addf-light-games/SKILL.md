@@ -3,7 +3,9 @@ name: addf-light-games
 description: Run a human-led ADDF Light Games workflow for a game repository: idea discovery, focused research, design choice, sprint plan, approval-scoped implementation, refinement, playtest acceptance and safe resumption. Use only within the project's security and human gates.
 ---
 
-# ADDF Light Games — Codex skill
+# ADDF Light Games — Codex legacy compatibility skill
+
+**New installs:** Prefer the single provider-neutral copy from `integrations/shared/skills/addf-light-games/SKILL.md` installed at `.agents/skills/addf-light-games/SKILL.md`, which is also discovered by Google Antigravity. This older Codex distribution remains operational for existing installed projects, but it is **not** a competing framework authority. Continue Research → Design → Plan → scoped Develop → Refine → Acceptance in the **same visible conversation**. Pausing for a human Gate D/I/A never requires opening a new chat; model/provider switches never transfer approval.
 
 Follow the **game project's** root `AGENTS.md` and `SECURITY.md`. This skill packages a repeatable procedure; it does not override safety constraints, change Codex sandbox settings, or expand execution authority.
 
