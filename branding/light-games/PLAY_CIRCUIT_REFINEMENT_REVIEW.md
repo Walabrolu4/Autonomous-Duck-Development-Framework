@@ -41,3 +41,9 @@ Original concepts remain in `concepts/` for comparison, unchanged.
 [Open the responsive Stage 8 proof sheet](PLAY_CIRCUIT_PROOF.html) locally alongside the SVG files to inspect icon sizes (24/32/64/128 px), primary/mono marks, and light/dark horizontal lockups (360/900 px). This is a review aid, **not** evidence of rendered acceptance or font/browser compatibility. The browser review and final artwork sign-off remain pending.
 
 **CI investigation:** Run #96 failed 1 of 62 Python tests because the static check erroneously required yolk yellow in the intentionally monochrome SVG. The check was corrected in commit `2766e9e` without changing the monochrome asset. Recheck the subsequent CI result before recording automated validation as passed.
+
+## Verified CI after test correction
+
+GitHub Actions **run #97** (`46966154252`) for commit `2766e9e0d0f8717b600da5d86ea4c65d4896425c` completed with **success**. The Stage 3 template check, Stage 7 manual/link checks, Python regression suite, and Stage 5 JavaScript synthetic suite all completed successfully. This establishes **automated structural validation of that commit**, not browser visual acceptance, nor Stage 7 live provider compatibility. Later documentation/proof-sheet commits require their own checks where applicable.
+
+Workflow: https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/46966154252
