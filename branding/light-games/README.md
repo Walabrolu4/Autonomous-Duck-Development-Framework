@@ -12,6 +12,7 @@
 - [Reversed dark lockup](play-circuit-reversed.svg)
 - [Monochrome mark](play-circuit-mono.svg)
 - [Play Circuit usage guide](PLAY_CIRCUIT_GUIDE.md)
+- [Responsive browser proof sheet](PLAY_CIRCUIT_PROOF.html) — compare displayed SVGs at 24/32/64/128/360/900 px
 - [Stage 8 refined review and pending visual tests](PLAY_CIRCUIT_REFINEMENT_REVIEW.md)
 
 Original editable [Play Circuit](concepts/play-circuit-mark.svg) and [Pixel Duck](concepts/pixel-duck-mark.svg) concepts are preserved for provenance. [Earlier brand directions](BRAND_DIRECTIONS.md) and [draft CSS tokens](tokens.draft.css) remain reference material, not a deployed site theme.
