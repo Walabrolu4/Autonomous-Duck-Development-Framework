@@ -4,6 +4,8 @@
 **Branch:** `ADDF_light_games`. Do not merge into inherited full ADDF `main` or publish a website.  
 **Release gate:** Stage 8 branding is **blocked** until Stage 7A + 7B.1 + 7B.2 + 7B.3 are actually reviewed and the human explicitly authorizes moving forward.
 
+> **December 2, 2026 owner scheduling decision:** Live tests in this review are **deferred to the [Light Backburner](../spec/LIGHT_GAMES_BACKBURNER.md)** and [GitHub issue #4](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/issues/4). The owner authorized proceeding to **reversible Stage 8 brand exploration** before these local tests can be run. This **does not** mark any live checks as passed or approve a final brand, deployment, Stage 10/v1.0 release, or compatibility marketing claim. Earlier language below describing a hard pre-branding gate reflects the original sequence; this scheduling exception supersedes it only for brand concepts.
+
 ## What this stage delivers
 
 | Area | Files | What can be verified now |
