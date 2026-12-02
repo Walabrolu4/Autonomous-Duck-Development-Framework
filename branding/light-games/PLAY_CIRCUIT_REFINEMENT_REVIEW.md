@@ -35,3 +35,9 @@ Original concepts remain in `concepts/` for comparison, unchanged.
 - Structural tests now check SVG XML structure, accessible title/description references, forbidden active/external content, brand color syntax, lockup edition text, compact icon simplicity and preserved Stage 7 backburner.
 - **Validation result:** checks authored and committed, but no successful CI run or raster/browser rendering has been verified in this review. Do not mark a visual or CI pass merely because tests were added.
 - Next Stage 8 gate: view the actual assets in target contexts, fix any optical/clipping errors and receive explicit final human artwork approval. Stage 9 remains separate.
+
+## Browser proof sheet
+
+[Open the responsive Stage 8 proof sheet](PLAY_CIRCUIT_PROOF.html) locally alongside the SVG files to inspect icon sizes (24/32/64/128 px), primary/mono marks, and light/dark horizontal lockups (360/900 px). This is a review aid, **not** evidence of rendered acceptance or font/browser compatibility. The browser review and final artwork sign-off remain pending.
+
+**CI investigation:** Run #96 failed 1 of 62 Python tests because the static check erroneously required yolk yellow in the intentionally monochrome SVG. The check was corrected in commit `2766e9e` without changing the monochrome asset. Recheck the subsequent CI result before recording automated validation as passed.
