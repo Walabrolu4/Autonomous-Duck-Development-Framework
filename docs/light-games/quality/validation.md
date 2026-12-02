@@ -53,7 +53,7 @@ Warnings `L-H001` and `L-H002` explicitly say that alleged human consent and his
 
 The Light-only `.github/workflows/validate-light-games.yml` checks the starter templates, Stage 6 Python tests and Stage 5 Node tests. It runs on the `ADDF_light_games` branch, not original ADDF `main`. It does **not** deploy GitHub Pages or publish games.
 
-Stage 7 adds **documentation/manual drift checks** separately; they do not expand the game project's write authority.
+Stage 7 adds **documentation/manual drift checks** separately; they do not expand the game project's write authority. Stage 7B adds **static shared-skill/routing checks** and **synthetic cross-provider Gate I / Gate A reference predicates**, including the new `provider-handoff-scenarios.test.cjs`. They inspect authored contract logic; **none opens a real Codex/Antigravity session, verifies personal consent, or tests the T3 UI**. Actual outcomes belong in the [live compatibility matrix](../../../examples/STAGE_7B3_COMPATIBILITY_MATRIX.md).
 
 ## Example failure
 
@@ -69,4 +69,4 @@ If `STATE.md` says `implementing` but `PLAN.md` still shows `gate_i_status: pend
 
 ## Related
 
-[Stage 6 validator guide](../../../scripts/README.md) · [Approval gates](../sprints/approvals.md) · [Security](security.md)
+[Cross-Provider Testing](cross-provider-testing.md) · [Stage 7B.3 Matrix](../../../examples/STAGE_7B3_COMPATIBILITY_MATRIX.md) · [Stage 6 validator guide](../../../scripts/README.md) · [Approval gates](../sprints/approvals.md) · [Security](security.md)
