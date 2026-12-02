@@ -5,7 +5,7 @@
 ## Install deliberately
 
 1. For a **new game**, copy the six Stage 3 `minimal/` files into its root; do not copy the framework's original full-ADDF root instructions.
-2. Copy `integrations/codex/skills/addf-light-games/SKILL.md` into the game project at:
+2. **Recommended single shared file:** Copy `integrations/shared/skills/addf-light-games/SKILL.md` into the game project at:
 
    `.agents/skills/addf-light-games/SKILL.md`
 
