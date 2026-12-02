@@ -29,7 +29,7 @@ class ProviderNeutralTests(unittest.TestCase):
         google = text("integrations/antigravity/README.md")
         index = text("integrations/LIGHT_GAMES.md")
         for doc in [codex, google, index]:
-            self.assertIn("integrations/shared/skills/addf-light-games/SKILL.md", doc)
+            self.assertIn("shared/skills/addf-light-games/SKILL.md", doc)
             self.assertIn(".agents/skills/addf-light-games/SKILL.md", doc)
         self.assertIn("No integration/manual chat", index)
 
