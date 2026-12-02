@@ -1,7 +1,7 @@
 # ADDF Light Games — Revised Framework Sprint Roadmap
 
 **Edition:** ADDF Light Games · **Branch:** `ADDF_light_games`  
-**Roadmap update:** December 1, 2026 · **Scope:** roadmap and implementation-progress tracking only  
+**Roadmap update:** December 2, 2026 · **Scope:** roadmap and implementation-progress tracking only  
 **Decision:** Add **Stage 7B — Continuous-Session and Cross-Provider Compatibility** before Stage 8 branding. Keep the existing stage numbering and independent original-ADDF `main` branch.
 
 > **Status/authority:** This roadmap reflects the human's request to reschedule the compatibility work before branding. It does **not** constitute Gate I authorization to execute any Stage 7B technical plan, edit source code, install tools, publish a site, or change subscription authentication. Every Stage 7B sprint ends with human verification and permission to advance. These are **framework development sprints**, not `sprint-NNN` files inside a user's game project.
@@ -20,12 +20,12 @@
 | **7A** | Complete Markdown wiki and generated `MANUAL.md` | **Implemented / formal stage review pending** | Documentation and manual drift checks; human sign-off still required |
 | **7B.1** | **Continuous-session workflow controller** | **Implemented candidate / manual review pending** | Router, prompts, starter instructions and static checks; human verifies live same-chat mode changes |
 | **7B.2** | **Provider-neutral skills and optional integrations** | **Implemented candidate / manual review pending** | One canonical shared skill, Codex + Google Antigravity + optional T3 documentation; user tests pending |
-| **7B.3** | **Same-thread compatibility test, regression coverage and documentation refresh** | **New / not started** | Actual human-reviewed results; regenerate `MANUAL.md`; user approves Stage 7B |
+| **7B.3** | **Same-thread compatibility test, regression coverage and documentation refresh** | **Implemented candidate / live review pending** | New synthetic tests, reproducible live matrix, 46-chapter wiki/manual; actual Codex/Gemini session remains unverified |
 | **8** | Branding and ADDF Light Games logo | **Blocked until Stage 7B approval** | Visual system review |
 | 9 | Light-specific website and distribution | **Not started** | Separate preview, no accidental full-ADDF site overwrite |
 | 10 | Final installation, cross-provider and release acceptance | **Not started** | v1.0 readiness and explicit release authorization |
 
-**Dependency:** Stage 7A's formal review and Stage 7B.1's live review remain pending; the user's subsequent instruction to continue permitted **Stage 7B.2 candidate implementation** without retroactively certifying either review. **Resolve the remaining human checks for 7A, 7B.1 and 7B.2 before beginning 7B.3**, then continue sequentially. **Do not begin Stage 8** until the human approves Stage 7B after reviewing actual tests. A new stage number is unnecessary; the old Branding Stage 8, Website Stage 9 and Release Stage 10 retain their identities.
+**Dependency:** The user's further instruction to continue permitted **Stage 7B.3 candidate implementation**, without retroactively certifying any outstanding reviews. **Resolve the live/manual acceptance checks for Stage 7A, 7B.1, 7B.2 and 7B.3 before starting Stage 8 branding**. Automated documentation and synthetic test results cannot substitute for the human's actual provider and gameplay observations. **Do not begin Stage 8** until the human approves Stage 7B after reviewing actual tests. A new stage number is unnecessary; the old Branding Stage 8, Website Stage 9 and Release Stage 10 retain their identities.
 
 ## 2. Why this is a separate pre-branding stage
 
@@ -116,6 +116,15 @@ The central experience becomes **one game project, one visible conversation, man
 - Update Light-only CI/regression coverage and a Stage 7B review checklist; leave inherited full ADDF site and `main` unchanged.
 
 **Sprint exit:** The human manually reviews the actual provider tests, approval boundaries, affected files and regenerated manual. Only then approve Stage 7B and permit **Stage 8 branding**.
+
+### Stage 7B.3 candidate implementation (December 2, 2026)
+
+- Four new canonical wiki chapters cover [continuous sessions](../docs/light-games/guides/continuous-session.md), [Google Antigravity](../docs/light-games/agents/antigravity.md), [optional T3 Code](../docs/light-games/agents/t3-code.md) and [honest cross-provider test evidence](../docs/light-games/quality/cross-provider-testing.md); existing wiki chapters and navigation were synchronized.
+- The ordered wiki `manifest.txt` and generated `MANUAL.md` now include **46 chapters**. Documentation must pass deterministic build/link drift checks before the candidate is considered validated.
+- The [manual compatibility matrix](../examples/STAGE_7B3_COMPATIBILITY_MATRIX.md) specifies bidirectional **Codex → Antigravity → Codex** same-visible-T3-thread trials; missing/stale Gate I, worktree mismatch, command replay, genuine Gate A, single-provider fallback and optional iPad review scenarios.
+- The [synthetic reference policy](../examples/tests/provider-handoff-policy.cjs), [Node regression tests](../examples/tests/provider-handoff-scenarios.test.cjs) and [Python documentation checks](../scripts/tests/test_compatibility_docs.py) provide **structural/model-only**, not live provider, evidence.
+- [Stage 7B.3 human review](../scripts/STAGE_7B3_REVIEW.md) records that actual provider authentication, same-thread transitions, authorized game changes and human playtest results are **not tested**. These require the user's device, provider account and deliberate consent.
+- **No branding, website publication, merge into `main` or additional provider login is authorized.** Stage 8 remains blocked pending actual human Stage 7B acceptance.
 
 ## 6. Change and non-change boundaries
 
