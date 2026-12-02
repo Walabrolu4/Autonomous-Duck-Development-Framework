@@ -44,9 +44,17 @@ Check whether the human has actually run the game and given a Gate A verdict. Au
 
 Record a concrete observation, classify it against original criteria, and propose one minimal correction. Use existing Gate I only if scope remains valid; otherwise re-plan.
 
+### “T3 Code makes me start a new chat to switch modes”
+
+Workflow capability changes (Research/Design/Develop) should stay in the **same visible chat** using the [ROUTE controller](../../../prompts/ROUTE.md) or game `AGENTS.md`. A *provider* switch depends on the host's model picker and version. If the host cannot retain the visible thread, label the limitation and use file-first RESUME; this is not a verified same-thread handoff. See [continuous-session setup](../guides/continuous-session.md) and [cross-provider testing](../quality/cross-provider-testing.md).
+
+### “Codex and Gemini show different files”
+
+Check environment, branch, Git worktree root and uncommitted changes for **both** models. T3 may create isolated worktrees. Don't reset, overwrite or cherry-pick blindly to make them appear synchronized. A transferred transcript does not establish current Gate I.
+
 ### “The new Claude/Codex skill isn't loading”
 
-Verify the exact installed skill path, frontmatter and host version. Ensure you installed into the **game project**, not merely left files in the framework repo. Do not weaken permissions or overwrite existing instructions. Stage 5 host-specific tests remain a separate task.
+For Codex and Antigravity, prefer the [shared skill](../../../integrations/shared/skills/addf-light-games/SKILL.md) at `.agents/skills/addf-light-games/SKILL.md`. Verify exact installed path, frontmatter and host version. Ensure you installed into the **game project**, not merely left files in the framework repo. Do not weaken permissions or overwrite existing instructions. Stage 5 host-specific tests remain a separate task.
 
 ### “OpenClaw didn't reach my home PC”
 
@@ -66,4 +74,4 @@ If the problem is a **material design choice**, return to the human Gate D. If i
 
 ## Related
 
-[Failure recovery](../quality/failure-recovery.md) · [Validator](../quality/validation.md) · [Handoff](../agents/handoff.md) · [FAQ](faq.md)
+[Cross-Provider Testing](../quality/cross-provider-testing.md) · [T3 Code](../agents/t3-code.md) · [Failure recovery](../quality/failure-recovery.md) · [Validator](../quality/validation.md) · [Handoff](../agents/handoff.md) · [FAQ](faq.md)
