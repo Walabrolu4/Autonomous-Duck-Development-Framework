@@ -165,6 +165,10 @@ Before working remotely, verify:
 
 A VPN such as Tailscale controls connectivity; it does not replace the game's `SECURITY.md`, provider login controls, or human consent. See [Security](../quality/security.md) and [Agent permissions](../agents/permissions.md).
 
+## Cross-provider work from a remote device
+
+When using iPad T3 Code + VS Code, the provider switch must also verify the **same physical game worktree** and real Gate I. Review the [T3 Code integration](../agents/t3-code.md) and [cross-provider testing protocol](../quality/cross-provider-testing.md); a streamed preview, remote build, or portable chat transcript is **not** independent approval. The user still personally plays/inspects for Gate A. If a second provider uses a different worktree, stop edits and reconcile through an authorized handoff before claiming any files synchronized.
+
 ## 8. Validate a remote workflow before relying on it
 
 Record outcomes honestly as **passed**, **failed**, **not tested** or **user-reported**.
