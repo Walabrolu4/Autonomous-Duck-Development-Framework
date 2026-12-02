@@ -39,4 +39,4 @@ jobs:
       - name: Run Stage 6 regression tests
         run: python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
       - name: Run Stage 5 game and synthetic approval regressions
-        run: node --test examples/completed-game/tests/game.test.cjs examples/tests/policy-scenarios.test.cjs
+        run: node --test examples/completed-game/tests/game.test.cjs examples/tests/policy-scenarios.test.cjs examples/tests/provider-handoff-scenarios.test.cjs
