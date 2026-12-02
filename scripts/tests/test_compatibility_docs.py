@@ -42,7 +42,7 @@ class Stage7B3DocsTests(unittest.TestCase):
 
     def test_provider_swaps_not_same_internal_context(self):
         page = source("docs/light-games/agents/t3-code.md")
-        self.assertIn("new internal", page)
+        self.assertIn("internal native session", page)
         self.assertIn("visible", page)
         self.assertIn("worktree", page.lower())
         self.assertIn("Gate I", page)
