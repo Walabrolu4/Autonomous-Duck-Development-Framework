@@ -11,6 +11,16 @@ The owner requested that Stage 7A–7B live Codex/Gemini/T3 Code testing move to
 | **A — Play Circuit (recommended starting point)** | [Editable SVG mark](concepts/play-circuit-mark.svg) | [Full brand preview](concepts/play-circuit-lockup.svg) | Inherits the existing rounded ADDF duck; replaces circuit-end rings with three square game pixels; its wing becomes a play symbol |
 | **B — Pixel Duck** | [Editable SVG mark](concepts/pixel-duck-mark.svg) | [Full brand preview](concepts/pixel-duck-lockup.svg) | A more arcade-forward sprite silhouette, controller-like wing, bold dark mode treatment |
 
+### Side-by-side concept previews
+
+**Option A — Play Circuit**
+
+![ADDF Light Games concept A, rounded duck and play-circuit wordmark](concepts/play-circuit-lockup.svg)
+
+**Option B — Pixel Duck**
+
+![ADDF Light Games concept B, blocky pixel duck and dark wordmark](concepts/pixel-duck-lockup.svg)
+
 These are **design candidates**. Do not use either as an approved production logo until the owner chooses a direction and approves the exact final variants.
 
 ## Brand source of truth and constraints
