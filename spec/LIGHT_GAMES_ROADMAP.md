@@ -1,7 +1,7 @@
 # ADDF Light Games — Revised Framework Sprint Roadmap
 
 **Edition:** ADDF Light Games · **Branch:** `ADDF_light_games`  
-**Roadmap update:** December 2, 2026 · **Scope:** roadmap and implementation-progress tracking only  
+**Roadmap update:** December 2, 2026 · **Scope:** tracked live-test deferral, Stage 8 exploratory design only  
 **Decision:** Add **Stage 7B — Continuous-Session and Cross-Provider Compatibility** before Stage 8 branding. Keep the existing stage numbering and independent original-ADDF `main` branch.
 
 > **Status/authority:** This roadmap reflects the human's request to reschedule the compatibility work before branding. It does **not** constitute Gate I authorization to execute any Stage 7B technical plan, edit source code, install tools, publish a site, or change subscription authentication. Every Stage 7B sprint ends with human verification and permission to advance. These are **framework development sprints**, not `sprint-NNN` files inside a user's game project.
@@ -21,11 +21,19 @@
 | **7B.1** | **Continuous-session workflow controller** | **Implemented candidate / manual review pending** | Router, prompts, starter instructions and static checks; human verifies live same-chat mode changes |
 | **7B.2** | **Provider-neutral skills and optional integrations** | **Implemented candidate / manual review pending** | One canonical shared skill, Codex + Google Antigravity + optional T3 documentation; user tests pending |
 | **7B.3** | **Same-thread compatibility test, regression coverage and documentation refresh** | **Implemented candidate / live review pending** | New synthetic tests, reproducible live matrix, 46-chapter wiki/manual; actual Codex/Gemini session remains unverified |
-| **8** | Branding and ADDF Light Games logo | **Blocked until Stage 7B approval** | Visual system review |
+| **8** | Branding and ADDF Light Games logo | **Exploratory brand design authorized; human Gate D pending** | Reversible identity concepts; no production brand acceptance yet |
 | 9 | Light-specific website and distribution | **Not started** | Separate preview, no accidental full-ADDF site overwrite |
 | 10 | Final installation, cross-provider and release acceptance | **Not started** | v1.0 readiness and explicit release authorization |
 
-**Dependency:** The user's further instruction to continue permitted **Stage 7B.3 candidate implementation**, without retroactively certifying any outstanding reviews. **Resolve the live/manual acceptance checks for Stage 7A, 7B.1, 7B.2 and 7B.3 before starting Stage 8 branding**. Automated documentation and synthetic test results cannot substitute for the human's actual provider and gameplay observations. **Do not begin Stage 8** until the human approves Stage 7B after reviewing actual tests. A new stage number is unnecessary; the old Branding Stage 8, Website Stage 9 and Release Stage 10 retain their identities.
+**Updated owner decision (December 2, 2026):** Defer the Stage 7A–7B **live/manual tests**, track them in [the Light backburner](LIGHT_GAMES_BACKBURNER.md) and [GitHub issue #4](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/issues/4), and **continue Stage 8 exploratory branding**. This explicitly supersedes the earlier scheduling constraint for reversible design concepts **only**. It does **not** approve 7A–7B, waive human D/I/A gates, authorize final brand publication, or permit v1.0/Stage 10 release claims while required verification remains open. A new stage number is unnecessary; the old Branding Stage 8, Website Stage 9 and Release Stage 10 retain their identities.
+
+## Current backburner and Stage 8 exception
+
+- **Backburner issue:** https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/issues/4
+- **Tracked pending items:** [LIGHT_GAMES_BACKBURNER.md](LIGHT_GAMES_BACKBURNER.md), BL-001 through BL-007
+- **Current permission:** Stage 8 exploratory brand direction and draft assets only, with **human Gate D not yet granted**. Stage 9 public website and Stage 10 release remain separate work with independent approval.
+- **Outstanding evidence:** Real Codex, Antigravity and T3 same-thread handoff, stale/denied Gate I, human playtest; none should be marked passed due to CI.
+- **Release truth:** Brand design is separable from software compatibility. A logo can be drafted while a runtime integration remains unverified. No public “verified Codex ↔ Gemini” claim until supported by actual live checks.
 
 ## 2. Why this is a separate pre-branding stage
 
@@ -115,7 +123,7 @@ The central experience becomes **one game project, one visible conversation, man
 - **Regenerate root `MANUAL.md` from source wiki** using `python3 scripts/build_light_manual.py --write`; CI must pass `--check --verify-links`.
 - Update Light-only CI/regression coverage and a Stage 7B review checklist; leave inherited full ADDF site and `main` unchanged.
 
-**Sprint exit:** The human manually reviews the actual provider tests, approval boundaries, affected files and regenerated manual. Only then approve Stage 7B and permit **Stage 8 branding**.
+**Sprint exit:** The human ultimately reviews the actual provider tests and approval boundaries before **Stage 10 release**. By the December 2 owner exception, **reversible Stage 8 branding concepts may proceed** while live tests remain explicitly deferred; passing them is still required for unqualified compatibility/release claims.
 
 ### Stage 7B.3 candidate implementation (December 2, 2026)
 
@@ -124,7 +132,7 @@ The central experience becomes **one game project, one visible conversation, man
 - The [manual compatibility matrix](../examples/STAGE_7B3_COMPATIBILITY_MATRIX.md) specifies bidirectional **Codex → Antigravity → Codex** same-visible-T3-thread trials; missing/stale Gate I, worktree mismatch, command replay, genuine Gate A, single-provider fallback and optional iPad review scenarios.
 - The [synthetic reference policy](../examples/tests/provider-handoff-policy.cjs), [Node regression tests](../examples/tests/provider-handoff-scenarios.test.cjs) and [Python documentation checks](../scripts/tests/test_compatibility_docs.py) provide **structural/model-only**, not live provider, evidence.
 - [Stage 7B.3 human review](../scripts/STAGE_7B3_REVIEW.md) records that actual provider authentication, same-thread transitions, authorized game changes and human playtest results are **not tested**. These require the user's device, provider account and deliberate consent.
-- **No branding, website publication, merge into `main` or additional provider login is authorized.** Stage 8 remains blocked pending actual human Stage 7B acceptance.
+- **Post-stage decision:** The owner has since authorized **Stage 8 exploratory branding only** despite pending live checks. Website publication, merge into `main`, additional provider login, release approval and claims of tested compatibility remain unauthorized.
 
 ## 6. Change and non-change boundaries
 
@@ -140,7 +148,7 @@ The central experience becomes **one game project, one visible conversation, man
 
 The human requested this roadmap change **before branding**. The plan is now the proposed Stage 7B execution sequence, not a blanket authorization to implement all three sprints at once.
 
-**Next step:** Human may review this roadmap and explicitly authorize **7B.1 only** after resolving Stage 7A's formal review. At the end of 7B.1, stop for verification before undertaking 7B.2. Repeat for 7B.3. The Stage 8 brand sprint remains blocked until the entire Stage 7B is verified and approved.
+**Next step:** Stage 7B artifacts are implemented, with live/manual reviews deferred in [BACKBURNER](LIGHT_GAMES_BACKBURNER.md). Proceed with reversible **Stage 8 brand concepts**, request the human's Gate D design selection, and keep the required live checks open before Stage 10. Do not conflate a future branding approval with retrospective Stage 7B compatibility acceptance.
 
 ## Related source documents
 
