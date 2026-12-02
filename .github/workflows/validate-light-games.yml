@@ -9,6 +9,7 @@ on:
       - 'scripts/**'
       - 'prompts/**'
       - 'integrations/**'
+      - 'branding/light-games/**'
       - 'spec/**'
       - 'QUICK_START.md'
       - 'docs/light-games/**'
