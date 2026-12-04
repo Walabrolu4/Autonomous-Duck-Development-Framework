@@ -85,16 +85,33 @@ def inspect(root: Path, profile: str = "full"):
                 issue("warn", "APPROVAL_UNSCOPED", relative / "dry_run.md",
                       "Approval text without permission-level reference")
         if dry and profile != "template":
-            # Optional ADDF 3.6 audit record. Legacy dry runs without this
-            # section remain valid and are NOT interpreted as approved.
-            match = re.search(r"^## Implementation Authorization\s*$"
-                              r"([\s\S]*?)(?=^## |\Z)", dry, re.M)
-            if match:
-                authorization = match.group(1)
-                fields = dict((key.lower().replace(" ", "_"), value.strip())
-                              for key, value in re.findall(
-                                  r"^\*\*([^*]+):\*\*\s*(.*)$",
-                                  authorization, re.M))
+            # Optional 3.6 audit only: recorded fields are NOT permission grants.
+            # Legacy dry runs without this heading remain untouched.
+            heading = re.compile(r"^## Implementation Authorization\s*$", re.M)
+            headings = list(heading.finditer(dry))
+            if len(headings) > 1:
+                issue("fail", "GATE_I_DUPLICATE_SECTION",
+                      relative / "dry_run.md",
+                      "Multiple authorization sections are ambiguous")
+            for heading_match in headings:
+                section_end = re.search(r"^## ", dry[heading_match.end():], re.M)
+                end = (heading_match.end() + section_end.start()
+                       if section_end else len(dry))
+                authorization = dry[heading_match.end():end]
+                pairs = [(key.lower().strip().replace(" ", "_"), val.strip())
+                         for key, val in re.findall(
+                             r"^\*\*([^*]+):\*\*\s*(.*)$", authorization, re.M)]
+                fields = {}
+                duplicates = set()
+                for key, value in pairs:
+                    if key in fields:
+                        duplicates.add(key)
+                    fields[key] = value
+                if duplicates:
+                    issue("fail", "GATE_I_DUPLICATE_FIELD",
+                          relative / "dry_run.md",
+                          "Repeated authorization fields: " +
+                          ", ".join(sorted(duplicates)))
                 status = fields.get("status", "").lower()
                 if status == "approved":
                     required = ("plan_revision", "permission_level",
@@ -109,8 +126,7 @@ def inspect(root: Path, profile: str = "full"):
                     if complete(level) and level not in ("1", "2", "3", "4"):
                         missing.append("valid permission_level 1–4")
                     dry_level = re.search(
-                        r"^\*\*Permission Level:\*\*\s*(.*)$",
-                        dry, re.M)
+                        r"^\*\*Permission Level:\*\*\s*(.*)$", dry, re.M)
                     if dry_level and complete(dry_level.group(1)) and (
                             dry_level.group(1).strip() != level):
                         missing.append("matching dry-run permission level")
@@ -122,9 +138,9 @@ def inspect(root: Path, profile: str = "full"):
                     issue("warn", "GATE_I_UNAUTHENTICATED",
                           relative / "dry_run.md",
                           "Recorded Gate I cannot prove human consent or plan identity")
-                elif status not in ("", "pending", "rejected", "withdrawn"):
+                elif status not in ("pending", "rejected", "withdrawn"):
                     issue("warn", "GATE_I_STATUS", relative / "dry_run.md",
-                          "Unknown authorization status")
+                          "Missing or unrecognized authorization status")
         review = read(str(relative / "human_review.md"), mandatory=False)
         if review and "Overall decision" not in review:
             issue("warn", "REVIEW_STRUCTURE", relative / "human_review.md",
