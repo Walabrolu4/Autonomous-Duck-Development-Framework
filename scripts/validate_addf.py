@@ -88,6 +88,29 @@ def inspect(root: Path, profile: str = "full"):
         if review and "Overall decision" not in review:
             issue("warn", "REVIEW_STRUCTURE", relative / "human_review.md",
                   "Review missing overall decision section")
+        if review and profile != "template":
+            # This only audits whether a claimed approval has supporting
+            # fields; it cannot authenticate the reviewer or observation.
+            claimed = re.search(
+                r"^\\*\\*\\[x\\] (?:Approved|Approved with conditions)\\*\\*",
+                review, re.M | re.I)
+            if claimed:
+                section = review.split("## Approval signature", 1)
+                signature = section[1] if len(section) == 2 else ""
+                reviewer = re.search(r"^\\*\\*Reviewer:\\*\\*\\s*(.+)$",
+                                     signature, re.M)
+                date = re.search(r"^\\*\\*Date:\\*\\*\\s*(.+)$",
+                                 signature, re.M)
+                def concrete(match):
+                    return bool(match and match.group(1).strip()
+                                and not PLACEHOLDER.search(match.group(1))
+                                and match.group(1).strip().lower()
+                                not in ("none", "pending", "unknown"))
+                if not concrete(reviewer) or not concrete(date):
+                    issue("fail", "REVIEW_EVIDENCE", relative / "human_review.md",
+                          "Claimed acceptance lacks concrete reviewer and date")
+                issue("warn", "REVIEW_UNAUTHENTICATED", relative / "human_review.md",
+                      "Recorded review cannot establish real human identity or consent")
 
     # Limited Markdown link checks: only documented project-brain Markdown;
     # never recursively read arbitrary project source or secret files.
