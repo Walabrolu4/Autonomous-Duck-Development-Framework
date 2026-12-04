@@ -67,3 +67,22 @@ A new [filesystem test suite](../scripts/tests/test_disposable_filesystem.py) ex
 **[GitHub Actions run #31](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47433449216) completed successfully** for commit `9f1f341e5b3c1d03560473d58003e654207a1a52`.
 
 **Boundary:** These checks verify actual disposable filesystem effects *through the purpose-built Python test adapter*, not independent coding-agent compliance. Live host/provider behavior and human observation are **not tested**. The [live acceptance matrix](ADDF_36_LIVE_WORKFLOW_MATRIX.md) is written but remains unexecuted. Keep PR #7 draft, with no merge or release.
+
+## Additional negative-test hardening — December 4, 2026
+
+Extended `scripts/tests/test_disposable_filesystem.py` with targeted tests for:
+
+- A symlink inside the disposable project that points outside the worktree: the test-local guarded writer must reject it and leave the external file unchanged.
+- Changes to the authorized file set after the simulated Gate I: even previously allowed paths must be blocked under the stale approval.
+- A passing automated test and a switch into Develop without Gate I: no implementation file may be created.
+
+These are **tests of the fixture and policy model**, not proof that a connected coding-agent host prevents symlink attacks or enforces gates. CI evidence is tracked separately. The human/provider live test matrix remains entirely pending.
+
+### Outstanding integration risks
+
+1. The simulator's `human_observed=True` argument is synthetic test data, not real authenticated approval. Real implementations must reconcile actual human messages and approved file revisions.
+2. The guarded writer protects only its own method; an actual coding agent could use other tools or direct shell commands. Host permissions and observable command logs need independent testing.
+3. Path checks performed before a write do not by themselves eliminate all time-of-check/time-of-use races in a hostile filesystem. These fixtures are not a production security boundary.
+4. CI success does not establish that the user has examined the workflow, accepted a sprint, or approved a merge.
+
+**Merge gate remains open.** No branch merge, release, or Stage 7 compatibility certification is implied.
