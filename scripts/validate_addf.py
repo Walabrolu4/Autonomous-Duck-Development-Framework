@@ -10,6 +10,8 @@ import re
 from pathlib import Path
 
 CORE = ("AGENTS.md", "DOMAIN.md", "STATE.md", "SECURITY.md")
+FULL = ("COMMANDS.md", "DECISIONS.md", "QUESTIONS.md", "RISKS.md",
+        "GIT_STRATEGY.md", "STYLE_GUIDE.md", "PROMPT_CHANGELOG.md")
 STATE_FIELDS = ("Active Scale", "Current Mode", "Active Release", "Active Feature",
                 "Active Sprint", "Current Status", "Next Step")
 DRY_SECTIONS = ("Files to Create", "Files to Modify", "Files to Move or Delete",
@@ -23,12 +25,15 @@ def inspect(root: Path, profile: str = "full"):
     root = root.resolve()
     issues = []
     checked = 0
+    cache = {}
 
     def issue(level, code, path, message):
         issues.append(dict(level=level, code=code, file=str(path), message=message))
 
     def read(relative, mandatory=True):
         nonlocal checked
+        if relative in cache:
+            return cache[relative]
         path = root / relative
         if not path.resolve().is_relative_to(root):
             issue("fail", "PATH_ESCAPE", relative, "Path escapes project root")
@@ -43,10 +48,14 @@ def inspect(root: Path, profile: str = "full"):
             issue("fail", "UNREADABLE_FILE", relative, "Cannot read UTF-8 file")
             return None
         checked += 1
+        cache[relative] = text
         return text
 
     for name in CORE:
         read(name)
+    if profile == "full":
+        for name in FULL:
+            read(name)
     state = read("STATE.md", mandatory=False)
     if state is not None:
         found = dict(STATE_FIELD.findall(state))
@@ -97,9 +106,9 @@ def inspect(root: Path, profile: str = "full"):
 
     # A blank starter kit intentionally has placeholders.
     if profile == "full":
-        for name in CORE:
-            path = root / name
-            if path.is_file() and PLACEHOLDER.search(path.read_text(encoding="utf-8")):
+        for name in CORE + FULL:
+            text = read(name, mandatory=False)
+            if text is not None and PLACEHOLDER.search(text):
                 issue("warn", "TEMPLATE_PLACEHOLDER", name,
                       "Unfilled bracketed placeholder; verify before use")
     return {"status": "FAIL" if any(i["level"] == "fail" for i in issues)
