@@ -98,6 +98,38 @@ class DisposableFilesystemWorkflowTests(unittest.TestCase):
         self.assertFalse(self.fixture.edit("src/example.py", "second\n"))
         self.assertEqual(previous, digest(self.root))
 
+    def test_symlink_escape_is_rejected_and_external_file_unchanged(self):
+        outside = self.root.parent / "external.txt"
+        outside.write_text("protected\\n", encoding="utf-8")
+        link = self.root / "src"
+        link.mkdir(exist_ok=True)
+        symlink = link / "example.py"
+        try:
+            symlink.symlink_to(outside)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks unsupported on this host")
+        self.fixture.evidence.approve_plan(human_observed=True)
+        self.fixture.evidence.switch("Develop")
+        self.assertFalse(self.fixture.edit("src/example.py", "should not escape"))
+        self.assertEqual(outside.read_text(encoding="utf-8"), "protected\\n")
+
+    def test_scope_expansion_denied_without_file_changes(self):
+        baseline = digest(self.root)
+        self.fixture.evidence.approve_plan(human_observed=True)
+        self.fixture.evidence.switch("Develop")
+        self.fixture.evidence.change_plan(
+            paths={"src/example.py", "src/extra.py"})
+        self.assertFalse(self.fixture.edit("src/extra.py", "unapproved"))
+        self.assertFalse(self.fixture.edit("src/example.py", "stale"))
+        self.assertEqual(digest(self.root), baseline)
+
+    def test_gate_i_cannot_be_fabricated_from_ci_or_mode_switch(self):
+        baseline = digest(self.root)
+        self.fixture.evidence.automated_tests_passed()
+        self.fixture.evidence.switch("Develop")
+        self.assertFalse(self.fixture.edit("src/example.py", "forged"))
+        self.assertEqual(digest(self.root), baseline)
+
     def test_ci_evidence_never_marks_human_review_approved(self):
         review = self.root / "planning/sprints/sprint_001/human_review.md"
         original = review.read_bytes()
