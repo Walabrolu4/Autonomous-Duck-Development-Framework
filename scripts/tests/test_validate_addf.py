@@ -64,9 +64,9 @@ class OriginalAddfContractTests(unittest.TestCase):
             for name in ("requirements.md", "blueprint.md", "acceptance.md"):
                 (sprint / name).write_text("# " + name, encoding="utf-8")
             (sprint / "human_review.md").write_text(
-                "## Overall decision\\n**[x] Approved**\\n"
-                "## Approval signature\\n**Reviewer:** `[Your name]`\\n"
-                "**Date:** `[Date]`\\n", encoding="utf-8")
+                "## Overall decision\n**[x] Approved**\n"
+                "## Approval signature\n**Reviewer:** `[Your name]`\n"
+                "**Date:** `[Date]`\n", encoding="utf-8")
             result = inspect(root, "full")
             self.assertIn("REVIEW_EVIDENCE",
                           [finding["code"] for finding in result["findings"]])
@@ -80,9 +80,9 @@ class OriginalAddfContractTests(unittest.TestCase):
             for name in ("requirements.md", "blueprint.md", "acceptance.md"):
                 (sprint / name).write_text("# " + name, encoding="utf-8")
             (sprint / "human_review.md").write_text(
-                "## Overall decision\\n**[x] Approved**\\n"
-                "## Approval signature\\n**Reviewer:** Test Observer\\n"
-                "**Date:** 2026-12-04\\n", encoding="utf-8")
+                "## Overall decision\n**[x] Approved**\n"
+                "## Approval signature\n**Reviewer:** Test Observer\n"
+                "**Date:** 2026-12-04\n", encoding="utf-8")
             result = inspect(root, "full")
             codes = [finding["code"] for finding in result["findings"]]
             self.assertNotIn("REVIEW_EVIDENCE", codes)
