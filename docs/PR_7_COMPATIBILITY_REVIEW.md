@@ -86,3 +86,9 @@ These are **tests of the fixture and policy model**, not proof that a connected 
 4. CI success does not establish that the user has examined the workflow, accepted a sprint, or approved a merge.
 
 **Merge gate remains open.** No branch merge, release, or Stage 7 compatibility certification is implied.
+
+## Human-review evidence audit — December 4, 2026
+
+The main-compatible validator now examines an explicitly **checked approval verdict** in `human_review.md` (full profile only). If a review claims “Approved” or “Approved with conditions” but its approval-signature section has no concrete reviewer and date, it emits a `REVIEW_EVIDENCE` failure. When both fields are present it still emits `REVIEW_UNAUTHENTICATED`, because static Markdown cannot authenticate identity, consent, or firsthand review. Unchecked template decisions are not approvals and do not trigger the audit.
+
+Regression cases cover missing signature, populated-but-unverified signature, and untouched canonical starter template. The test concerns review **record completeness**, not the validity of live human acceptance. These warnings are not substitutes for the outstanding [manual acceptance matrix](ADDF_36_LIVE_WORKFLOW_MATRIX.md). CI status must be checked against the current commit before asserting the regression suite passed.
