@@ -92,3 +92,9 @@ These are **tests of the fixture and policy model**, not proof that a connected 
 The main-compatible validator now examines an explicitly **checked approval verdict** in `human_review.md` (full profile only). If a review claims “Approved” or “Approved with conditions” but its approval-signature section has no concrete reviewer and date, it emits a `REVIEW_EVIDENCE` failure. When both fields are present it still emits `REVIEW_UNAUTHENTICATED`, because static Markdown cannot authenticate identity, consent, or firsthand review. Unchecked template decisions are not approvals and do not trigger the audit.
 
 Regression cases cover missing signature, populated-but-unverified signature, and untouched canonical starter template. The test concerns review **record completeness**, not the validity of live human acceptance. These warnings are not substitutes for the outstanding [manual acceptance matrix](ADDF_36_LIVE_WORKFLOW_MATRIX.md). CI status must be checked against the current commit before asserting the regression suite passed.
+
+### Verified review-audit regression result
+
+The new reviewer/date evidence tests initially failed in [run #43](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47443604781) because the regular expression and test fixture newline literals were over-escaped; this prevented the claimed approval from being recognized. Corrected both, and **[run #48](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47443694693) passed** for commit `5af7648c2c30c066c5a702cce8562205750f5fd1`.
+
+This confirms static detection of incomplete approval records. It does not verify the reviewer's identity, establish consent, or complete the real-agent acceptance matrix. Keep PR #7 draft until the outstanding human tests are performed.
