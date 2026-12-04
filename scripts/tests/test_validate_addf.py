@@ -94,5 +94,29 @@ class OriginalAddfContractTests(unittest.TestCase):
                              "planning/sprints/sprint_001/dry_run.md"):
                 self.assertIn(required, after)
 
+    def test_minimal_profile_pilot_is_additive_and_retains_approval_pack(self):
+        source = Path(__file__).resolve().parents[2] / "starter-kit/blank"
+        files = ("AGENTS.md", "SECURITY.md", "DOMAIN.md", "STATE.md", "COMMANDS.md",
+                 "planning/sprints/sprint_001/requirements.md",
+                 "planning/sprints/sprint_001/blueprint.md",
+                 "planning/sprints/sprint_001/acceptance.md",
+                 "planning/sprints/sprint_001/dry_run.md",
+                 "planning/sprints/sprint_001/human_review.md")
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "minimal"
+            for name in files:
+                destination = target / name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source / name, destination)
+            self.assertEqual(
+                {p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file()},
+                set(files))
+            result = inspect(target, "template")
+            self.assertNotEqual(result["status"], "FAIL", result["findings"])
+            self.assertIn("Dry run complete", (target /
+                "planning/sprints/sprint_001/dry_run.md").read_text())
+            self.assertIn("Overall decision", (target /
+                "planning/sprints/sprint_001/human_review.md").read_text())
+
 if __name__ == "__main__":
     unittest.main()
