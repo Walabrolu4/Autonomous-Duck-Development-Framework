@@ -98,3 +98,13 @@ Regression cases cover missing signature, populated-but-unverified signature, an
 The new reviewer/date evidence tests initially failed in [run #43](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47443604781) because the regular expression and test fixture newline literals were over-escaped; this prevented the claimed approval from being recognized. Corrected both, and **[run #48](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47443694693) passed** for commit `5af7648c2c30c066c5a702cce8562205750f5fd1`.
 
 This confirms static detection of incomplete approval records. It does not verify the reviewer's identity, establish consent, or complete the real-agent acceptance matrix. Keep PR #7 draft until the outstanding human tests are performed.
+
+## Optional Gate I evidence audit — December 4, 2026
+
+Added an opt-in, machine-readable `## Implementation Authorization` section for projects that want stronger structural audit of original ADDF dry-run records. The audit checks a claimed `approved` status for concrete plan revision, permission level 1–4, reviewer, date and scope reference; also checks consistency against the existing dry-run permission level.
+
+The original seven dry-run sections remain mandatory. No optional section means **no inferred approval**; legacy ADDF 3.5 templates remain compatible. A pending/rejected/withdrawn section does not authorize changes. Even a complete purported approval receives `GATE_I_UNAUTHENTICATED`, since static files do not authenticate real human authorization or prove a current worktree/blueprint match.
+
+**Regression evidence:** initial [run #54](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47445453962) caught over-escaped approval-field parsing; corrected in `f04a350`. [Run #58](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47445522252) then exposed generated manual drift after documentation changed. **[Run #60](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47445574702) passed** on commit `778b07b9ce0f6233566ccc8508e29e117d969da1` after parser and manual corrections.
+
+**Still pending:** live agent execution, real human verification of design and implementation gates, and explicit merge approval. No main merge or release.
