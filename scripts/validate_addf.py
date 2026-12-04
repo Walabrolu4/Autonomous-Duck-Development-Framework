@@ -87,13 +87,13 @@ def inspect(root: Path, profile: str = "full"):
         if dry and profile != "template":
             # Optional ADDF 3.6 audit record. Legacy dry runs without this
             # section remain valid and are NOT interpreted as approved.
-            match = re.search(r"^## Implementation Authorization\\s*$"
-                              r"([\\s\\S]*?)(?=^## |\\Z)", dry, re.M)
+            match = re.search(r"^## Implementation Authorization\s*$"
+                              r"([\s\S]*?)(?=^## |\Z)", dry, re.M)
             if match:
                 authorization = match.group(1)
                 fields = dict((key.lower().replace(" ", "_"), value.strip())
                               for key, value in re.findall(
-                                  r"^\\*\\*([^*]+):\\*\\*\\s*(.*)$",
+                                  r"^\*\*([^*]+):\*\*\s*(.*)$",
                                   authorization, re.M))
                 status = fields.get("status", "").lower()
                 if status == "approved":
@@ -109,7 +109,7 @@ def inspect(root: Path, profile: str = "full"):
                     if complete(level) and level not in ("1", "2", "3", "4"):
                         missing.append("valid permission_level 1–4")
                     dry_level = re.search(
-                        r"^\\*\\*Permission Level:\\*\\*\\s*(.*)$",
+                        r"^\*\*Permission Level:\*\*\s*(.*)$",
                         dry, re.M)
                     if dry_level and complete(dry_level.group(1)) and (
                             dry_level.group(1).strip() != level):
