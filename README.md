@@ -44,6 +44,10 @@ Develop Mode starts at Permission Level 0. It produces `dry_run.md`, lists every
 3. Copy [`starter-kit/blank/`](starter-kit/blank/) into a new project.
 4. Use the [`Prompt Catalog`](prompts/README.md) to start mode-specific AI sessions.
 
+## ADDF 3.6 improvement preview (not yet released)
+
+A proposed, review-only improvement branch introduces [continuous-conversation routing](prompts/ROUTE.md), [clearer approval evidence](docs/approval-evidence.md), a [read-only contract validator](scripts/validate_addf.py), [starter-kit profiles](starter-kit/TIERS.md), [guided discovery](docs/guided-discovery.md), and a [provider-neutral skill](integrations/README.md). See the [review roadmap](docs/upgrade-roadmap-3.6.md). **The active public release remains ADDF 3.5; do not treat these candidates as accepted or published.**
+
 ## Documentation
 
 - [Wiki home](docs/index.md)

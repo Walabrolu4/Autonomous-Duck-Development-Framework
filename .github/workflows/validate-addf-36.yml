@@ -1,0 +1,31 @@
+name: ADDF 3.6 candidate contracts
+on:
+  push:
+    branches: [ADDF_3_6_improvements]
+    paths:
+      - 'scripts/**'
+      - 'prompts/**'
+      - 'docs/**'
+      - 'starter-kit/**'
+      - 'integrations/**'
+      - '.github/workflows/validate-addf-36.yml'
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'prompts/**'
+      - 'docs/**'
+      - 'starter-kit/**'
+      - 'integrations/**'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check original starter-kit contract (read-only)
+        run: python3 scripts/validate_addf.py starter-kit/blank --profile template --json
+      - name: Verify deterministic review-manual preview
+        run: python3 scripts/build_addf_manual.py --check
+      - name: Test validator negative cases
+        run: python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
