@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Read-only, stdlib-only structural audit for original ADDF 3.5 project files.
+
+Passing means the checked files appear consistent, NOT that a human approved,
+that source edits were authorized, or that an outcome was accepted.
+"""
+import argparse
+import json
+import re
+from pathlib import Path
+
+CORE = ("AGENTS.md", "DOMAIN.md", "STATE.md", "SECURITY.md")
+STATE_FIELDS = ("Active Scale", "Current Mode", "Active Release", "Active Feature",
+                "Active Sprint", "Current Status", "Next Step")
+DRY_SECTIONS = ("Files to Create", "Files to Modify", "Files to Move or Delete",
+                "Commands to Run", "Dependencies Requested", "Risks", "Ambiguities")
+LINK = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)")
+STATE_FIELD = re.compile(r"^\*\*(.+?):\*\*\s*(.*)$", re.M)
+PLACEHOLDER = re.compile(r"\[[^\]]+\]|\`\[[^\]]+\]\`")
+
+
+def inspect(root: Path, profile: str = "full"):
+    root = root.resolve()
+    issues = []
+    checked = 0
+
+    def issue(level, code, path, message):
+        issues.append(dict(level=level, code=code, file=str(path), message=message))
+
+    def read(relative, mandatory=True):
+        nonlocal checked
+        path = root / relative
+        if not path.resolve().is_relative_to(root):
+            issue("fail", "PATH_ESCAPE", relative, "Path escapes project root")
+            return None
+        if not path.is_file():
+            if mandatory:
+                issue("fail", "MISSING_FILE", relative, "Required ADDF file missing")
+            return None
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            issue("fail", "UNREADABLE_FILE", relative, "Cannot read UTF-8 file")
+            return None
+        checked += 1
+        return text
+
+    for name in CORE:
+        read(name)
+    state = read("STATE.md", mandatory=False)
+    if state is not None:
+        found = dict(STATE_FIELD.findall(state))
+        for field in STATE_FIELDS:
+            if field not in found:
+                issue("fail", "STATE_FIELD", "STATE.md", f"Missing {field}")
+            elif not found[field].strip():
+                issue("warn", "STATE_EMPTY", "STATE.md", f"Empty {field}")
+        mode = found.get("Current Mode", "")
+        if not PLACEHOLDER.search(mode) and not any(x in mode for x in
+                ("Research Mode", "Design Mode", "Develop Mode", "None")):
+            issue("warn", "MODE_UNKNOWN", "STATE.md", "Unrecognized current mode")
+
+    sprints = sorted((root / "planning/sprints").glob("sprint_*")) if (root / "planning/sprints").is_dir() else []
+    for sprint in sprints:
+        if not sprint.is_dir():
+            continue
+        relative = sprint.relative_to(root)
+        for name in ("requirements.md", "blueprint.md", "acceptance.md"):
+            read(str(relative / name))
+        dry = read(str(relative / "dry_run.md"), mandatory=False)
+        if dry:
+            for name in DRY_SECTIONS:
+                if not re.search(r"^##\s+(?:\d+\.\s*)?" + re.escape(name) + r"\s*$", dry, re.M | re.I):
+                    issue("fail", "DRY_SECTION", relative / "dry_run.md", f"Missing {name}")
+            if "Dry run approved." in dry and "Permission Level" not in dry:
+                issue("warn", "APPROVAL_UNSCOPED", relative / "dry_run.md",
+                      "Approval text without permission-level reference")
+        review = read(str(relative / "human_review.md"), mandatory=False)
+        if review and "Overall decision" not in review:
+            issue("warn", "REVIEW_STRUCTURE", relative / "human_review.md",
+                  "Review missing overall decision section")
+
+    # Limited Markdown link checks: only documented project-brain Markdown;
+    # never recursively read arbitrary project source or secret files.
+    for rel in ("README.md", "START_HERE.md"):
+        text = read(rel, mandatory=False)
+        if not text:
+            continue
+        for target in LINK.findall(text):
+            if re.match(r"^[a-z]+:", target, re.I) or target.startswith("/") or target.startswith("#"):
+                continue
+            candidate = (root / rel).parent / target.split("?", 1)[0]
+            if not candidate.resolve().is_relative_to(root):
+                issue("fail", "LINK_ESCAPE", rel, f"Link leaves project: {target}")
+            elif not candidate.exists():
+                issue("warn", "BROKEN_LINK", rel, f"Unresolved local link: {target}")
+
+    # A blank starter kit intentionally has placeholders.
+    if profile == "full":
+        for name in CORE:
+            path = root / name
+            if path.is_file() and PLACEHOLDER.search(path.read_text(encoding="utf-8")):
+                issue("warn", "TEMPLATE_PLACEHOLDER", name,
+                      "Unfilled bracketed placeholder; verify before use")
+    return {"status": "FAIL" if any(i["level"] == "fail" for i in issues)
+            else "WARN" if issues else "PASS",
+            "files_checked": checked, "findings": issues,
+            "note": "Static contract evidence only; no human approvals authenticated."}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("root", nargs="?", default=".")
+    ap.add_argument("--profile", choices=("full", "template"), default="full")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--strict", action="store_true",
+                    help="Treat warnings as nonzero exit status")
+    args = ap.parse_args()
+    result = inspect(Path(args.root), args.profile)
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        print(f"ADDF {result['status']}: {result['files_checked']} files checked")
+        for item in result["findings"]:
+            print(f"{item['level'].upper()}: {item['code']} {item['file']}: {item['message']}")
+    raise SystemExit(1 if result["status"] == "FAIL" else
+                     2 if args.strict and result["status"] == "WARN" else 0)
+
+
+if __name__ == "__main__":
+    main()
