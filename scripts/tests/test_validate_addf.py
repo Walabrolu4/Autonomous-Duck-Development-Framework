@@ -1,4 +1,5 @@
 import tempfile
+import shutil
 import unittest
 from pathlib import Path
 import sys
@@ -53,6 +54,45 @@ class OriginalAddfContractTests(unittest.TestCase):
             self.assertEqual(result["status"], "FAIL")
             self.assertIn("DRY_SECTION", [x["code"] for x in result["findings"]])
 
+
+    def test_state_is_counted_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_project(root)
+            self.assertEqual(inspect(root, "template")["files_checked"], 4)
+
+    def test_full_profile_requires_original_supporting_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_project(root)
+            result = inspect(root, "full")
+            self.assertEqual(result["status"], "FAIL")
+            self.assertGreaterEqual(
+                sum(x["code"] == "MISSING_FILE" for x in result["findings"]), 7)
+
+    def test_canonical_full_blank_starter_is_structurally_compatible(self):
+        root = Path(__file__).resolve().parents[2] / "starter-kit/blank"
+        result = inspect(root, "full")
+        self.assertNotEqual(result["status"], "FAIL", result["findings"])
+
+    def test_copy_based_pilot_preserves_original_and_sprint_files(self):
+        source = Path(__file__).resolve().parents[2] / "starter-kit/blank"
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "full-migration"
+            shutil.copytree(source, target)
+            before = {p.relative_to(source).as_posix(): p.read_bytes()
+                      for p in source.rglob("*") if p.is_file()}
+            after = {p.relative_to(target).as_posix(): p.read_bytes()
+                     for p in target.rglob("*") if p.is_file()}
+            self.assertEqual(before, after)
+            result = inspect(target, "template")
+            self.assertNotEqual(result["status"], "FAIL", result["findings"])
+            for required in ("AGENTS.md", "SECURITY.md", "DOMAIN.md", "STATE.md",
+                             "COMMANDS.md", "planning/sprints/sprint_001/requirements.md",
+                             "planning/sprints/sprint_001/blueprint.md",
+                             "planning/sprints/sprint_001/acceptance.md",
+                             "planning/sprints/sprint_001/dry_run.md"):
+                self.assertIn(required, after)
 
 if __name__ == "__main__":
     unittest.main()
