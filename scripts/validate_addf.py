@@ -92,14 +92,14 @@ def inspect(root: Path, profile: str = "full"):
             # This only audits whether a claimed approval has supporting
             # fields; it cannot authenticate the reviewer or observation.
             claimed = re.search(
-                r"^\\*\\*\\[x\\] (?:Approved|Approved with conditions)\\*\\*",
+                r"^\*\*\[x\] (?:Approved|Approved with conditions)\*\*",
                 review, re.M | re.I)
             if claimed:
                 section = review.split("## Approval signature", 1)
                 signature = section[1] if len(section) == 2 else ""
-                reviewer = re.search(r"^\\*\\*Reviewer:\\*\\*\\s*(.+)$",
+                reviewer = re.search(r"^\*\*Reviewer:\*\*\s*(.+)$",
                                      signature, re.M)
-                date = re.search(r"^\\*\\*Date:\\*\\*\\s*(.+)$",
+                date = re.search(r"^\*\*Date:\*\*\s*(.+)$",
                                  signature, re.M)
                 def concrete(match):
                     return bool(match and match.group(1).strip()
