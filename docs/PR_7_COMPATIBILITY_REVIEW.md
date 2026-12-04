@@ -18,7 +18,7 @@
 | No destructive migration | `test_copy_based_pilot_preserves_original_and_sprint_files` | Automated test submitted |
 | Minimal profile retains approval artifacts | `test_minimal_profile_pilot_is_additive_and_retains_approval_pack` | Automated test submitted |
 | Missing security or sprint file rejected | Negative tests in `scripts/tests/test_validate_addf.py` | Automated test submitted |
-| All CI checks pass on latest commit | GitHub Actions workflow | Verify final run conclusion |
+| Migration-test commit CI | [GitHub Actions run #18](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47378103779) | **Passed** for commit `626c7e9` |
 | Real project upgrades safely | Real user project, human review | Not tested |
 | User approves mode/gate wording | Human PR review | Pending |
 | Cross-provider same-thread operation | Live authenticated host trial | Not tested; do not claim |
@@ -32,3 +32,7 @@
 - Do not merge or bump the published version by inferring permission from `Begin`.
 
 **Related:** [Upgrade roadmap](upgrade-roadmap-3.6.md), [Approval evidence](approval-evidence.md), [Starter tiers](../starter-kit/TIERS.md).
+
+### CI evidence
+
+The migration tests added through commit `626c7e9e96bcc097c636916ccfd74956fdf2ea4f` were included in GitHub Actions run #18, which completed successfully. The subsequent review-documentation commit does not represent additional workflow testing; refer to the latest workflow run before merging.
