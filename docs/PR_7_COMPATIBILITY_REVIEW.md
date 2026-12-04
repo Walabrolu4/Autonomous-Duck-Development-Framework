@@ -53,3 +53,17 @@ Added a disposable, **synthetic state-transition evaluator** at `scripts/audit_w
 | "Continue" and repeated same-chat mode switches | Never produce new implementation authorization |
 
 These are model-based checks, not a host-integrated Codex, Gemini or T3 Code test. No source edits are actually executed by the evaluator. Review of real human behavior and end-to-end migration is still pending, and the PR stays draft.
+
+## Disposable filesystem rehearsal (December 4, 2026)
+
+A new [filesystem test suite](../scripts/tests/test_disposable_filesystem.py) exercises a **test-local guarded writer against real files** copied from the canonical starter kit into Python `TemporaryDirectory`. It records checksums before/after and asserts:
+
+- Without Gate I, Research → Design → Develop performs **no write**.
+- With test-fixture approval of a fixed revision, only `src/example.py` is created; unlisted files and attempted path escapes remain unchanged.
+- Revised plan ID, branch or worktree invalidates effective approval and preserves file hashes.
+- Switching Develop → Research prevents subsequent source changes.
+- CI evidence does not alter `human_review.md` or establish Gate A.
+
+**[GitHub Actions run #31](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47433449216) completed successfully** for commit `9f1f341e5b3c1d03560473d58003e654207a1a52`.
+
+**Boundary:** These checks verify actual disposable filesystem effects *through the purpose-built Python test adapter*, not independent coding-agent compliance. Live host/provider behavior and human observation are **not tested**. The [live acceptance matrix](ADDF_36_LIVE_WORKFLOW_MATRIX.md) is written but remains unexecuted. Keep PR #7 draft, with no merge or release.
