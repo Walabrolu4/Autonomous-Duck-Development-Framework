@@ -161,6 +161,39 @@ class OriginalAddfContractTests(unittest.TestCase):
             self.assertNotIn("GATE_I_EVIDENCE", codes)
             self.assertNotIn("GATE_I_UNAUTHENTICATED", codes)
 
+    def test_duplicate_gate_i_status_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_project(root)
+            self._write_gate_i_fixture(root,
+                "**Status:** pending\n**Status:** approved\n"
+                "**Plan Revision:** revision-2\n**Permission Level:** 1\n"
+                "**Reviewer:** Test Observer\n**Date:** 2026-12-04\n"
+                "**Scope Reference:** revision-2")
+            codes = [finding["code"] for finding in inspect(root, "full")["findings"]]
+            self.assertIn("GATE_I_DUPLICATE_FIELD", codes)
+
+    def test_duplicate_gate_i_sections_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_project(root)
+            self._write_gate_i_fixture(root, "**Status:** pending")
+            dry = root / "planning/sprints/sprint_001/dry_run.md"
+            dry.write_text(dry.read_text(encoding="utf-8") +
+                           "\n## Implementation Authorization\n**Status:** approved\n",
+                           encoding="utf-8")
+            codes = [finding["code"] for finding in inspect(root, "full")["findings"]]
+            self.assertIn("GATE_I_DUPLICATE_SECTION", codes)
+
+    def test_missing_gate_i_status_does_not_imply_approval(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_project(root)
+            self._write_gate_i_fixture(root, "**Plan Revision:** revision-2")
+            codes = [finding["code"] for finding in inspect(root, "full")["findings"]]
+            self.assertIn("GATE_I_STATUS", codes)
+            self.assertNotIn("GATE_I_UNAUTHENTICATED", codes)
+
     def test_state_is_counted_once(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
