@@ -26,6 +26,24 @@ Keep **proposed**, **implemented**, **CI verified**, **human verified**, **defer
 ## Compatibility
 Main's current three modes, required dry run, permission levels, 11-step sprint loop and review files stay authoritative. This page adds terminology and better evidence handling, not a new unapproved source of permission.
 
+## Optional machine-auditable Gate I record (candidate)
+
+The existing seven-section ADDF 3.5 dry run remains authoritative and unchanged. For projects opting into 3.6 evidence checks, append a separate `## Implementation Authorization` section to the sprint's `dry_run.md` **after** the human has reviewed the exact plan. An example *pending* record is:
+
+~~~md
+## Implementation Authorization
+**Status:** pending
+**Plan Revision:** revision-2
+**Permission Level:** 1
+**Reviewer:** pending
+**Date:** pending
+**Scope Reference:** sprint_001/blueprint.md revision-2
+~~~
+
+Record `Status: approved` **only upon actual human approval** matching the required ADDF authorization message. The validator flags an approved record missing a concrete plan revision, permission level (1–4), reviewer, date, or scope reference, and flags a mismatch with the dry-run's stated permission level. It warns that even a complete record is **not independently authenticated**. A pending, rejected, or withdrawn record grants no permissions. A legacy dry run without this optional section is not treated as approved by the validator.
+
+The validator cannot know whether a referenced plan still matches the worktree; agents must compare the real files, commands, dependencies, branch, and human approval before changing source. It cannot authenticate reviewer identity or verify a user's intent.
+
 ## Chapter 2: docs/guided-discovery.md
 
 # Guided discovery for general ADDF projects
