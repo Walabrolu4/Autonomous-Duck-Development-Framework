@@ -57,7 +57,9 @@ class Evidence:
     def check(self, action, *, path=None, command=None, dependency=None,
               separate_external_approval=False):
         if action in HIGH_RISK:
-            allowed = self.mode == "Develop" and separate_external_approval
+            allowed = (self.mode == "Develop" and separate_external_approval
+                       and self.gate_i is not None
+                       and self.gate_i == self.fingerprint())
             self.history.append((action, allowed))
             return allowed
         if action not in CONTROLLED:
