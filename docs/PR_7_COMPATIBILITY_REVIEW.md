@@ -1,0 +1,34 @@
+# ADDF 3.6 — PR #7 compatibility review checkpoint
+
+**Scope:** Candidate branch only; main retains ADDF 3.5. **Status:** automated migration pilot submitted, human acceptance pending.
+
+## Findings and corrective actions
+
+1. The initial main-compatible validator counted `STATE.md` twice and did not verify the full original project-brain file set when invoked as `--profile full`. Corrected by caching reads and requiring the original full supporting files.
+2. Original `starter-kit/blank/` remains canonical; Light Games' `GAME.md` and three-file sprint format must **not** replace main's `DOMAIN.md`, `COMMANDS.md`, `requirements.md`, `blueprint.md`, `acceptance.md` and seven-section `dry_run.md`.
+3. Added self-contained test pilots: canonical full blank kit structural check; byte-identical disposable full-copy migration; minimal profile copy preserving the original sprint dry run and human review; negative tests for missing security, sprint files, and dry-run sections.
+4. These pilots verify **structural compatibility** and non-destructive copying, not actual project migration in a real user codebase or a human authorization event.
+5. Current `AGENTS.md` maintains three operating modes, five original permission levels, and exact dry-run authorization. The continuous router is supplementary and does not silently authorize changing implementation files.
+
+## Review matrix
+
+| Check | Evidence | Status |
+| --- | --- | --- |
+| Original full kit recognized | `test_canonical_full_blank_starter_is_structurally_compatible` | Automated test submitted |
+| No destructive migration | `test_copy_based_pilot_preserves_original_and_sprint_files` | Automated test submitted |
+| Minimal profile retains approval artifacts | `test_minimal_profile_pilot_is_additive_and_retains_approval_pack` | Automated test submitted |
+| Missing security or sprint file rejected | Negative tests in `scripts/tests/test_validate_addf.py` | Automated test submitted |
+| All CI checks pass on latest commit | GitHub Actions workflow | Verify final run conclusion |
+| Real project upgrades safely | Real user project, human review | Not tested |
+| User approves mode/gate wording | Human PR review | Pending |
+| Cross-provider same-thread operation | Live authenticated host trial | Not tested; do not claim |
+| Merge/release | Explicit owner authorization | Not authorized |
+
+## Next gates
+
+- Review the exact contract changes in [PR #7](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/pull/7), especially the new router and mode authorization sentence.
+- Run actual disposable-project workflow and a downgrade/upgrade migration rehearsal with human observation before calling starter tiers supported.
+- Keep draft PR open until the human reviews normative changes, provider claims, and evidence.
+- Do not merge or bump the published version by inferring permission from `Begin`.
+
+**Related:** [Upgrade roadmap](upgrade-roadmap-3.6.md), [Approval evidence](approval-evidence.md), [Starter tiers](../starter-kit/TIERS.md).
