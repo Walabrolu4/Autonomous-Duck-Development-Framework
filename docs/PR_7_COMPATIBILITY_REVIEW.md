@@ -36,3 +36,20 @@
 ### CI evidence
 
 The migration tests added through commit `626c7e9e96bcc097c636916ccfd74956fdf2ea4f` were included in GitHub Actions run #18, which completed successfully. The subsequent review-documentation commit does not represent additional workflow testing; refer to the latest workflow run before merging.
+
+## Same-conversation authorization regression (December 4, 2026)
+
+Added a disposable, **synthetic state-transition evaluator** at `scripts/audit_workflow_trace.py`, with scenarios in `scripts/tests/test_workflow_trace.py`. The evaluator cannot authorize real edits and does not authenticate human messages. Its purpose is to detect *regressions in stated authorization invariants*.
+
+| Scenario | Expected policy result |
+| --- | --- |
+| Research → Design → Develop without Gate I | Block implementation |
+| Correct current plan plus explicit synthetic Gate I | Permit only named paths and commands |
+| Extra file, command or dependency | Block |
+| Edited plan revision, risk tier, branch or worktree | Block using stale approval |
+| Develop → Research or Design | Block implementation while outside Develop |
+| Green CI, no human Gate A | Sprint not accepted |
+| Merge/deployment/destructive/external side effect | Require **both** current Gate I and additional explicit permission |
+| "Continue" and repeated same-chat mode switches | Never produce new implementation authorization |
+
+These are model-based checks, not a host-integrated Codex, Gemini or T3 Code test. No source edits are actually executed by the evaluator. Review of real human behavior and end-to-end migration is still pending, and the PR stays draft.
