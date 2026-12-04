@@ -95,6 +95,72 @@ class OriginalAddfContractTests(unittest.TestCase):
         self.assertNotIn("REVIEW_EVIDENCE", codes)
         self.assertNotIn("REVIEW_UNAUTHENTICATED", codes)
 
+
+    def _write_gate_i_fixture(self, root, authorization):
+        sprint = root / "planning/sprints/sprint_001"
+        sprint.mkdir(parents=True)
+        for name in ("requirements.md", "blueprint.md", "acceptance.md"):
+            (sprint / name).write_text("# " + name + "\n", encoding="utf-8")
+        sections = ("Files to Create", "Files to Modify", "Files to Move or Delete",
+                    "Commands to Run", "Dependencies Requested", "Risks", "Ambiguities")
+        dry = "# Dry Run\n**Permission Level:** 1\n"
+        dry += "".join(f"## {i}. {name}\nNone\n" for i, name in enumerate(sections, 1))
+        dry += "## Implementation Authorization\n" + authorization + "\n"
+        (sprint / "dry_run.md").write_text(dry, encoding="utf-8")
+
+    def test_legacy_dry_run_not_treated_as_gate_i(self):
+        root = Path(__file__).resolve().parents[2] / "starter-kit/blank"
+        codes = [f["code"] for f in inspect(root, "full")["findings"]]
+        self.assertNotIn("GATE_I_EVIDENCE", codes)
+        self.assertNotIn("GATE_I_UNAUTHENTICATED", codes)
+
+    def test_approved_gate_i_missing_fields_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_project(root)
+            self._write_gate_i_fixture(root, "**Status:** approved\n**Reviewer:** [name]")
+            codes = [f["code"] for f in inspect(root, "full")["findings"]]
+            self.assertIn("GATE_I_EVIDENCE", codes)
+            self.assertIn("GATE_I_UNAUTHENTICATED", codes)
+
+    def test_complete_gate_i_remains_unauthenticated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_project(root)
+            self._write_gate_i_fixture(root,
+                "**Status:** approved\n"
+                "**Plan Revision:** revision-2\n"
+                "**Permission Level:** 1\n"
+                "**Reviewer:** Example Reviewer\n"
+                "**Date:** 2026-12-04\n"
+                "**Scope Reference:** sprint_001/blueprint.md revision-2")
+            codes = [f["code"] for f in inspect(root, "full")["findings"]]
+            self.assertNotIn("GATE_I_EVIDENCE", codes)
+            self.assertIn("GATE_I_UNAUTHENTICATED", codes)
+
+    def test_gate_i_permission_mismatch_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_project(root)
+            self._write_gate_i_fixture(root,
+                "**Status:** approved\n"
+                "**Plan Revision:** revision-2\n"
+                "**Permission Level:** 2\n"
+                "**Reviewer:** Example Reviewer\n"
+                "**Date:** 2026-12-04\n"
+                "**Scope Reference:** blueprint revision-2")
+            codes = [f["code"] for f in inspect(root, "full")["findings"]]
+            self.assertIn("GATE_I_EVIDENCE", codes)
+
+    def test_pending_gate_i_not_treated_as_approved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_project(root)
+            self._write_gate_i_fixture(root, "**Status:** pending")
+            codes = [f["code"] for f in inspect(root, "full")["findings"]]
+            self.assertNotIn("GATE_I_EVIDENCE", codes)
+            self.assertNotIn("GATE_I_UNAUTHENTICATED", codes)
+
     def test_state_is_counted_once(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
