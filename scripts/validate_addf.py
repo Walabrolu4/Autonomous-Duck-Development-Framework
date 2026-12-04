@@ -84,6 +84,47 @@ def inspect(root: Path, profile: str = "full"):
             if "Dry run approved." in dry and "Permission Level" not in dry:
                 issue("warn", "APPROVAL_UNSCOPED", relative / "dry_run.md",
                       "Approval text without permission-level reference")
+        if dry and profile != "template":
+            # Optional ADDF 3.6 audit record. Legacy dry runs without this
+            # section remain valid and are NOT interpreted as approved.
+            match = re.search(r"^## Implementation Authorization\\s*$"
+                              r"([\\s\\S]*?)(?=^## |\\Z)", dry, re.M)
+            if match:
+                authorization = match.group(1)
+                fields = dict((key.lower().replace(" ", "_"), value.strip())
+                              for key, value in re.findall(
+                                  r"^\\*\\*([^*]+):\\*\\*\\s*(.*)$",
+                                  authorization, re.M))
+                status = fields.get("status", "").lower()
+                if status == "approved":
+                    required = ("plan_revision", "permission_level",
+                                "reviewer", "date", "scope_reference")
+                    def complete(value):
+                        return bool(value and value.lower() not in
+                                    ("none", "pending", "unknown")
+                                    and not PLACEHOLDER.search(value))
+                    missing = [key for key in required
+                               if not complete(fields.get(key))]
+                    level = fields.get("permission_level", "")
+                    if complete(level) and level not in ("1", "2", "3", "4"):
+                        missing.append("valid permission_level 1–4")
+                    dry_level = re.search(
+                        r"^\\*\\*Permission Level:\\*\\*\\s*(.*)$",
+                        dry, re.M)
+                    if dry_level and complete(dry_level.group(1)) and (
+                            dry_level.group(1).strip() != level):
+                        missing.append("matching dry-run permission level")
+                    if missing:
+                        issue("fail", "GATE_I_EVIDENCE",
+                              relative / "dry_run.md",
+                              "Claimed Gate I missing/inconsistent: " +
+                              ", ".join(missing))
+                    issue("warn", "GATE_I_UNAUTHENTICATED",
+                          relative / "dry_run.md",
+                          "Recorded Gate I cannot prove human consent or plan identity")
+                elif status not in ("", "pending", "rejected", "withdrawn"):
+                    issue("warn", "GATE_I_STATUS", relative / "dry_run.md",
+                          "Unknown authorization status")
         review = read(str(relative / "human_review.md"), mandatory=False)
         if review and "Overall decision" not in review:
             issue("warn", "REVIEW_STRUCTURE", relative / "human_review.md",
