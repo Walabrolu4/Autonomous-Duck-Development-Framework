@@ -55,6 +55,46 @@ class OriginalAddfContractTests(unittest.TestCase):
             self.assertIn("DRY_SECTION", [x["code"] for x in result["findings"]])
 
 
+    def test_claimed_human_approval_without_signature_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_project(root)
+            sprint = root / "planning/sprints/sprint_001"
+            sprint.mkdir(parents=True)
+            for name in ("requirements.md", "blueprint.md", "acceptance.md"):
+                (sprint / name).write_text("# " + name, encoding="utf-8")
+            (sprint / "human_review.md").write_text(
+                "## Overall decision\\n**[x] Approved**\\n"
+                "## Approval signature\\n**Reviewer:** `[Your name]`\\n"
+                "**Date:** `[Date]`\\n", encoding="utf-8")
+            result = inspect(root, "full")
+            self.assertIn("REVIEW_EVIDENCE",
+                          [finding["code"] for finding in result["findings"]])
+
+    def test_claimed_human_approval_with_fields_is_still_unverified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_project(root)
+            sprint = root / "planning/sprints/sprint_001"
+            sprint.mkdir(parents=True)
+            for name in ("requirements.md", "blueprint.md", "acceptance.md"):
+                (sprint / name).write_text("# " + name, encoding="utf-8")
+            (sprint / "human_review.md").write_text(
+                "## Overall decision\\n**[x] Approved**\\n"
+                "## Approval signature\\n**Reviewer:** Test Observer\\n"
+                "**Date:** 2026-12-04\\n", encoding="utf-8")
+            result = inspect(root, "full")
+            codes = [finding["code"] for finding in result["findings"]]
+            self.assertNotIn("REVIEW_EVIDENCE", codes)
+            self.assertIn("REVIEW_UNAUTHENTICATED", codes)
+
+    def test_blank_review_template_does_not_claim_approval(self):
+        root = Path(__file__).resolve().parents[2] / "starter-kit/blank"
+        result = inspect(root, "full")
+        codes = [finding["code"] for finding in result["findings"]]
+        self.assertNotIn("REVIEW_EVIDENCE", codes)
+        self.assertNotIn("REVIEW_UNAUTHENTICATED", codes)
+
     def test_state_is_counted_once(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
