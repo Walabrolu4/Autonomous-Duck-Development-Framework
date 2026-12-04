@@ -108,3 +108,9 @@ The original seven dry-run sections remain mandatory. No optional section means 
 **Regression evidence:** initial [run #54](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47445453962) caught over-escaped approval-field parsing; corrected in `f04a350`. [Run #58](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47445522252) then exposed generated manual drift after documentation changed. **[Run #60](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47445574702) passed** on commit `778b07b9ce0f6233566ccc8508e29e117d969da1` after parser and manual corrections.
 
 **Still pending:** live agent execution, real human verification of design and implementation gates, and explicit merge approval. No main merge or release.
+
+## Ambiguous Gate I audit hardening — December 4, 2026
+
+The Gate I record checker previously stored key/value fields into a dictionary, silently allowing repeated keys to overwrite earlier values. A purported `pending` followed by `approved` could therefore conceal contradictory entries. The candidate validator now emits `GATE_I_DUPLICATE_FIELD` and `GATE_I_DUPLICATE_SECTION` failures for repeated fields or authorization sections, and `GATE_I_STATUS` warnings for missing or unrecognized statuses. It still warns `GATE_I_UNAUTHENTICATED` for any claimed approval, regardless of structural completeness. Legacy ADDF 3.5 dry runs without the optional section remain valid and imply no authorization.
+
+[GitHub Actions run #66](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/actions/runs/47445806244) **passed** for commit `a13300ae316726ba57d3346fc4025fa069241aae`, including the new duplicate/ambiguity regression tests. No live coding agent or human Gate A was tested by this change; PR #7 remains draft and unmerged.
