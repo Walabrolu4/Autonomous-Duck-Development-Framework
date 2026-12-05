@@ -2,7 +2,7 @@
 
 **Status:** Optional adoption guidance, not a new canonical schema.
 
-Begin with the complete `starter-kit/blank/` layout, but instantiate only the active sprint and relevant current feature/release artifacts. Maintain:
+Use the `standard.manifest` via `scripts/create_addf_starter.py` to create a new standalone project from the canonical blank kit. It includes the active sprint and key memory files, not all features/releases. Maintain:
 - The five principal project context/security files from Minimal.
 - `DECISIONS.md`, `QUESTIONS.md`, `RISKS.md`, `GIT_STRATEGY.md`, `STYLE_GUIDE.md`.
 - One active sprint's requirements, blueprint, acceptance, dry run, implementation log and human review.
