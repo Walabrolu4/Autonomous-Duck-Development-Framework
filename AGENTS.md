@@ -187,7 +187,7 @@ For sprint work, also load:
 | Design Mode | All safe files | All project brain files, sprint packs, docs, prompts, examples, starter kit | Source code, website src, CLI tools |
 | Develop Mode | All safe files + active sprint pack | `dry_run.md`, `implementation_log.md`, `handoff_summary.md`, approved implementation files | Files outside blueprint, project brain files |
 
-**Rule:** Mode controls write permission. One mode per session.
+**Rule:** Mode controls write permission. Only one mode can authorize an action at a time. A single visible conversation may change modes after an explicit mode declaration and re-verification of permissions; the change itself is never implementation authorization. See [continuous-conversation router](prompts/ROUTE.md) and [approval evidence](docs/approval-evidence.md).
 
 ---
 
