@@ -30,6 +30,26 @@ class StarterProfileGenerationTests(unittest.TestCase):
                 result = inspect(destination, profile="template")
                 self.assertNotEqual(result["status"], "FAIL", result["findings"])
 
+    def test_generated_profiles_contain_agent_referenced_records(self):
+        required = {
+            "START_HERE.md", "DECISIONS.md", "QUESTIONS.md", "RISKS.md",
+            "planning/sprints/sprint_001/retrospective.md",
+            "planning/sprints/sprint_001/human_review.md",
+        }
+        for profile in ("minimal", "standard"):
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as tmp:
+                target = Path(tmp) / "new-project"
+                create(profile, target)
+                self.assertTrue(all((target / name).is_file()
+                                    for name in required))
+                agents = (target / "AGENTS.md").read_text(encoding="utf-8")
+                self.assertIn("DECISIONS.md", agents)
+                self.assertIn("QUESTIONS.md", agents)
+                self.assertIn("RISKS.md", agents)
+                self.assertIn("retrospective.md", agents)
+                self.assertIn("human_review.md", agents)
+                self.assertIn("Permission Level [LEVEL] authorized.", agents)
+
     def test_does_not_overwrite_existing_project(self):
         with tempfile.TemporaryDirectory() as tmp:
             destination = Path(tmp) / "existing"
