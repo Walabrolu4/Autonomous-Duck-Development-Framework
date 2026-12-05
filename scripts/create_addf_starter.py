@@ -19,6 +19,8 @@ ESSENTIAL = {
     "planning/sprints/sprint_001/dry_run.md",
     "planning/sprints/sprint_001/implementation_log.md",
     "planning/sprints/sprint_001/human_review.md",
+    "planning/sprints/sprint_001/retrospective.md",
+    "DECISIONS.md", "QUESTIONS.md", "RISKS.md", "START_HERE.md",
 }
 
 
