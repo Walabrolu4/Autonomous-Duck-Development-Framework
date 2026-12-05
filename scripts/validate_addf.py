@@ -12,6 +12,10 @@ from pathlib import Path
 CORE = ("AGENTS.md", "DOMAIN.md", "STATE.md", "SECURITY.md")
 FULL = ("COMMANDS.md", "DECISIONS.md", "QUESTIONS.md", "RISKS.md",
         "GIT_STRATEGY.md", "STYLE_GUIDE.md", "PROMPT_CHANGELOG.md")
+MINIMAL = ("COMMANDS.md", "DECISIONS.md", "QUESTIONS.md", "RISKS.md",
+           "START_HERE.md")
+STANDARD = MINIMAL + ("GIT_STRATEGY.md", "STYLE_GUIDE.md",
+                      "planning/backlog.md")
 STATE_FIELDS = ("Active Scale", "Current Mode", "Active Release", "Active Feature",
                 "Active Sprint", "Current Status", "Next Step")
 DRY_SECTIONS = ("Files to Create", "Files to Modify", "Files to Move or Delete",
@@ -53,9 +57,12 @@ def inspect(root: Path, profile: str = "full"):
 
     for name in CORE:
         read(name)
-    if profile == "full":
-        for name in FULL:
-            read(name)
+    profile_files = {"full": FULL, "minimal": MINIMAL,
+                     "standard": STANDARD, "template": ()}
+    if profile not in profile_files:
+        raise ValueError("Unsupported ADDF validator profile")
+    for name in profile_files[profile]:
+        read(name)
     state = read("STATE.md", mandatory=False)
     if state is not None:
         found = dict(STATE_FIELD.findall(state))
@@ -185,8 +192,8 @@ def inspect(root: Path, profile: str = "full"):
                 issue("warn", "BROKEN_LINK", rel, f"Unresolved local link: {target}")
 
     # A blank starter kit intentionally has placeholders.
-    if profile == "full":
-        for name in CORE + FULL:
+    if profile != "template":
+        for name in CORE + profile_files[profile]:
             text = read(name, mandatory=False)
             if text is not None and PLACEHOLDER.search(text):
                 issue("warn", "TEMPLATE_PLACEHOLDER", name,
@@ -200,7 +207,7 @@ def inspect(root: Path, profile: str = "full"):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("root", nargs="?", default=".")
-    ap.add_argument("--profile", choices=("full", "template"), default="full")
+    ap.add_argument("--profile", choices=("full", "standard", "minimal", "template"), default="full")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--strict", action="store_true",
                     help="Treat warnings as nonzero exit status")
