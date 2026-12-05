@@ -27,7 +27,7 @@ class StarterProfileGenerationTests(unittest.TestCase):
                 for name in names:
                     self.assertEqual((SOURCE / name).read_bytes(),
                                      (destination / name).read_bytes())
-                result = inspect(destination, profile="template")
+                result = inspect(destination, profile=profile)
                 self.assertNotEqual(result["status"], "FAIL", result["findings"])
 
     def test_generated_profiles_contain_agent_referenced_records(self):
@@ -49,6 +49,18 @@ class StarterProfileGenerationTests(unittest.TestCase):
                 self.assertIn("retrospective.md", agents)
                 self.assertIn("human_review.md", agents)
                 self.assertIn("Permission Level [LEVEL] authorized.", agents)
+
+    def test_profile_validator_rejects_missing_declared_memory_file(self):
+        for profile in ("minimal", "standard"):
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as tmp:
+                dest = Path(tmp) / "project"
+                create(profile, dest)
+                (dest / "DECISIONS.md").unlink()
+                result = inspect(dest, profile=profile)
+                self.assertEqual(result["status"], "FAIL")
+                self.assertTrue(any(x["code"] == "MISSING_FILE" and
+                                    x["file"] == "DECISIONS.md"
+                                    for x in result["findings"]))
 
     def test_does_not_overwrite_existing_project(self):
         with tempfile.TemporaryDirectory() as tmp:
