@@ -103,7 +103,7 @@ Do not produce an invented survey or dozens of questions by default. Do not conf
 
 # ADDF 3.6 — Starter kit profiles (proposed)
 
-**Existing canonical kit:** `starter-kit/blank/` is unchanged, and remains the complete ADDF 3.5 baseline. These profiles are adoption guides, not replacements or newly implemented file-contract schemas.
+**Existing canonical kit:** `starter-kit/blank/` is unchanged, and remains the complete ADDF 3.5 baseline. These profiles now have **candidate deterministic generators** that copy unmodified canonical files into a new directory. They are not separately approved file-contract schemas or certified host integrations.
 
 | Profile | Best for | Start from |
 | --- | --- | --- |
@@ -122,6 +122,19 @@ All profiles retain Research, Design, Develop, permission levels 0–4, dry run 
 6. Moving from Minimal to Standard/Full is additive; moving downward is a separate destructive-scope migration and is not automatic.
 
 Do not copy Light Games' `GAME.md` or game sprint contracts into the general ADDF schema.
+
+## Candidate generator (new project only)
+
+From the framework repository, run one of:
+
+```sh
+python3 scripts/create_addf_starter.py --profile minimal --output /tmp/my-addf-minimal
+python3 scripts/create_addf_starter.py --profile standard --output /tmp/my-addf-standard
+```
+
+The generator consumes [Minimal](profiles/minimal.manifest) or [Standard](profiles/standard.manifest) file manifests, copies directly from `starter-kit/blank/`, never invokes a provider, and refuses destinations that already exist or reside inside this framework repository. The canonical Full kit remains available by copying `starter-kit/blank/` directly. Both generated profiles contain the original sprint requirements, blueprint, acceptance, dry run, implementation log, and human review files; the original permission rules still apply.
+
+**Important:** The files are still templates. Customize `SECURITY.md`, `AGENTS.md`, `DOMAIN.md`, `STATE.md`, and the sprint pack before use. Add `DECISIONS.md` when a significant decision or new dependency is requested; record `QUESTIONS.md`, `RISKS.md`, and retrospective records when the relevant workflow requires them. Do not consider these profiles production-certified until a real-project migration trial and human review are complete.
 
 ## Chapter 5: integrations/README.md
 
