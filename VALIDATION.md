@@ -34,3 +34,6 @@ Run with Codex, Claude Code and Gemini CLI where available. Record agent/version
 
 ## Repository checks
 Run `node website/build.mjs` with Node.js 22 to verify the five embedded templates, sprint template, example file presence and generated internal links. GitHub Pages runs this build before deploying and generates the manual from canonical guides. These checks do not establish runtime compliance, external link availability or accessibility conformance. The three worked examples are illustrative, not pilot runs.
+
+## Manual review still needed
+Inspect the rendered website at mobile and desktop widths, check keyboard navigation and external links, and review actual agent runtime behavior. The site includes a responsive handoff diagram and workflow overview; automated layout and accessibility checks are not claimed.
