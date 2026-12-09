@@ -1,0 +1,6 @@
+# Canonical source documents for candidate preview only
+docs/approval-evidence.md
+docs/guided-discovery.md
+docs/upgrade-roadmap-3.6.md
+starter-kit/TIERS.md
+integrations/README.md

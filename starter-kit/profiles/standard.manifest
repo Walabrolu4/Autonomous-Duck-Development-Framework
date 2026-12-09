@@ -1,0 +1,21 @@
+# Standard profile: core memory plus active sprint and backlog
+AGENTS.md
+SECURITY.md
+DOMAIN.md
+STATE.md
+COMMANDS.md
+DECISIONS.md
+QUESTIONS.md
+RISKS.md
+GIT_STRATEGY.md
+STYLE_GUIDE.md
+planning/backlog.md
+planning/sprints/sprint_001/requirements.md
+planning/sprints/sprint_001/blueprint.md
+planning/sprints/sprint_001/acceptance.md
+planning/sprints/sprint_001/dry_run.md
+planning/sprints/sprint_001/dry_run_review.md
+planning/sprints/sprint_001/implementation_log.md
+planning/sprints/sprint_001/human_review.md
+planning/sprints/sprint_001/retrospective.md
+START_HERE.md

@@ -4,6 +4,8 @@
 
 The ADDF Starter Kit is the primary adoption artifact for the Autonomous Duck Deployment Framework. Copy one of these kit variants into a project to give AI sessions a file-backed operating contract, project memory, sprint structure, and review gates before implementation begins.
 
+[Proposed adoption profiles](TIERS.md) describe Minimal, Standard and Full use without replacing the original kit or waiving its approval rules. They require review before official support.
+
 ## Two variants
 
 | Variant | Use when |
