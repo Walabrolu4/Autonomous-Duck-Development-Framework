@@ -1,22 +1,19 @@
 # STATE.md
-
-<!-- Update this field at the start of each session -->
-**Active Scale:** `[Project / Release / Feature / Sprint / Patch]`
-
-<!-- Update this field at the start of each session -->
-**Current Mode:** `[Research Mode / Design Mode / Develop Mode - or None between sessions]`
-
-<!-- Update this field at the start of each session -->
-**Active Release:** `[e.g. v0.1 - Public Proof]`
-
-<!-- Update this field at the start of each session -->
-**Active Feature:** `[Feature name or None]`
-
-<!-- Update this field at the start of each session -->
-**Active Sprint:** `[Sprint NNN - Title or None]`
-
-<!-- Update this field at the start of each session -->
-**Current Status:** `[Write one sentence describing the latest verified project state.]`
-
-<!-- Update this field at the start of each session -->
-**Next Step:** `[Write one sentence describing the next human or AI action.]`
+## Current
+- Status: Intake pending
+- Activity: Design
+- Active sprint / plan revision: None
+- Approval: None
+## Roadmap
+Provisional increments in priority order; detail only the next sprint. Update as evidence or feedback changes.
+## Progress, risks and decisions
+Current verified progress; known risks and blockers; operational decisions and rationale (reference PROJECT.md for durable product decisions).
+## Handoff
+- Completed: Bootstrap setup only (verify before claiming)
+- Remaining: Project intake
+- Next action: Request approved project documents or an idea
+- Relevant files: AGENTS.md, PROJECT.md, QUESTIONS.md, RESEARCH.md
+- Workspace / branch / commit / uncommitted changes: Not yet verified
+- Approval reference: None
+- Verification: Not yet verified
+- Owner / coordination: Not assigned
