@@ -12,4 +12,13 @@ ADDF is a file-first protocol for human-directed AI development. The human owns 
 - [Example](example.md) — follow a small feature through the workflow.
 - [Troubleshooting](troubleshooting.md) — conflicts, permissions and blocked work.
 
+## Working with ADDF
+- [Design and requirements](design.md)
+- [Development and verification](development.md)
+- [Human authorization](human-control.md)
+- [Project evolution and maintenance](maintenance.md)
+- [Security and Git](security.md)
+- [Glossary](glossary.md)
+- [Quick reference](quick-reference.md)
+
 The [operating contract](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/blob/main/starter-kit/blank/AGENTS.md) is authoritative. The [standalone bootstrap](https://raw.githubusercontent.com/Walabrolu4/Autonomous-Duck-Development-Framework/main/ADDF_BOOTSTRAP.md) contains everything required for project setup. No CLI or external service is mandatory.

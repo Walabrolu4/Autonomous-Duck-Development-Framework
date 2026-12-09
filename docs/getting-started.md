@@ -17,3 +17,6 @@ Copy the five files from [starter-kit/blank](https://github.com/Walabrolu4/Auton
 
 ## What happens next
 The agent clarifies intent, researches meaningful unknowns, proposes a flexible roadmap and presents the next sprint for human approval. You do not need to memorize commands or manually switch modes.
+
+## Resume an initialized project
+Open the actual project workspace, then ask the agent to read AGENTS.md, PROJECT.md and STATE.md and resume. Some agents automatically discover AGENTS.md; others need to be told explicitly. Use the same files regardless of model. Do not rerun the bootstrap or overwrite project memory. For incomplete setup, agree on a reconciliation plan before making conflicting changes. If setup cannot finish, report the blocker instead of claiming readiness.

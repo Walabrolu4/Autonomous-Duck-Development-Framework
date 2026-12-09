@@ -17,3 +17,9 @@ Checkpoint STATE.md and the active sprint, then tell the incoming agent to read 
 
 ## Documentation feels too large
 Reference authoritative source documents instead of duplicating them. Split an oversized record only if useful and agreed with the human.
+
+## The human changes direction
+Pause and record work already completed. Revisit intent in Design. For a material change revise the sprint and obtain approval, or request human cancellation and create a new sprint. Never silently discard work or run rollback without approval.
+
+## The agent is not following instructions
+ADDF is a documented protocol, not a technical sandbox. Review workspace diffs, restrict tool permissions and explicitly stop work that violates the approved scope. A model may misunderstand or ignore a rule; human review remains essential.

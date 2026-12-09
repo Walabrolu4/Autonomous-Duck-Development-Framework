@@ -13,3 +13,9 @@ The human approves revision 1. The agent records the actual approval, implements
 
 ## Handoff and acceptance
 If another agent takes over, it reads STATE.md and the sprint, validates actual work and continues from the next action. When verification is complete, the human accepts or requests rework. The agent updates the roadmap and project memory.
+
+## Worked project records
+These are synthetic, illustrative snapshots; no actual agent runs or test execution are claimed. Each includes the five core files and sprint records.
+- [New project](examples-new.md)
+- [Existing project](examples-existing.md)
+- [Multi-agent handoff](examples-handoff.md)

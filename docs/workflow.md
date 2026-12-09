@@ -17,3 +17,6 @@ Use authorized, relevant files only. Do not load credentials, private keys, envi
 
 ## Keep it practical
 Plan only the next useful increment in detail. Match planning depth to risk. A small fix can be a small sprint. Keep the roadmap flexible.
+
+## Iteration and checkpoints
+This is a feedback loop, not a mandatory linear sequence. A discovery during development may require Research or Design before work resumes. A changed plan requires renewed approval. Factual checkpoint updates to STATE.md and the sprint's status/evidence are permitted during every activity, but changing requirements or approved plans is Design work. Human acceptance precedes closure; memory is updated throughout the workflow, not just at its end.

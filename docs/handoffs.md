@@ -15,3 +15,6 @@ Do not redo completed work or assume access to the prior chat. Do not share secr
 
 ## Suggested resume request
 "Read AGENTS.md, PROJECT.md and STATE.md, check the active sprint and resume within the authorized scope."
+
+## Across machines and tools
+An agent must have access to the real project files. Share the approved repository/branch and transfer relevant uncommitted work using an authorized method; a commit hash or chat summary alone is insufficient. If Git is unavailable, record workspace paths and actual file changes. A handoff transfers context, not tool permissions. Explicitly ask agents that do not automatically read AGENTS.md to load it. After a long break, recheck requirements, assumptions, dependencies, approval and verification evidence against reality before resuming.

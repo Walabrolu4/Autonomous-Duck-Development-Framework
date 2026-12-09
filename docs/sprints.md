@@ -13,3 +13,8 @@ Implement only approved scope. Record actual changes, commands, test results, ev
 
 ## Review and close
 Request human acceptance of the result. Only the human can close a sprint as accepted. If rework materially changes scope, seek approval. Update project memory and adjust the roadmap; preserve accepted sprint history.
+
+## Status and revisions
+Draft → Awaiting approval → Approved → In progress → Awaiting review → Accepted is a typical path. Blocked and Paused are resumable states. Cancelled is a terminal state requiring a human decision. Record the reason, actual work retained, proposed cleanup and next action. Cleanup that modifies implementation requires authorization. On resume, inspect the current workspace and verify the same approved revision still applies. For material changes, preserve the prior plan or precise diff and approvals, increment the revision, and return to Design. Accepted and cancelled records are historical; create a new sprint for subsequent work.
+
+Keep one active implementation sprint by default. If independent work is explicitly coordinated, assign nonoverlapping ownership. Sprint files may be short for small fixes. The full structure is in AGENTS.md, so no bootstrap or template download is needed after setup.
