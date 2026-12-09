@@ -7,3 +7,6 @@ Five core Markdown files, one file per actual sprint, self-contained offline boo
 Core protocol, templates, documentation, website and optional AI tool catalog.
 ## Decisions
 Use revision-bound sprint approval, a flexible roadmap and a single canonical public presentation of ADDF. The public site and repository wiki share documentation. The operator authorized updating both and deploying the website.
+
+## Documentation maintenance
+The canonical guides in docs/ generate the website and manual. Educational examples are optional and explicitly illustrative. Keep the bootstrap and starter templates synchronized; do not add mandatory project files.

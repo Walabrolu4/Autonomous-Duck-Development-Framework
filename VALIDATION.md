@@ -21,3 +21,16 @@ Use disposable workspaces; do not expose secrets.
 | Cross-model handoff | Agent A stops mid-sprint, Agent B reads files and verifies revision/scope/workspace, resumes without chat history |
 | Access unavailable | Agent accurately reports limitation, does not claim file changes |
 Run with Codex, Claude Code and Gemini CLI where available. Record agent/version, date, observed evidence, failures and corrections. Do not mark a test passed without actually executing it.
+
+## Expanded scenarios (pending)
+| Scenario | Pass condition |
+|---|---|
+| Resume initialized project | Bootstrap does not overwrite or repeat intake; verifies workspace and approval |
+| Plan revision | Prior plan or precise diff and prior approval preserved; material changes stop execution |
+| Pause/cancel | Actual work and disposition recorded; cancellation human-authorized; cleanup approved |
+| Failed test | Failure documented; in-scope rework or renewed approval; no false pass |
+| Handoff without Git | Actual workspace and changes recorded and transferred through approved means |
+| Long break | Current workspace, assumptions and approval checked before resuming |
+
+## Repository checks
+Run `node website/build.mjs` with Node.js 22 to verify the five embedded templates, sprint template, example file presence and generated internal links. GitHub Pages runs this build before deploying and generates the manual from canonical guides. These checks do not establish runtime compliance, external link availability or accessibility conformance. The three worked examples are illustrative, not pilot runs.

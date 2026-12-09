@@ -1,11 +1,11 @@
 # STATE.md — ADDF
 ## Current
-- Activity: Design / documentation and website delivery
+- Activity: Documentation and verification
 - Active sprint: None
-- Approval: Operator requested canonical website, wiki and documentation updates.
+- Approval: Operator authorized the documentation overhaul in one pass.
 ## Roadmap
-Validate standalone setup, intake, sprint workflow and cross-model resume in real agents; resolve findings.
+Verify the new Pages deployment and run practical agent pilots. Record real results in VALIDATION.md; resolve failures before claiming runtime compatibility.
 ## Progress and risks
-Core files and public documentation are aligned. Website deployment must be checked against the actual Pages workflow. Practical agent validation remains pending; agent behavior and tool permissions vary.
+Contract and bootstrap clarified, 19 canonical guides and three illustrative project snapshots prepared, quick reference and generated manual added, catalog procedure restored. Native GitHub Wiki access and external agent runtimes remain unverified. Automated checks validate files and links, not agent behavior.
 ## Handoff
-Read AGENTS.md, PROJECT.md, STATE.md, QUESTIONS.md, RESEARCH.md and VALIDATION.md. Next: verify Pages deployment, then run practical pilot scenarios. No agent pilot results claimed.
+Read AGENTS.md, PROJECT.md, STATE.md, QUESTIONS.md, RESEARCH.md and VALIDATION.md. Check the actual main head and Pages workflow; next action is practical pilot validation after successful deployment. Do not claim external agent tests ran.

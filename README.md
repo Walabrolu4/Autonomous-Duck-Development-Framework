@@ -22,11 +22,15 @@ Understand → question/research → design → plan → human approval → deve
 ## Explore
 - [Website](https://Walabrolu4.github.io/Autonomous-Duck-Development-Framework/)
 - [Wiki and documentation](docs/index.md)
+- [Full manual](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/manual/)
+- [Download manual](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/ADDF_MANUAL.md)
+- [Quick reference](docs/quick-reference.md)
+- [Worked examples](examples/)
 - [Starter kit](starter-kit/blank/)
 - [Sprint template](starter-kit/SPRINT.md)
 - [AI tool catalog](research/ai-tools.md)
 - [Validation checklist](VALIDATION.md)
 
-Practical agent validation is ongoing. ADDF does not require a particular model, CLI or paid service.
+Practical agent validation is documented in the validation checklist; ADDF is a protocol, not a technical enforcement mechanism. ADDF does not require a particular model, CLI or paid service.
 
 [CC BY 4.0](LICENSE).
