@@ -1,9 +1,9 @@
-# PROJECT.md — ADDF Distilled
+# PROJECT.md — ADDF
 ## Purpose
 Make human-directed AI development portable, understandable and lightweight for new and existing software/game projects.
 ## Requirements
-Five core Markdown files, one file per actual sprint, self-contained offline bootstrap, questions and source-based research, rolling planning, explicit human approval and acceptance, truthful verification and cross-model handoffs. No mandatory scripts, dependencies, agents, session restarts or fixed sprint duration.
+Five core Markdown files, one file per actual sprint, self-contained offline bootstrap, questions and source-based research, rolling planning, human approval and acceptance, truthful verification and cross-model handoffs. No mandatory scripts, dependencies, agents, session restarts or fixed sprint duration.
 ## Scope
-Main implements the distilled protocol and templates. The complete legacy framework is archived under OLD/ and in Git history. AI tool catalog is retained as optional research.
+Core protocol, templates, documentation, website and optional AI tool catalog.
 ## Decisions
-The operator requested one-shot framework restructuring in a separate branch and retained sprints, research, questions, human-in-the-loop and handoffs. No dogfooding sprints are required for this revision. Use one sprint document with revision-bound approval; no permission levels. The operator subsequently authorized merging distilled into main and archiving all previous files under OLD/. No release publication was requested.
+Use revision-bound sprint approval, a flexible roadmap and a single canonical public presentation of ADDF. The public site and repository wiki share documentation. The operator authorized updating both and deploying the website.

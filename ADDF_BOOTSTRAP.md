@@ -1,10 +1,10 @@
-# ADDF — standalone bootstrap (distilled core 1.0 draft)
+# ADDF — Standalone Bootstrap
 
 **Human:** Give this file to a file-capable AI agent and say: "Follow this file." Bring an existing project, notes, or just an idea. No downloads, GitHub access, model-specific setup or paid service are required by ADDF itself.
 
 **Agent:** Execute the setup, not just describe it. Use only your actual capabilities. Do not run implementation work during bootstrap.
 
-1. Use the current workspace if clearly intended; otherwise ask which project folder to use. Determine whether it is a new project, existing project, or already ADDF-managed. Inspect names and Git status if available, without reading sensitive contents. Never overwrite, delete, change remotes or push. If already using distilled ADDF, resume under its existing AGENTS.md; if legacy or conflicting files exist, present a non-destructive migration/merge plan and get permission before replacing anything.
+1. Use the current workspace if clearly intended; otherwise ask which project folder to use. Determine whether it is a new project, existing project, or already ADDF-managed. Inspect names and Git status if available, without reading sensitive contents. Never overwrite, delete, change remotes or push. If ADDF is already initialized, resume under its existing AGENTS.md; if any files conflict, present a non-destructive reconciliation plan and get permission before replacing anything.
 2. Create the five files below verbatim in a new or conflict-free target (excluding the template delimiters). Create an empty sprints/ directory if possible; do not create an artificial sprint. The sprint template is embedded below; use it for the first real sprint and subsequent sprints. No separate template file is required. If empty directories are not supported, create it when the first sprint is created. Preserve existing documentation and code. Git is optional; preserve existing history and ask before initializing a repository or committing.
 3. Load AGENTS.md, PROJECT.md and STATE.md. Apply the security restrictions before reading documents. Verify the files exist and report the target, what changed, conflicts, and limitations. Update STATE.md with actual verified setup state, not assumed success. If filesystem access is unavailable, provide exact templates and instructions for the human to create them; do not say setup is complete.
 4. Ask: "ADDF is ready for intake. What do you want to build? Share any existing briefs, requirements, research, design documents, architecture, backlog or notes, or point me to specific approved paths. If you have nothing yet, describe your idea, intended users and what success looks like. Are there any files or data I must not read?" If setup is incomplete, accurately say so instead. Wait for input, unless the user already supplied sufficient intent and approved documents.
@@ -16,7 +16,7 @@
 ### AGENTS.md
 
 ~~~markdown
-# AGENTS.md — ADDF Core 1.0 (distilled draft)
+# AGENTS.md — ADDF Operating Contract
 
 The human owns intent and authorization. The agent does the work. Files carry project memory across agents and sessions. Apply this contract regardless of model, tool or platform.
 
@@ -48,7 +48,7 @@ Read only task-relevant, authorized files. Never load or disclose credentials, t
 ## Keep it small
 The five core Markdown files and one file per actual sprint are sufficient. Existing documentation remains authoritative where referenced; avoid duplicating it. Split oversized records only when useful, with clear links and human agreement. No extra trackers, reports, agents, CLI or services are mandatory.
 
-ADDF: Autonomous Duck Deployment Framework. Adapted from https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework — CC BY 4.0.
+ADDF: Autonomous Duck Deployment Framework. Source: https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework — CC BY 4.0.
 ~~~
 
 ### PROJECT.md
@@ -140,4 +140,4 @@ Not started. Record actual changes, test commands/results, evidence, failures, u
 Pending. Record human acceptance or requested rework, outstanding issues, lessons and follow-up. Only the human can accept the sprint.
 ~~~
 
-Source and attribution: Autonomous Duck Deployment Framework contributors, https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Distilled draft.
+Source and attribution: Autonomous Duck Deployment Framework contributors, https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). 

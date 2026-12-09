@@ -1,4 +1,4 @@
-# AGENTS.md — ADDF Core 1.0 (distilled draft)
+# AGENTS.md — ADDF Operating Contract
 
 The human owns intent and authorization. The agent does the work. Files carry project memory across agents and sessions. Apply this contract regardless of model, tool or platform.
 
@@ -30,4 +30,4 @@ Read only task-relevant, authorized files. Never load or disclose credentials, t
 ## Keep it small
 The five core Markdown files and one file per actual sprint are sufficient. Existing documentation remains authoritative where referenced; avoid duplicating it. Split oversized records only when useful, with clear links and human agreement. No extra trackers, reports, agents, CLI or services are mandatory.
 
-ADDF: Autonomous Duck Deployment Framework. Adapted from https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework — CC BY 4.0.
+ADDF: Autonomous Duck Deployment Framework. Source: https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework — CC BY 4.0.

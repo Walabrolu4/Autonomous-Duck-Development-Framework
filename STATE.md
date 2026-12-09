@@ -1,12 +1,11 @@
-# STATE.md — ADDF Distilled
+# STATE.md — ADDF
 ## Current
-- Status: Distilled draft promoted to main with the previous framework archived in OLD/; practical agent validation remains pending.
-- Activity: Design / documentation restructuring
-- Active sprint: None (operator explicitly requested one-shot revision)
-- Approval: Operator authorized the restructuring and promotion to main with a complete legacy archive; no subsequent sprint approval.
+- Activity: Design / documentation and website delivery
+- Active sprint: None
+- Approval: Operator requested canonical website, wiki and documentation updates.
 ## Roadmap
-Validate standalone setup, intake, sprint workflow and cross-model resume in real agents; resolve findings; operator decides whether to publish a stable release.
+Validate standalone setup, intake, sprint workflow and cross-model resume in real agents; resolve findings.
 ## Progress and risks
-Legacy preserved under OLD/ and in the original parent revision. Static review is not proof of runtime compliance. Agent behavior and tool permissions vary.
+Core files and public documentation are aligned. Website deployment must be checked against the actual Pages workflow. Practical agent validation remains pending; agent behavior and tool permissions vary.
 ## Handoff
-Read AGENTS.md, PROJECT.md, this file, QUESTIONS.md, RESEARCH.md, ADDF_BOOTSTRAP.md and VALIDATION.md. Next: run practical pilot scenarios. Verify Git branch/head/status before changes; implementation/test automation or release publishing requires appropriate authorization. No agent pilot results claimed.
+Read AGENTS.md, PROJECT.md, STATE.md, QUESTIONS.md, RESEARCH.md and VALIDATION.md. Next: verify Pages deployment, then run practical pilot scenarios. No agent pilot results claimed.

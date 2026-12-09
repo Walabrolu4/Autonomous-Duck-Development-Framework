@@ -1,0 +1,15 @@
+# ADDF documentation
+
+ADDF is a file-first protocol for human-directed AI development. The human owns intent, approval and acceptance. Agents research, plan, build and verify. Markdown carries memory between sessions and models.
+
+## Start here
+- [Getting started](getting-started.md) — from one file to a project.
+- [Core files](file-reference.md) — what belongs where.
+- [Workflow](workflow.md) — research, design and development.
+- [Questions and research](research.md) — expose gaps and make informed decisions.
+- [Sprints](sprints.md) — plan, approve, execute and verify.
+- [Handoffs](handoffs.md) — continue across models and sessions.
+- [Example](example.md) — follow a small feature through the workflow.
+- [Troubleshooting](troubleshooting.md) — conflicts, permissions and blocked work.
+
+The [operating contract](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/blob/main/starter-kit/blank/AGENTS.md) is authoritative. The [standalone bootstrap](https://raw.githubusercontent.com/Walabrolu4/Autonomous-Duck-Development-Framework/main/ADDF_BOOTSTRAP.md) contains everything required for project setup. No CLI or external service is mandatory.
