@@ -1,60 +1,32 @@
-# Autonomous Duck Deployment Framework
+# ADDF — Distilled
 
-ADDF is a file-first methodology for LLM-assisted software development. It keeps project memory in local Markdown files so an operator can resume work across models, sessions, interruptions, and long breaks without depending on chat history.
+**One file to start. Five files to remember. One file per sprint.**
 
-## Current Release
+Autonomous Duck Deployment Framework is a model-agnostic, file-first protocol for human-directed AI development. This branch is the distilled 1.0 draft, not a published stable release.
 
-**Active release:** v0.1 Public Proof  
-**Framework version:** 3.5
+## Start here
+Download [ADDF_BOOTSTRAP.md](ADDF_BOOTSTRAP.md), open a file-capable agent in your project and say **"Follow this file."** The file contains the whole core and templates, including onboarding for new and existing projects. No external starter kit, network retrieval, API keys or CLI installer are required. The agent needs authorized workspace access; chat-only tools can provide files and instructions instead.
 
-v0.1 exists so a competent operator can understand ADDF, copy the starter kit, and run a first ADDF session manually.
+Alternatively copy the five files from [starter-kit/blank/](starter-kit/blank/) into a conflict-free project root and use [the sprint template](starter-kit/SPRINT.md) when planning actual work. Do not copy this framework repository's own project memory into your project.
 
-## Core Idea
-
-The files are the project. The model reads the project files, operates in an explicit mode, and writes only what that mode allows.
-
-ADDF uses three public modes:
-
-| Mode | Purpose | Writes |
-|---|---|---|
-| Research Mode | Investigate unknowns and surface risks | `research/`, `QUESTIONS.md`, `RISKS.md` |
-| Design Mode | Write project memory and sprint plans | project brain files, docs, sprint packs |
-| Develop Mode | Modify approved implementation files after dry run authorization | `dry_run.md`, `implementation_log.md`, approved files |
-
-## Dry Run Rule
-
-Develop Mode starts at Permission Level 0. It produces `dry_run.md`, lists every planned file, command, dependency, risk, and ambiguity, then stops. The human reviews the dry run and authorizes implementation with the required message before any approved work begins.
-
-## Repository Contents
-
-| Path | Purpose |
+## The core
+| File | Responsibility |
 |---|---|
-| `AGENTS.md` | Session operating rules and mode boundaries. |
-| `DOMAIN.md` | Project scope, terminology, and domain rules. |
-| `STATE.md` | Current project status and next step. |
-| `docs/` | Framework documentation and wiki pages. |
-| `starter-kit/` | Blank and example-filled ADDF starter kits. |
-| `prompts/` | Copy-ready prompt catalog for Research, Design, Develop, Handoff, and Maintenance workflows. |
-| `planning/` | Dogfooding release, sprint, review, and audit artifacts. |
+| AGENTS.md | Agent operating contract, security, approval and handoff rules |
+| PROJECT.md | Confirmed intent, requirements, architecture and durable decisions |
+| STATE.md | Current progress, flexible roadmap, risks, next action and handoff |
+| QUESTIONS.md | Gaps, blockers and human decisions |
+| RESEARCH.md | Evidence, alternatives and recommendations |
+| sprints/NNN-short-name.md | One record per sprint: plan, authorization, execution, verification and human review |
 
-## Start Here
+Read AGENTS.md first. Understand → question/research → design → plan a sprint → human approval → develop → verify → human acceptance → remember. Switch activities in one session or across different models. Plan only the next sprint in detail; adapt the roadmap as you learn. The human owns intent, scope authorization and acceptance; the agent owns execution and honest records. Small tasks need small plans, not fewer safeguards.
 
-1. Read [`START_HERE.md`](START_HERE.md).
-2. Review [`AGENTS.md`](AGENTS.md), [`DOMAIN.md`](DOMAIN.md), and [`STATE.md`](STATE.md).
-3. Copy [`starter-kit/blank/`](starter-kit/blank/) into a new project.
-4. Use the [`Prompt Catalog`](prompts/README.md) to start mode-specific AI sessions.
+## Moving from ADDF 3.5
+The previous framework is preserved on main and at [the original revision](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/tree/6e73d11e0876519b4c66dce51d6e1cad63015bea). Migration is opt-in: merge DOMAIN, relevant decisions and conventions into PROJECT; state, risks and roadmap into STATE; preserve questions and summarize research with references; combine each sprint's artifacts into a single record without changing approval or verification history. Consolidate security and workflow rules into AGENTS. Retain originals until the operator approves the migration. Do not automatically replace an existing project brain. Old website, documentation, workflows and starter kits are not active on this branch.
 
-## Documentation
+The repository's AI tool catalog remains available as optional research: [CSV](research/ai-tools.csv) and [Markdown](research/ai-tools.md). It is not installed in adopting projects.
 
-- [Wiki home](docs/index.md)
-- [Prompt catalog documentation](docs/prompt-catalog.md)
-- [Starter kit README](starter-kit/README.md)
-- [Handoff protocol](docs/handoff-protocol.md)
+## Validation
+See [VALIDATION.md](VALIDATION.md) for the static checks and practical pilot checklist. This is a draft until tested in real agent environments.
 
-## License
-
-Starter kit and framework content are licensed under Creative Commons Attribution 4.0 International. See [`LICENSE`](LICENSE).
-
----
-
-ADDF - README - Framework 3.5
+License: [CC BY 4.0](LICENSE).

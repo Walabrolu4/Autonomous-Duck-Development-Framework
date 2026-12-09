@@ -1,19 +1,10 @@
-# QUESTIONS.md - `[YOUR PROJECT NAME]`
-
-Record unknowns that matter to project direction, sprint scope, safety, or implementation correctness. Keep open questions visible until they are answered or converted into decisions.
-
-## Open Questions
-
-### Q001 - `[QUESTION TITLE]`
-
-**Status:** `[Open / Blocked / Resolved]`  
-**Blocking:** `[What work cannot proceed until this is answered]`  
-**Raised:** `[DATE]`
-
-**Question:** `[Write the question in one clear sentence.]`
-
-**Notes:** `[Context, possible answers, or owner.]`
-
-## Resolved Questions
-
-Move resolved questions here with their answer recorded.
+# QUESTIONS.md
+Record meaningful gaps rather than generating a questionnaire for its own sake.
+Use Q-001, Q-002, etc. One entry per gap:
+- Question / impact / affected scope
+- Owner: Research or Human
+- Status: Open / Researching / Awaiting decision / Resolved / Deferred
+- Blocking: yes/no
+- Evidence or options: link R-ID or approved source
+- Resolution and source: confirmed answer or reason deferred
+No questions recorded yet.
