@@ -14,7 +14,7 @@ If another agent takes over, it reads STATE.md and the sprint, validates actual 
 
 ## New project — CLI task list
 
-A person wants a tiny local task list. This example shows initial intake, research, a failed check, in-scope rework and human acceptance.
+The human starts with a vague idea: "I want something to organize my day." In Explore, the agent proposes a daily checklist, a calendar or a habit tracker and asks which problem matters most. The human selects a small local task list and prefers a CLI. The agent moves into Research to investigate feasible approaches, then Design confirms the memory-only scope and proposes Sprint 001. The example illustrates a failed check, in-scope rework and acceptance.
 
 ### AGENTS.md
 Use the shared [operating contract](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/templates/AGENTS.md).
@@ -41,6 +41,8 @@ Use Python standard library, confirmed by illustrative human on 2026-12-09. See 
 - Approval: Sprint 001 approval and acceptance recorded in its file
 ## Roadmap
 Consider persistence after human feedback.
+## Exploration
+Earlier proposals: checklist, calendar, habit tracker. Human selected a local task list. No other option is a requirement.
 ## Handoff
 Completed: add/list example. Remaining: decide persistence. Next: ask human about storage. Workspace: illustrative only, no real Git. Verification: simulated outcomes in sprint; no real execution.
 ~~~~
@@ -84,7 +86,7 @@ Synthetic human: 'Accept Sprint 001.' Next: discuss persistence.
 
 ## Existing project — dashboard
 
-An existing dashboard has a README and code. The human wants a filter but changes direction after planning; original files and prior plan are preserved.
+An existing dashboard has a README and code. The human approves a date filter, then feedback changes direction before implementation. The agent checkpoints and pauses Sprint 001, returns to Explore to compare status filtering, date filtering and sorting, and leaves the approved plan intact. The human selects status filtering and cancels Sprint 001. Design records the confirmed direction and proposes Sprint 002; no implementation occurs before approval.
 
 ### AGENTS.md
 Use the shared [operating contract](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/templates/AGENTS.md).
@@ -144,9 +146,9 @@ Modify src/dashboard.js; no dependencies.
 ## Acceptance criteria
 - [ ] Date selection filters rows.
 ## Approval history
-None.
+Synthetic human: 'Approve Sprint 001 revision 1.' Preserved when paused for Explore and subsequently cancelled.
 ## Execution and verification
-Not started; no changes retained, no cleanup needed.
+Not started; paused before code; no changes retained, no cleanup needed.
 ## Human review and closure
 Synthetic human: 'Cancel Sprint 001; use status instead.' New Sprint 002 awaits approval.
 ~~~~
@@ -174,7 +176,7 @@ Pending.
 
 ## Multi-agent — search feature
 
-Agent A plans, Agent B implements part of the approved scope, Agent C verifies after a checkpoint. The example ends at human review; actual cross-model testing is not claimed.
+Agent A starts in Explore with a request to make notes easier to find. Possible directions are title search, full-text search and tags. Before any sprint or approval exists, Agent A checkpoints STATE.md with those proposals and the next question, 'Which kind of retrieval matters most?' Agent B resumes Explore from the project files without chat history or permission to code. The human selects title search, Research investigates the approach, and Design plans Sprint 003. After approval, Agent B implements and Agent C verifies from a checkpoint. The example ends at human review; actual cross-model testing is not claimed.
 
 ### AGENTS.md
 Use the shared [operating contract](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/templates/AGENTS.md).
@@ -201,6 +203,8 @@ No new dependencies; preserve existing files.
 - Approval: Synthetic authorization in sprint
 ## Roadmap
 Title search; later consider content search.
+## Exploration
+Resolved: title search selected after Agent A to Agent B handoff; full-text search and tags were proposals only.
 ## Handoff
 Completed: Agent A plan, Agent B implementation, Agent C illustrative verification. Remaining: human acceptance. Next: present evidence and ask for acceptance. Relevant paths: search.py, test_search.py, sprints/003-search.md. Workspace/Git: illustrative placeholders; actual agents must verify branch/commit and working changes. Owner: Agent C; no overlapping work. Verification: synthetic pass, no real commands run.
 ~~~~
@@ -210,7 +214,7 @@ Completed: Agent A plan, Agent B implementation, Agent C illustrative verificati
 ~~~~markdown
 # QUESTIONS.md
 ## Q-001
-Title or body search? Owner Human; blocking yes; Resolved: title only.
+Title, body search or tags? Owner Human; blocking yes; Resolved: title only; prior alternatives remain proposals, not approved scope.
 ~~~~
 
 ### RESEARCH.md

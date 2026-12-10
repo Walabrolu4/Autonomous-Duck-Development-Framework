@@ -7,13 +7,13 @@ The operating contract: activities, approval, security, verification and handoff
 Confirmed purpose, users, scope, requirements, architecture, constraints and durable decisions. Reference authoritative existing documents.
 
 ## STATE.md
-Current progress, roadmap, risks, next action, active sprint, approval reference and handoff context. Update at meaningful checkpoints.
+Current progress, roadmap, risks, next action, active sprint, approval reference and handoff context. During Explore, record the goal, tentative possibilities, pending human choices and next action; leave this section empty when irrelevant. Update at meaningful checkpoints.
 
 ## QUESTIONS.md
-Consequential unknowns, contradictions and assumptions. Give each a Q-ID, owner, impact, status, blocking flag and resolution.
+Consequential unknowns, contradictions, assumptions and exploratory hypotheses. Label options as proposals. Give each a Q-ID, owner, impact, status, blocking flag and resolution.
 
 ## RESEARCH.md
-Evidence, sources, options, trade-offs, recommendations and confidence. Link each investigation to relevant Q-IDs.
+Investigated evidence, sources, options, trade-offs, recommendations and confidence. Speculation is not a finding. Link each investigation to relevant Q-IDs.
 
 ## sprints/
 One Markdown file per actual sprint, named NNN-short-name.md. Store objective, plan, scope, acceptance criteria, approval history, execution evidence and human review together.
@@ -31,7 +31,7 @@ ADDF does not depend on a single model or conversation. Use the same project fil
 At a checkpoint or before stopping, update STATE.md with current activity, active sprint and revision, approval reference, completed and remaining work, blockers, exact next action, relevant paths, Git branch/commit and uncommitted changes (or unavailable), verification status and ownership. Store detailed results in the sprint and durable decisions in project memory.
 
 ### Incoming agent
-Read AGENTS.md, PROJECT.md and STATE.md. Load relevant questions, research and the active sprint. Inspect actual workspace state, reconcile discrepancies and verify the recorded approval before continuing. If authorization cannot be established, return to Design and ask the human.
+Read AGENTS.md, PROJECT.md and STATE.md. Load relevant questions, research and the active sprint. Inspect actual workspace state, reconcile discrepancies and verify the recorded approval before continuing. If implementation authorization cannot be established, return to Design and ask the human. If handing off Explore without a sprint, resume pending possibilities and questions from STATE.md; do not infer permission to implement.
 
 Do not redo completed work or assume access to the prior chat. Do not share secrets. Coordinate ownership; avoid overlapping implementation work by multiple agents.
 

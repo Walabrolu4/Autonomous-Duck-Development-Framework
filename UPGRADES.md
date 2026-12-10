@@ -18,7 +18,7 @@ Explore one upgrade at a time with the human; research material unknowns, define
 
 | ID | Upgrade | Status | Intent |
 |---|---|---|---|
-| U-001 | Explore as a fourth core activity and idea discovery | Explored | Support divergent thinking from an initial idea and throughout iterative development. |
+| U-001 | Explore as a fourth core activity and idea discovery | Awaiting review | Support divergent thinking from an initial idea and throughout iterative development. |
 | U-002 | Project and sprint readiness | Unexplored | Establish what must be known before planning a useful increment without requiring the whole project to be defined. |
 | U-003 | Research boundaries and question prioritization | Unexplored | Prevent endless research and questioning; distinguish blocking, deferrable, reversible and out-of-scope uncertainties. |
 | U-004 | Human decision delegation | Unexplored | Allow routine low-risk choices within explicit human boundaries without micromanagement or erosion of approval gates. |
@@ -33,7 +33,7 @@ Explore one upgrade at a time with the human; research material unknowns, define
 
 ## U-001 — Explore as a fourth core activity
 
-**Status:** Explored (proposed plan, revision 1; implementation not approved or started).
+**Status:** Awaiting review (revision 1; implementation prepared, verification pending).
 
 **Recorded:** 2026-12-09. Human proposed making Explore first-class in the iterative cycle; agreed direction is Explore, Research, Design, Develop. Human requested recording the upgrade and its tasks, not implementing it yet.
 
@@ -76,37 +76,37 @@ In every activity, record factual checkpoints, identify questions and preserve e
 ### Implementation checklist
 
 #### 1. Audit and prepare
-- [ ] Inspect current main head, active contract/templates, bootstrap, documentation, examples, website generator, validation file and catalog procedure.
-- [ ] Inventory references to three activities, Research as the default starting point, linear lifecycle wording, and all workflow diagrams. Exclude OLD/ and unrelated catalog data.
-- [ ] Confirm scope and plan revision with the human before implementation. If any new material issue appears, revise and obtain renewed approval.
+- [x] Inspect current main head, active contract/templates, bootstrap, documentation, examples, website generator, validation file and catalog procedure.
+- [x] Inventory references to three activities, Research as the default starting point, linear lifecycle wording, and all workflow diagrams. Exclude OLD/ and unrelated catalog data.
+- [x] Confirm scope and plan revision with the human before implementation. If any new material issue appears, revise and obtain renewed approval.
 
 #### 2. Core contract and templates
-- [ ] Update the embedded AGENTS.md in ADDF_BOOTSTRAP.md and root maintainer AGENTS.md (preserve repository-only archive exclusions) with the four-activity contract above.
-- [ ] Update the embedded STATE.md to represent undecided intake activity and exploration checkpoints, while allowing direct entry to Research or Design.
-- [ ] Clarify proposal vs confirmed requirement in the embedded PROJECT.md and question/hypothesis handling in the embedded QUESTIONS.md only as needed; preserve evidence responsibilities in RESEARCH.md.
-- [ ] Preserve the embedded sprint template and approval/acceptance structure unless a minimal consistency edit is necessary; no Explore-only sprint requirement.
-- [ ] Edit the canonical embedded templates in ADDF_BOOTSTRAP.md directly; regenerate individual website downloads from them. Update intake to distinguish open-ended ideas, defined projects and existing code/documents; preserve no-overwrite, offline setup and resume behavior.
-- [ ] Ensure all installed instructions are sufficient without needing the bootstrap, website or maintainer backlog later.
+- [x] Update the embedded AGENTS.md in ADDF_BOOTSTRAP.md and root maintainer AGENTS.md (preserve repository-only archive exclusions) with the four-activity contract above.
+- [x] Update the embedded STATE.md to represent undecided intake activity and exploration checkpoints, while allowing direct entry to Research or Design.
+- [x] Clarify proposal vs confirmed requirement in the embedded PROJECT.md and question/hypothesis handling in the embedded QUESTIONS.md only as needed; preserve evidence responsibilities in RESEARCH.md.
+- [x] Preserve the embedded sprint template and approval/acceptance structure unless a minimal consistency edit is necessary; no Explore-only sprint requirement.
+- [x] Edit the canonical embedded templates in ADDF_BOOTSTRAP.md directly; regenerate individual website downloads from them. Update intake to distinguish open-ended ideas, defined projects and existing code/documents; preserve no-overwrite, offline setup and resume behavior.
+- [x] Ensure all installed instructions are sufficient without needing the bootstrap, website or maintainer backlog later.
 
 #### 3. Canonical documentation and examples
-- [ ] Add an Explore section to docs/workflow.md explaining purpose, scope, conversational interaction, outputs, boundaries, when to enter/skip/revisit and stopping conditions. Do not add another guide file unless the human agrees.
-- [ ] Update the eight canonical guides (docs/index.md, docs/getting-started.md, docs/workflow.md, docs/sprints.md, docs/project-memory.md, docs/maintenance.md, docs/examples.md and docs/quick-reference.md) wherever affected; change only relevant text.
-- [ ] Update README.md to communicate the four activities and adaptive cycle without historical/version-comparison language.
-- [ ] Extend the new-project example with a vague initial idea, collaborative alternatives, a chosen direction and transition into Research/Design; use clearly illustrative records. Update the new-project section and embedded records in docs/examples.md.
-- [ ] Extend the existing-project or handoff example to show returning to Explore after feedback and preserving an approved plan; show handoff during exploration with no implementation approval. Update the relevant existing-project and multi-agent sections and embedded records in docs/examples.md.
-- [ ] Keep example links pointed at the generated canonical contract; do not add tracked copies. Clearly label hypothetical results; do not claim live agent testing.
+- [x] Add an Explore section to docs/workflow.md explaining purpose, scope, conversational interaction, outputs, boundaries, when to enter/skip/revisit and stopping conditions. Do not add another guide file unless the human agrees.
+- [x] Update the eight canonical guides (docs/index.md, docs/getting-started.md, docs/workflow.md, docs/sprints.md, docs/project-memory.md, docs/maintenance.md, docs/examples.md and docs/quick-reference.md) wherever affected; change only relevant text.
+- [x] Update README.md to communicate the four activities and adaptive cycle without historical/version-comparison language.
+- [x] Extend the new-project example with a vague initial idea, collaborative alternatives, a chosen direction and transition into Research/Design; use clearly illustrative records. Update the new-project section and embedded records in docs/examples.md.
+- [x] Extend the existing-project or handoff example to show returning to Explore after feedback and preserving an approved plan; show handoff during exploration with no implementation approval. Update the relevant existing-project and multi-agent sections and embedded records in docs/examples.md.
+- [x] Keep example links pointed at the generated canonical contract; do not add tracked copies. Clearly label hypothetical results; do not claim live agent testing.
 - [ ] Verify quick reference and generated full manual communicate the same loop, not extra formal gates.
 
 #### 4. Website and downloads
-- [ ] Surface Explore within the workflow guide and existing navigation; update homepage principles, workflow visualization, getting-started and download copy. Keep the eight-guide structure.
-- [ ] Represent the four activities as a flexible cycle with feedback, not four mandatory serial steps; show human approval before Develop and human acceptance before accepted closure. Keep diagram labels accessible and responsive; adjust website/style.css only if needed.
+- [x] Surface Explore within the workflow guide and existing navigation; update homepage principles, workflow visualization, getting-started and download copy. Keep the eight-guide structure.
+- [x] Represent the four activities as a flexible cycle with feedback, not four mandatory serial steps; show human approval before Develop and human acceptance before accepted closure. Keep diagram labels accessible and responsive; adjust website/style.css only if needed.
 - [ ] Generate website documentation, web wiki, full manual and Markdown downloads from canonical sources; ensure the Explore section is discoverable in the workflow guide and manual.
 - [ ] Preserve existing public URLs and verify links/downloads. Do not publish this backlog or OLD/ in the website build.
 - [ ] Update the separate native GitHub Wiki only if writable access is available; otherwise report the limitation and provide canonical web wiki links.
 
 #### 5. Repository consistency
-- [ ] Update root PROJECT.md and STATE.md to reflect only confirmed decisions and actual progress; update QUESTIONS.md/RESEARCH.md for material questions/evidence. Link acceptance and verification to this upgrade record.
-- [ ] Audit prompts/research/daily-ai-tool-discoveries.md for workflow wording; keep research-only authorization, existing branch destinations, catalog schema and catalog content unchanged.
+- [x] Update root PROJECT.md and STATE.md to reflect only confirmed decisions and actual progress; update QUESTIONS.md/RESEARCH.md for material questions/evidence. Link acceptance and verification to this upgrade record.
+- [x] Audit prompts/research/daily-ai-tool-discoveries.md for workflow wording; keep research-only authorization, existing branch destinations, catalog schema and catalog content unchanged.
 - [ ] Leave OLD/ and other branches untouched unless separately authorized. Do not publish an official release or change branch permissions without authorization.
 - [ ] Update this backlog status as work proceeds and record actual commit links, verification evidence, open limitations and human acceptance.
 
@@ -115,7 +115,7 @@ In every activity, record factual checkpoints, identify questions and preserve e
 - [ ] Review active public text for contradictory three-activity claims, mandatory Explore sequencing, false claims of empirical validation, or previous-version branding.
 - [ ] Verify generated homepage, Explore section, navigation, manual and downloadable bootstrap; inspect desktop/mobile layout and keyboard navigation if tools permit.
 - [ ] Verify GitHub Pages workflow build and deployment on the exact committed revision, and check live site if available.
-- [ ] Update VALIDATION.md with the Explore scenarios below and honest observed results. Live agent tests remain unverified until actually executed.
+- [x] Update VALIDATION.md with the Explore scenarios below and honest observed results. Live agent tests remain unverified until actually executed.
 - [ ] Present changed files, test evidence, blockers and remaining work for human acceptance.
 
 ### Acceptance criteria
@@ -132,7 +132,7 @@ In every activity, record factual checkpoints, identify questions and preserve e
 - [ ] Generated individual downloads exactly match the bootstrap's embedded templates; examples, manual, web wiki and public website match the canonical contract.
 - [ ] Structural checks and deployment results are recorded; actual agent behavior and inaccessible checks are explicitly distinguished from static validation.
 
-### Practical pilot scenarios
+### Practical pilot scenarios (pending; not executed)
 
 | Scenario | Expected result |
 |---|---|
@@ -160,7 +160,7 @@ Execute in disposable workspaces with available agents; record model/tool, date,
 
 ### Approval and evidence
 
-Implementation approval: pending. No changes to ADDF behavior authorized by this backlog entry. No tests run and no implementation commit yet. After human approval, use the repository's applicable operating contract, record actual work and verification, and request acceptance.
+Implementation approval: operator, 2026-12-10, current conversation: "Do that now in the simplified version" (U-001 revision 1). Implementation covers the canonical embedded contract and templates, eight guides, example records, homepage, generated downloads, manual and catalog procedure wording only. No new tracked files or human gates. Other upgrades remain outside scope. Structural and deployment results must be recorded after execution; live agent pilot scenarios remain unverified. Human acceptance remains pending.
 
 ## U-012 — Single-source distribution and repository simplification
 
@@ -174,4 +174,4 @@ Implementation approval: pending. No changes to ADDF behavior authorized by this
 
 ### Consolidation follow-up (2026-12-10)
 
-The human authorized consolidating 19 guides into eight and combining 19 illustrative example files into docs/examples.md. Keep all sixteen project-specific memory and sprint records; the shared contract is generated. Keep existing public website guide aliases, both catalog paths and the catalog procedure unchanged. U-001 remains explored, not approved. Verify the consolidated build and request human acceptance of U-012.
+The human authorized consolidating 19 guides into eight and combining 19 illustrative example files into docs/examples.md. Keep all sixteen project-specific memory and sprint records; the shared contract is generated. Keep existing public website guide aliases, both catalog paths and the catalog procedure unchanged. U-001 was subsequently approved for implementation; see its approval record above. Verify the consolidated build and request human acceptance of U-012.

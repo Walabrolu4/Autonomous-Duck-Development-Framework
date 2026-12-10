@@ -17,9 +17,9 @@ Download [ADDF_BOOTSTRAP.md](https://raw.githubusercontent.com/Walabrolu4/Autono
 | RESEARCH.md | Evidence and recommendations |
 | sprints/NNN-short-name.md | One plan, approval, execution and review per sprint |
 
-Understand → question/research → design → plan → human approval → develop → verify → human acceptance → remember. Plan only the next useful sprint in detail. Switch activities or agents without losing context.
+Explore → Research → Design → Develop → feedback and repeat. Activities are flexible; skip or revisit as needed. Human approval is required before implementation and human acceptance closes a sprint. Plan only the next useful increment in detail. Switch activities or agents without losing context.
 
-## Explore
+## Resources
 - [Website](https://Walabrolu4.github.io/Autonomous-Duck-Development-Framework/)
 - [Wiki and documentation](docs/index.md)
 - [Full manual](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/manual/)
