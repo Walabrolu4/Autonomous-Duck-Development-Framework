@@ -25,7 +25,7 @@ Understand → question/research → design → plan → human approval → deve
 - [Full manual](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/manual/)
 - [Download manual](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/ADDF_MANUAL.md)
 - [Quick reference](docs/quick-reference.md)
-- [Worked examples](examples/)
+- [Worked examples](docs/examples.md)
 - [Individual templates](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/templates/)
 - [Sprint template](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/templates/SPRINT.md)
 - [AI tool catalog](research/ai-tools.md)

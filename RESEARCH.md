@@ -6,3 +6,6 @@ Optional research: research/ai-tools.csv and research/ai-tools.md.
 
 ## R-003 — Documentation consistency audit
 The contract, bootstrap and templates were inspected for checkpoint boundaries, revision history, cancellation, resumption and self-contained sprint creation. Documentation and educational examples now cover these behaviors. Build checks validate structural consistency; no practical model compliance evidence is claimed.
+
+## R-004 — Repository structure audit
+Main at 64ca1e1c had 56 active files, including 19 guides and 19 illustrative example files; OLD/ contains 344 archived files. Consolidation preserves the example memory records as fenced Markdown in docs/examples.md, retains eight canonical guides and preserves public guide URLs. The bootstrap remains unchanged. Website build evidence and runtime pilot results are separate.
