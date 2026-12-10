@@ -1,3 +1,3 @@
 # ADDF website
 
-A static site published through GitHub Pages. Node.js 22 builds the site without package installation. Run `node website/build.mjs` from the repository root to generate `website/dist/`, including the consolidated Markdown and HTML manual. Edit canonical guides in docs/ rather than generated files. The build checks embedded templates, documentation links, generated site links and example file presence. GitHub Pages publishes only generated output.
+Node.js 22 builds the static site with `node website/build.mjs` from the repository root; no package installation is required. ADDF_BOOTSTRAP.md is the canonical contract and template source; docs/ is the canonical guide source. The build extracts five core templates and the sprint template into website/dist/templates/, generates the manual, and checks generated links and example memory files. GitHub Pages publishes only website/dist/. Never edit generated downloads.

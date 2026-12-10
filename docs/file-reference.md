@@ -21,4 +21,4 @@ One Markdown file per actual sprint, named NNN-short-name.md. Store objective, p
 Existing project documents remain in their original locations. Add more files only when their size or purpose genuinely justifies them, with human agreement. Do not duplicate information across files.
 
 ## Source of truth
-AGENTS.md contains the sprint structure; the separate sprint template is a convenience, not an installed dependency. Project intent belongs in PROJECT.md, evidence in RESEARCH.md, gaps in QUESTIONS.md, current progress and handoff in STATE.md, and sprint-specific approvals and evidence in the sprint record. Link between files rather than repeating entire records.
+AGENTS.md contains the sprint structure; the generated sprint template is a convenience, not an installed dependency. Project intent belongs in PROJECT.md, evidence in RESEARCH.md, gaps in QUESTIONS.md, current progress and handoff in STATE.md, and sprint-specific approvals and evidence in the sprint record. Link between files rather than repeating entire records.

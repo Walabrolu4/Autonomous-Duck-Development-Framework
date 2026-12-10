@@ -1,11 +1,9 @@
 # STATE.md — ADDF
 ## Current
-- Activity: Documentation and verification
+- Activity: Documentation and repository maintenance
 - Active sprint: None
-- Approval: Operator authorized the documentation overhaul in one pass.
-## Roadmap
-Check the documentation build and Pages deployment, then run practical agent pilots. Record real results in VALIDATION.md; resolve failures before claiming runtime compatibility.
+- Approval: Operator authorized single-source simplification and explicitly reserved both catalog paths on both branches.
 ## Progress and risks
-Contract and bootstrap clarified, 19 canonical guides and three illustrative project snapshots prepared, quick reference and generated manual added, catalog procedure restored. Native GitHub Wiki publishing, scheduled automation inspection and external agent runtimes are unavailable from the current integration. The catalog procedure exists on both requested destination branches; each branch's framework rules may differ. No catalog rows were altered. Automated checks validate files and links, not agent behavior.
-## Handoff
-Read AGENTS.md, PROJECT.md, STATE.md, QUESTIONS.md, RESEARCH.md and VALIDATION.md. Check the actual main head and Pages workflow; next action is practical pilot validation after successful deployment. Do not claim external agent tests ran.
+Bootstrap is the distribution source; individual template downloads are generated. Root maintainer memory and project-specific example records remain. Duplicate tracked starter templates and example contracts removed. Catalog files and procedure retained; no changes to ADDF_light_games or OLD/. Website build/deployment must be verified. Live agent pilots and native Wiki access remain unverified.
+## Next action
+Check the actual main head and Pages workflow; verify downloads and catalog paths. Then review U-001 in UPGRADES.md with the human before implementing Explore. No other queued upgrade is authorized.

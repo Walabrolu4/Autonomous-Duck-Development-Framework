@@ -13,7 +13,7 @@ The agent creates five core Markdown files, preserves existing work and asks for
 Use the same bootstrap. The agent checks for conflicts, preserves originals and references approved existing documents rather than duplicating them. It must ask before replacing any file. Git is optional; preserve existing history.
 
 ## Manual setup
-Copy the five files from [starter-kit/blank](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/tree/main/starter-kit/blank) into a conflict-free project root. Use the [sprint template](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/blob/main/starter-kit/SPRINT.md) for each real sprint. Read AGENTS.md, PROJECT.md and STATE.md, then begin intake. A chat-only agent can provide templates and instructions but cannot claim to have created local files.
+Download the five files generated from the bootstrap at [individual templates](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/templates/) into a conflict-free project root. Use the [sprint template](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/templates/SPRINT.md) for each real sprint. Read AGENTS.md, PROJECT.md and STATE.md, then begin intake. A chat-only agent can provide templates and instructions but cannot claim to have created local files.
 
 ## What happens next
 The agent clarifies intent, researches meaningful unknowns, proposes a flexible roadmap and presents the next sprint for human approval. You do not need to memorize commands or manually switch modes.

@@ -5,7 +5,7 @@
 ADDF is a model-agnostic, file-first protocol for human-directed AI development. The human owns intent and authorization. The agent does the work. Files carry memory across sessions and models.
 
 ## Start
-Download [ADDF_BOOTSTRAP.md](https://raw.githubusercontent.com/Walabrolu4/Autonomous-Duck-Development-Framework/main/ADDF_BOOTSTRAP.md), give it to a file-capable agent in your project and say **"Follow this file."** Bring existing documents or just an idea. The bootstrap is self-contained and sets up the core without network retrieval.
+Download [ADDF_BOOTSTRAP.md](https://raw.githubusercontent.com/Walabrolu4/Autonomous-Duck-Development-Framework/main/ADDF_BOOTSTRAP.md), give it to a file-capable agent in your project and say **"Follow this file."** Bring existing documents or just an idea. The bootstrap is the single canonical distribution source. It contains every template and sets up the core without network retrieval. Individual downloads are generated from it.
 
 ## Core files
 | File | Purpose |
@@ -26,8 +26,8 @@ Understand → question/research → design → plan → human approval → deve
 - [Download manual](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/ADDF_MANUAL.md)
 - [Quick reference](docs/quick-reference.md)
 - [Worked examples](examples/)
-- [Starter kit](starter-kit/blank/)
-- [Sprint template](starter-kit/SPRINT.md)
+- [Individual templates](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/templates/)
+- [Sprint template](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/templates/SPRINT.md)
 - [AI tool catalog](research/ai-tools.md)
 - [Validation checklist](VALIDATION.md)
 
