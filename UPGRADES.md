@@ -89,18 +89,18 @@ In every activity, record factual checkpoints, identify questions and preserve e
 - [ ] Ensure all installed instructions are sufficient without needing the bootstrap, website or maintainer backlog later.
 
 #### 3. Canonical documentation and examples
-- [ ] Add docs/explore.md explaining purpose, scope, conversational interaction, outputs, boundaries, when to enter/skip/revisit and stopping conditions.
-- [ ] Update docs/index.md, docs/getting-started.md, docs/workflow.md, docs/file-reference.md, docs/research.md, docs/design.md, docs/development.md, docs/human-control.md, docs/sprints.md, docs/handoffs.md, docs/maintenance.md, docs/troubleshooting.md, docs/glossary.md and docs/quick-reference.md wherever affected. Audit docs/security.md and other active guides; change only relevant text.
+- [ ] Add an Explore section to docs/workflow.md explaining purpose, scope, conversational interaction, outputs, boundaries, when to enter/skip/revisit and stopping conditions. Do not add another guide file unless the human agrees.
+- [ ] Update the eight canonical guides (docs/index.md, docs/getting-started.md, docs/workflow.md, docs/sprints.md, docs/project-memory.md, docs/maintenance.md, docs/examples.md and docs/quick-reference.md) wherever affected; change only relevant text.
 - [ ] Update README.md to communicate the four activities and adaptive cycle without historical/version-comparison language.
-- [ ] Extend the new-project example with a vague initial idea, collaborative alternatives, a chosen direction and transition into Research/Design; use clearly illustrative records. Update docs/example.md, docs/examples-new.md and corresponding examples/new-project/ files.
-- [ ] Extend the existing-project or handoff example to show returning to Explore after feedback and preserving an approved plan; show handoff during exploration with no implementation approval. Update relevant docs/examples-existing.md, docs/examples-handoff.md and snapshots as needed.
+- [ ] Extend the new-project example with a vague initial idea, collaborative alternatives, a chosen direction and transition into Research/Design; use clearly illustrative records. Update the new-project section and embedded records in docs/examples.md.
+- [ ] Extend the existing-project or handoff example to show returning to Explore after feedback and preserving an approved plan; show handoff during exploration with no implementation approval. Update the relevant existing-project and multi-agent sections and embedded records in docs/examples.md.
 - [ ] Keep example links pointed at the generated canonical contract; do not add tracked copies. Clearly label hypothetical results; do not claim live agent testing.
 - [ ] Verify quick reference and generated full manual communicate the same loop, not extra formal gates.
 
 #### 4. Website and downloads
-- [ ] Add Explore to website/build.mjs navigation/page order; update homepage principles, workflow visualization, getting-started and download copy.
+- [ ] Surface Explore within the workflow guide and existing navigation; update homepage principles, workflow visualization, getting-started and download copy. Keep the eight-guide structure.
 - [ ] Represent the four activities as a flexible cycle with feedback, not four mandatory serial steps; show human approval before Develop and human acceptance before accepted closure. Keep diagram labels accessible and responsive; adjust website/style.css only if needed.
-- [ ] Generate website documentation, web wiki, full manual and Markdown downloads from canonical sources; ensure the new Explore guide is included in all relevant navigation and the manual.
+- [ ] Generate website documentation, web wiki, full manual and Markdown downloads from canonical sources; ensure the Explore section is discoverable in the workflow guide and manual.
 - [ ] Preserve existing public URLs and verify links/downloads. Do not publish this backlog or OLD/ in the website build.
 - [ ] Update the separate native GitHub Wiki only if writable access is available; otherwise report the limitation and provide canonical web wiki links.
 
@@ -111,9 +111,9 @@ In every activity, record factual checkpoints, identify questions and preserve e
 - [ ] Update this backlog status as work proceeds and record actual commit links, verification evidence, open limitations and human acceptance.
 
 #### 6. Verification and delivery
-- [ ] Run Node.js 22 website build and embedded-template extraction and generated download checks; add/update structural checks for four activity names, Explore page presence, example contract consistency and internal links where useful.
+- [ ] Run Node.js 22 website build and embedded-template extraction and generated download checks; add/update structural checks for four activity names, Explore section presence, example contract consistency and internal links where useful.
 - [ ] Review active public text for contradictory three-activity claims, mandatory Explore sequencing, false claims of empirical validation, or previous-version branding.
-- [ ] Verify generated homepage, Explore page, navigation, manual and downloadable bootstrap; inspect desktop/mobile layout and keyboard navigation if tools permit.
+- [ ] Verify generated homepage, Explore section, navigation, manual and downloadable bootstrap; inspect desktop/mobile layout and keyboard navigation if tools permit.
 - [ ] Verify GitHub Pages workflow build and deployment on the exact committed revision, and check live site if available.
 - [ ] Update VALIDATION.md with the Explore scenarios below and honest observed results. Live agent tests remain unverified until actually executed.
 - [ ] Present changed files, test evidence, blockers and remaining work for human acceptance.
@@ -171,3 +171,7 @@ Implementation approval: pending. No changes to ADDF behavior authorized by this
 - Remove tracked starter-kit templates and duplicated example contracts; generate individual downloads from the bootstrap. Preserve project-specific example records and update links, documentation, build checks and U-001 planning references.
 - Reserve research/ai-tools.csv and research/ai-tools.md at their exact paths on main and ADDF_light_games. Preserve procedure and catalog content; daily maintenance may continue under existing authorization. No changes to the other branch or OLD/.
 - Verify generated templates, website deployment, catalog hashes and active links; report blocked checks before requesting human acceptance.
+
+### Consolidation follow-up (2026-12-10)
+
+The human authorized consolidating 19 guides into eight and combining 19 illustrative example files into docs/examples.md. Keep all sixteen project-specific memory and sprint records; the shared contract is generated. Keep existing public website guide aliases, both catalog paths and the catalog procedure unchanged. U-001 remains explored, not approved. Verify the consolidated build and request human acceptance of U-012.
