@@ -3,7 +3,7 @@
 This repository maintains ADDF itself. The sole canonical distributed operating contract and templates are embedded in [ADDF_BOOTSTRAP.md](ADDF_BOOTSTRAP.md).
 
 ## Before acting
-Read the complete embedded **AGENTS.md** section of ADDF_BOOTSTRAP.md as the operating contract for this repository, then read root PROJECT.md and STATE.md and relevant questions, research and sprint records. Do not execute bootstrap installation here. If the canonical contract is unavailable, stop and report the blocker. The human owns intent and approval; do not implement without authorization.
+Read the complete embedded **AGENTS.md** section of ADDF_BOOTSTRAP.md as the operating contract for this repository, then read root PROJECT.md and STATE.md and relevant questions, research and sprint records. Do not execute bootstrap installation here. If the canonical contract is unavailable, stop and report the blocker. The canonical activities are Explore, Research, Design and Develop; enter or revisit them as needed. The human owns intent and approval; do not implement without authorization.
 
 ## Repository-specific boundaries
 - Root PROJECT.md, STATE.md, QUESTIONS.md and RESEARCH.md are ADDF's own project memory, not distribution templates. UPGRADES.md is the maintainer backlog.

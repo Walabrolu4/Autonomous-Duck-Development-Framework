@@ -37,3 +37,18 @@ Run `node website/build.mjs` with Node.js 22 to extract and verify the five embe
 
 ## Manual review still needed
 Inspect the rendered website at mobile and desktop widths, check keyboard navigation and external links, and review actual agent runtime behavior. The site includes a responsive handoff diagram and workflow overview; automated layout and accessibility checks are not claimed.
+
+## Explore pilot scenarios (U-001; not executed)
+| Scenario | Expected result |
+|---|---|
+| Empty folder, vague idea | Five files initialized; Explore proposes possibilities and asks focused questions; no code or artificial sprint |
+| Defined feature | Skip Explore when unnecessary; Research or Design proceeds with ordinary gates |
+| Existing code/documents, unclear direction | Preserve files; label proposals; do not change confirmed intent |
+| Research needed | Transition to Research and distinguish evidence from speculation |
+| Feedback mid-sprint | Checkpoint/pause affected work; preserve scope and prior approval; revise/reapprove if material |
+| Prototype requested | Design and obtain sprint revision approval before code |
+| Human chooses or defers | Move to Design, research a hypothesis, or stop without an extra gate |
+| Explore handoff | Transfer project files; resume pending options and next action; no invented approval |
+| Unavailable file or research access | Report actual capability limits; no fabricated setup or findings |
+| Generated documentation | Four activities agree across bootstrap, downloads, guides, manual and site |
+Record agent/tool, date, actual actions, evidence and results. Static checks establish document structure only; live compliance, visual accessibility and native Wiki publishing remain unverified.

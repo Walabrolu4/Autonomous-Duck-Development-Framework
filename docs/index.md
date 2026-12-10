@@ -1,10 +1,10 @@
 # ADDF documentation
 
-ADDF is a file-first protocol for human-directed AI development. The human owns intent, approval and acceptance. Agents research, plan, build and verify. Markdown carries memory across sessions and models.
+ADDF is a file-first protocol for human-directed AI development. The human owns intent, approval and acceptance. Agents explore possibilities, research evidence, design, develop and verify. The four activities are fluid; implementation and acceptance retain human approval gates. Markdown carries memory across sessions and models.
 
 ## Guides
 - [Getting started](getting-started.md) — initialize, adopt or resume a project.
-- [Workflow](workflow.md) — activities, questions, evidence and design.
+- [Workflow](workflow.md) — four activities, exploration, questions, evidence and design.
 - [Sprints](sprints.md) — plan, authorize, execute, verify and accept.
 - [Project memory](project-memory.md) — the five files and cross-agent handoffs.
 - [Maintenance](maintenance.md) — evolving projects, security, Git and troubleshooting.
