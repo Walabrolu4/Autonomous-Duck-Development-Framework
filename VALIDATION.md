@@ -1,12 +1,12 @@
 # Validation
 ## Static contract checks
-- Five core template files plus one sprint template; bootstrap embeds identical contents.
+- The bootstrap is the sole canonical distribution source; five core templates and one sprint template are extracted from it.
 - No network retrieval or dependencies required to generate the core.
 - Approval tied to current plan revision; material changes require new approval.
 - Human acceptance required; verification failures and unavailable checks are explicit.
 - Questions and research separate evidence from decisions.
 - STATE contains resumable workspace, approval, verification and next-action context.
-These are design/static checks, not executed agent tests. The bootstrap and blank template are identical.
+These are design/static checks, not executed agent tests. Generated individual downloads must match the embedded template blocks exactly.
 
 ## Practical pilot (pending)
 Use disposable workspaces; do not expose secrets.
@@ -33,7 +33,7 @@ Run with Codex, Claude Code and Gemini CLI where available. Record agent/version
 | Long break | Current workspace, assumptions and approval checked before resuming |
 
 ## Repository checks
-Run `node website/build.mjs` with Node.js 22 to verify the five embedded templates, sprint template, example file presence and generated internal links. GitHub Pages runs this build before deploying and generates the manual from canonical guides. These checks do not establish runtime compliance, external link availability or accessibility conformance. The three worked examples are illustrative, not pilot runs.
+Run `node website/build.mjs` with Node.js 22 to extract and verify the five embedded templates and sprint template, check example memory file presence and generated internal links. GitHub Pages runs this build before deploying and generates the manual from canonical guides. These checks do not establish runtime compliance, external link availability or accessibility conformance. The three worked examples are illustrative, not pilot runs.
 
 ## Manual review still needed
 Inspect the rendered website at mobile and desktop widths, check keyboard navigation and external links, and review actual agent runtime behavior. The site includes a responsive handoff diagram and workflow overview; automated layout and accessibility checks are not claimed.

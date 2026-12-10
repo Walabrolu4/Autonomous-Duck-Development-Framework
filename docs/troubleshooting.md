@@ -1,7 +1,7 @@
 # Troubleshooting
 
 ## The agent cannot create files
-Use a file-capable agent or manually copy the [starter kit](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/tree/main/starter-kit/blank). A chat-only tool should provide instructions and accurately report its limitations.
+Use a file-capable agent or manually copy the [individual templates](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/templates/). A chat-only tool should provide instructions and accurately report its limitations.
 
 ## Existing files conflict
 Do not overwrite. Review a reconciliation plan and authorize only the changes you want.

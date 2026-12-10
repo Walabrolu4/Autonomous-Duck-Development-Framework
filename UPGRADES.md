@@ -29,6 +29,7 @@ Explore one upgrade at a time with the human; research material unknowns, define
 | U-009 | Workspace reconciliation and interruption recovery | Unexplored | Recover safely from crashes, stale state, undocumented edits, overlapping agent work and partial changes. |
 | U-010 | Shipping, project completion and maintenance | Unexplored | Define product-level success, delivery, documentation, deployment authorization and maintenance using ordinary sprints. |
 | U-011 | Practical agent validation and comparative evaluation | Unexplored | Test actual behavior across Codex, Claude Code, Gemini CLI and other capable agents; compare against ordinary agent usage. |
+| U-012 | Single-source distribution and repository simplification | Awaiting review | Human authorized bootstrap-first distribution, generated individual templates and preservation of both catalog paths on both branches. |
 
 ## U-001 — Explore as a fourth core activity
 
@@ -80,11 +81,11 @@ In every activity, record factual checkpoints, identify questions and preserve e
 - [ ] Confirm scope and plan revision with the human before implementation. If any new material issue appears, revise and obtain renewed approval.
 
 #### 2. Core contract and templates
-- [ ] Update starter-kit/blank/AGENTS.md and root AGENTS.md (preserve repository-only archive exclusions) with the four-activity contract above.
-- [ ] Update starter-kit/blank/STATE.md to represent undecided intake activity and exploration checkpoints, while allowing direct entry to Research or Design.
-- [ ] Clarify proposal vs confirmed requirement in starter-kit/blank/PROJECT.md and question/hypothesis handling in starter-kit/blank/QUESTIONS.md only as needed; preserve evidence responsibilities in RESEARCH.md.
-- [ ] Preserve starter-kit/SPRINT.md and approval/acceptance structure unless a minimal consistency edit is necessary; no Explore-only sprint requirement.
-- [ ] Regenerate embedded templates in ADDF_BOOTSTRAP.md verbatim from the five core files and sprint template. Update intake to distinguish open-ended ideas, defined projects and existing code/documents; preserve no-overwrite, offline setup and resume behavior.
+- [ ] Update the embedded AGENTS.md in ADDF_BOOTSTRAP.md and root maintainer AGENTS.md (preserve repository-only archive exclusions) with the four-activity contract above.
+- [ ] Update the embedded STATE.md to represent undecided intake activity and exploration checkpoints, while allowing direct entry to Research or Design.
+- [ ] Clarify proposal vs confirmed requirement in the embedded PROJECT.md and question/hypothesis handling in the embedded QUESTIONS.md only as needed; preserve evidence responsibilities in RESEARCH.md.
+- [ ] Preserve the embedded sprint template and approval/acceptance structure unless a minimal consistency edit is necessary; no Explore-only sprint requirement.
+- [ ] Edit the canonical embedded templates in ADDF_BOOTSTRAP.md directly; regenerate individual website downloads from them. Update intake to distinguish open-ended ideas, defined projects and existing code/documents; preserve no-overwrite, offline setup and resume behavior.
 - [ ] Ensure all installed instructions are sufficient without needing the bootstrap, website or maintainer backlog later.
 
 #### 3. Canonical documentation and examples
@@ -93,7 +94,7 @@ In every activity, record factual checkpoints, identify questions and preserve e
 - [ ] Update README.md to communicate the four activities and adaptive cycle without historical/version-comparison language.
 - [ ] Extend the new-project example with a vague initial idea, collaborative alternatives, a chosen direction and transition into Research/Design; use clearly illustrative records. Update docs/example.md, docs/examples-new.md and corresponding examples/new-project/ files.
 - [ ] Extend the existing-project or handoff example to show returning to Explore after feedback and preserving an approved plan; show handoff during exploration with no implementation approval. Update relevant docs/examples-existing.md, docs/examples-handoff.md and snapshots as needed.
-- [ ] Keep all example AGENTS.md copies consistent with the canonical starter contract. Clearly label hypothetical results; do not claim live agent testing.
+- [ ] Keep example links pointed at the generated canonical contract; do not add tracked copies. Clearly label hypothetical results; do not claim live agent testing.
 - [ ] Verify quick reference and generated full manual communicate the same loop, not extra formal gates.
 
 #### 4. Website and downloads
@@ -110,7 +111,7 @@ In every activity, record factual checkpoints, identify questions and preserve e
 - [ ] Update this backlog status as work proceeds and record actual commit links, verification evidence, open limitations and human acceptance.
 
 #### 6. Verification and delivery
-- [ ] Run Node.js 22 website build and embedded-template checks; add/update structural checks for four activity names, Explore page presence, example contract consistency and internal links where useful.
+- [ ] Run Node.js 22 website build and embedded-template extraction and generated download checks; add/update structural checks for four activity names, Explore page presence, example contract consistency and internal links where useful.
 - [ ] Review active public text for contradictory three-activity claims, mandatory Explore sequencing, false claims of empirical validation, or previous-version branding.
 - [ ] Verify generated homepage, Explore page, navigation, manual and downloadable bootstrap; inspect desktop/mobile layout and keyboard navigation if tools permit.
 - [ ] Verify GitHub Pages workflow build and deployment on the exact committed revision, and check live site if available.
@@ -128,7 +129,7 @@ In every activity, record factual checkpoints, identify questions and preserve e
 - [ ] No implementation during Explore; any code or experiment still requires an approved sprint revision.
 - [ ] Checkpoint and resume during Explore without chat history or invented approval; another agent can read the five core files and continue.
 - [ ] Exactly five mandatory persistent project Markdown files and one file per actual sprint remain sufficient; no extra human gates.
-- [ ] Bootstrap and all embedded templates match the starter kit; examples, manual, web wiki and public website match the canonical contract.
+- [ ] Generated individual downloads exactly match the bootstrap's embedded templates; examples, manual, web wiki and public website match the canonical contract.
 - [ ] Structural checks and deployment results are recorded; actual agent behavior and inaccessible checks are explicitly distinguished from static validation.
 
 ### Practical pilot scenarios
@@ -160,3 +161,13 @@ Execute in disposable workspaces with available agents; record model/tool, date,
 ### Approval and evidence
 
 Implementation approval: pending. No changes to ADDF behavior authorized by this backlog entry. No tests run and no implementation commit yet. After human approval, use the repository's applicable operating contract, record actual work and verification, and request acceptance.
+
+## U-012 — Single-source distribution and repository simplification
+
+**Status:** Awaiting review. Operator authorized implementation on 2026-12-10.
+
+- Canonical distribution: ADDF_BOOTSTRAP.md contains the contract and six templates (five project files, one sprint template).
+- Root AGENTS.md is a short maintainer instruction to load the embedded canonical contract, plus repository-specific safeguards. Root project memory remains separate.
+- Remove tracked starter-kit templates and duplicated example contracts; generate individual downloads from the bootstrap. Preserve project-specific example records and update links, documentation, build checks and U-001 planning references.
+- Reserve research/ai-tools.csv and research/ai-tools.md at their exact paths on main and ADDF_light_games. Preserve procedure and catalog content; daily maintenance may continue under existing authorization. No changes to the other branch or OLD/.
+- Verify generated templates, website deployment, catalog hashes and active links; report blocked checks before requesting human acceptance.

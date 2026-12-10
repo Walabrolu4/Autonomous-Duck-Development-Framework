@@ -7,7 +7,7 @@ Agent A plans, Agent B implements part of the approved scope, Agent C verifies a
 - [STATE.md](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/blob/main/examples/multi-agent/STATE.md)
 - [QUESTIONS.md](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/blob/main/examples/multi-agent/QUESTIONS.md)
 - [RESEARCH.md](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/blob/main/examples/multi-agent/RESEARCH.md)
-- [AGENTS.md](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/blob/main/examples/multi-agent/AGENTS.md)
+- [AGENTS.md (shared canonical contract)](https://walabrolu4.github.io/Autonomous-Duck-Development-Framework/templates/AGENTS.md)
 - [Sprint record](https://github.com/Walabrolu4/Autonomous-Duck-Development-Framework/blob/main/examples/multi-agent/sprints/003-search.md)
 
 These files are illustrative, not empirical results.
